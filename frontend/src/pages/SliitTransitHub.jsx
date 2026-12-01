@@ -74,6 +74,13 @@ export default function SliitTransitHub() {
 
   // Active Shuttle (declared before useEffects and handlers)
   const activeShuttle = shuttles.find(s => (s.routeId === selectedShuttleId || s._id === selectedShuttleId)) || shuttles[0] || DEFAULT_SLIIT_SHUTTLES[0];
+  const loc = activeShuttle?.currentLocation || {};
+  const hasHardwareGpsConfigured = Boolean(activeShuttle?.gpsDeviceImei && activeShuttle.gpsDeviceImei.trim().length > 0);
+  const isHardwareGpsLive = Boolean(
+    loc.source === 'hardware' &&
+    loc.lastUpdated &&
+    (Date.now() - new Date(loc.lastUpdated).getTime() < 10 * 60 * 1000)
+  );
 
   // Selected Boarding Stop for Stage Fare Calculator
   const [selectedBoardingStop, setSelectedBoardingStop] = useState('');
@@ -258,21 +265,22 @@ export default function SliitTransitHub() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     loadShuttles(false);
     
-    // Auto-poll live coordinates every 8 seconds
+    // Auto-poll live coordinates faster (5s) when Hardware GPS is active/configured, else 8s
+    const pollMs = (isHardwareGpsLive || hasHardwareGpsConfigured) ? 5000 : 8000;
     const interval = setInterval(() => {
       loadShuttles(false);
-    }, 8000);
+    }, pollMs);
     return () => clearInterval(interval);
-  }, [forceWindowActive, isAdmin]);
+  }, [forceWindowActive, isAdmin, isHardwareGpsLive, hasHardwareGpsConfigured]);
 
-  // Continuous Live GPS Simulation Stream (Advances bus along waypoints every 5s without interrupting user zoom)
+  // Continuous Live GPS Simulation Stream (Auto-paused whenever real Hardware GPS is live/configured)
   useEffect(() => {
-    if (!isLiveStreaming) return;
+    if (!isLiveStreaming || isHardwareGpsLive || hasHardwareGpsConfigured) return;
     const streamTimer = setInterval(() => {
       handleAdvanceSimulation(false); // false = never hijack map zoom level!
     }, 5000);
     return () => clearInterval(streamTimer);
-  }, [isLiveStreaming, activeShuttle?.routeId, activeShuttle?._id]);
+  }, [isLiveStreaming, isHardwareGpsLive, hasHardwareGpsConfigured, activeShuttle?.routeId, activeShuttle?._id]);
 
   const handleStopClick = (stopName) => {
     if (inspectedStop === stopName) {
@@ -315,7 +323,6 @@ export default function SliitTransitHub() {
   };
 
   const isLive = Boolean(isAdmin || forceWindowActive || activeShuttle?.isWithinOperatingWindow);
-  const loc = activeShuttle?.currentLocation || {};
 
   const isMaintenance = activeShuttle?.status === 'Maintenance';
   const isInactive = activeShuttle?.status === 'Inactive';
@@ -1120,20 +1127,38 @@ export default function SliitTransitHub() {
                   </button>
                 )}
 
-                {/* Continuous Live Stream Toggle */}
-                <button
-                  type="button"
-                  onClick={() => setIsLiveStreaming(prev => !prev)}
-                  className={`px-2.5 py-1 rounded-xl font-black text-[11px] shadow-lg flex items-center gap-1.5 transition-all cursor-pointer ${
-                    isLiveStreaming
-                      ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400'
-                      : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600'
-                  }`}
-                  title={isLiveStreaming ? 'Click to Pause live telemetry streaming' : 'Click to Resume live GPS streaming'}
-                >
-                  <span className={`w-2 h-2 rounded-full ${isLiveStreaming ? 'bg-emerald-300 animate-ping' : 'bg-slate-400'}`} />
-                  <span>{isLiveStreaming ? '🔴 LIVE GPS Active' : '⏸️ Stream Paused'}</span>
-                </button>
+                {/* Hardware GPS Status Badge or Legacy Simulation Stream Toggle */}
+                {isHardwareGpsLive ? (
+                  <span
+                    className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white border border-emerald-400 font-black text-[11px] shadow-lg flex items-center gap-1.5"
+                    title="Receiving real-time hardware GPS telemetry from bus tracker"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping" />
+                    <span>🛰️ Hardware GPS Live</span>
+                  </span>
+                ) : hasHardwareGpsConfigured ? (
+                  <span
+                    className="px-2.5 py-1 rounded-xl bg-slate-900/95 text-amber-300 border border-amber-500/40 font-black text-[11px] shadow-lg flex items-center gap-1.5"
+                    title="Hardware GPS tracker registered for this shuttle; awaiting next telemetry ping"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                    <span>📡 GPS Standby (Awaiting Signal)</span>
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsLiveStreaming(prev => !prev)}
+                    className={`px-2.5 py-1 rounded-xl font-black text-[11px] shadow-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                      isLiveStreaming
+                        ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400'
+                        : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600'
+                    }`}
+                    title={isLiveStreaming ? 'Click to Pause live telemetry streaming' : 'Click to Resume live GPS streaming'}
+                  >
+                    <span className={`w-2 h-2 rounded-full ${isLiveStreaming ? 'bg-emerald-300 animate-ping' : 'bg-slate-400'}`} />
+                    <span>{isLiveStreaming ? '🔴 LIVE GPS Active' : '⏸️ Stream Paused'}</span>
+                  </button>
+                )}
 
                 {/* Find Bus Quick Button */}
                 <button
@@ -1149,16 +1174,18 @@ export default function SliitTransitHub() {
                   <span>🎯 Locate Bus</span>
                 </button>
 
-                {/* Manual Step Button */}
-                <button
-                  type="button"
-                  onClick={() => handleAdvanceSimulation(false)}
-                  className="px-2.5 py-1 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-[11px] shadow-lg flex items-center gap-1 transition-all cursor-pointer"
-                  title="Simulate advancing bus forward along its route"
-                >
-                  <Play className="w-3 h-3 fill-white" />
-                  <span>Step</span>
-                </button>
+                {/* Manual Step Button (Hidden from students when Hardware GPS is configured; hidden altogether while live hardware signal is active) */}
+                {(!isHardwareGpsLive && (!hasHardwareGpsConfigured || isAdmin)) && (
+                  <button
+                    type="button"
+                    onClick={() => handleAdvanceSimulation(false)}
+                    className="px-2.5 py-1 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-[11px] shadow-lg flex items-center gap-1 transition-all cursor-pointer"
+                    title="Simulate advancing bus forward along its route"
+                  >
+                    <Play className="w-3 h-3 fill-white" />
+                    <span>Step</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -1188,7 +1215,7 @@ export default function SliitTransitHub() {
               <div className="flex items-center space-x-3 text-xs">
                 <div className="text-right">
                   <span className="text-[10px] text-slate-400 uppercase block font-bold">Speed:</span>
-                  <span className="font-mono font-black text-emerald-400">{isLive ? `${loc.speed || 38} km/h` : '0 km/h (Parked)'}</span>
+                  <span className="font-mono font-black text-emerald-400">{isLive ? `${loc.speed ?? (isHardwareGpsLive ? 0 : 38)} km/h` : '0 km/h (Parked)'}</span>
                 </div>
                 <div className="text-right pl-3 border-l border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase block font-bold">SLIIT Arrival ETA:</span>

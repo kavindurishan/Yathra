@@ -1775,6 +1775,7 @@ router.post('/campus/shuttles/:id/simulate', async (req, res) => {
       lat: activeStop.lat || shuttle.currentLocation?.lat || 6.9147,
       lng: activeStop.lng || shuttle.currentLocation?.lng || 79.9729,
       speed: currentIndex === stops.length - 1 ? 0 : Math.floor(Math.random() * 20) + 30, // 30-50 km/h
+      source: 'simulation',
       currentHalt: activeStop.name,
       nextHalt: nextStop ? nextStop.name : 'SLIIT Malabe Campus',
       nextHaltEta: currentIndex === stops.length - 1 ? 'Arrived' : `${Math.floor(Math.random() * 8) + 4} mins`,
@@ -1799,66 +1800,273 @@ router.post('/campus/shuttles/:id/simulate', async (req, res) => {
   }
 });
 
-// 7. Hardware GPS Tracker Webhook Receiver (Ingests real SinoTrack / Teltonika / Coban GPS pings)
-router.post('/campus/gps/webhook', async (req, res) => {
-  try {
-    const { deviceId, busId, lat, lng, speed, heading, altitude } = req.body || req.query;
+// Distance calculator (Haversine formula in kilometers) for hardware GPS stop matching
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
 
-    const idToMatch = busId || deviceId;
-    if (!idToMatch || !lat || !lng) {
+function computeLiveStopTelemetry(shuttle, lat, lng, speedKmH) {
+  const stops = Array.isArray(shuttle.stops) ? shuttle.stops : [];
+  let nearestIdx = -1;
+  let minDistKm = Infinity;
+
+  stops.forEach((stop, idx) => {
+    const sLat = parseFloat(stop?.lat);
+    const sLng = parseFloat(stop?.lng);
+    if (Number.isFinite(sLat) && Number.isFinite(sLng)) {
+      const dist = haversineKm(lat, lng, sLat, sLng);
+      if (dist < minDistKm) {
+        minDistKm = dist;
+        nearestIdx = idx;
+      }
+    }
+  });
+
+  if (nearestIdx === -1) {
+    return {
+      currentHalt: shuttle.currentLocation?.currentHalt || 'In Transit',
+      nextHalt: shuttle.currentLocation?.nextHalt || shuttle.destination || 'SLIIT Malabe Campus',
+      nextHaltEta: shuttle.currentLocation?.nextHaltEta || '--',
+      simulationIndex: shuttle.currentLocation?.simulationIndex || 0
+    };
+  }
+
+  const nearestStop = stops[nearestIdx];
+  const nextStop = nearestIdx + 1 < stops.length ? stops[nearestIdx + 1] : null;
+  const currentHalt = minDistKm <= 0.45 ? nearestStop.name : `Near ${nearestStop.name}`;
+  const nextHalt = nextStop ? nextStop.name : nearestStop.name;
+
+  let nextHaltEta = 'Arrived';
+  if (nextStop) {
+    const nLat = parseFloat(nextStop.lat);
+    const nLng = parseFloat(nextStop.lng);
+    const distToNextKm = (Number.isFinite(nLat) && Number.isFinite(nLng))
+      ? haversineKm(lat, lng, nLat, nLng)
+      : minDistKm;
+    const effectiveSpeed = speedKmH >= 8 ? speedKmH : 28;
+    const etaMins = Math.max(1, Math.round((distToNextKm / effectiveSpeed) * 60));
+    nextHaltEta = `${etaMins} min${etaMins > 1 ? 's' : ''}`;
+  } else if (minDistKm > 0.35) {
+    const effectiveSpeed = speedKmH >= 8 ? speedKmH : 28;
+    const etaMins = Math.max(1, Math.round((minDistKm / effectiveSpeed) * 60));
+    nextHaltEta = `${etaMins} min${etaMins > 1 ? 's' : ''}`;
+  }
+
+  return {
+    currentHalt,
+    nextHalt,
+    nextHaltEta,
+    simulationIndex: nearestIdx
+  };
+}
+
+// 7. Hardware GPS Tracker Webhook Receiver (Ingests Traccar GT06/DAGPS, SinoTrack, Teltonika & Direct Pings)
+async function handleHardwareGpsWebhook(req, res) {
+  try {
+    const expectedSecret = (process.env.GPS_WEBHOOK_SECRET || '').trim();
+    if (expectedSecret) {
+      const providedSecret =
+        req.headers['x-gps-secret'] ||
+        req.query?.secret ||
+        req.query?.token ||
+        req.body?.secret ||
+        (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+
+      if (!providedSecret || providedSecret !== expectedSecret) {
+        return res.status(401).json({ success: false, message: 'Invalid GPS webhook secret.' });
+      }
+    }
+
+    const body = (req.body && typeof req.body === 'object') ? req.body : {};
+    const query = (req.query && typeof req.query === 'object') ? req.query : {};
+    const pos = (body.position && typeof body.position === 'object') ? body.position : null;
+    const dev = (body.device && typeof body.device === 'object') ? body.device : null;
+
+    const rawId = [
+      body.imei,
+      body.gpsDeviceImei,
+      dev?.uniqueId,
+      query.imei,
+      query.id,
+      query.uniqueId,
+      body.deviceId,
+      body.busId,
+      body.routeId,
+      query.deviceId,
+      query.busId,
+      query.routeId,
+      dev?.name,
+      dev?.id
+    ].find(v => v !== undefined && v !== null && String(v).trim() !== '');
+
+    const rawLat = pos?.latitude ?? body.lat ?? body.latitude ?? query.lat ?? query.latitude;
+    const rawLng = pos?.longitude ?? body.lng ?? body.lon ?? body.longitude ?? query.lng ?? query.lon ?? query.longitude;
+
+    if (!rawId || rawLat === undefined || rawLng === undefined) {
       return res.status(400).json({
         success: false,
-        message: 'Missing device telemetry parameters. Required: deviceId/busId, lat, lng.'
+        message: 'Missing device telemetry parameters. Required: imei/id/busId, lat, lng/lon.'
       });
     }
 
-    let shuttle = await db.findOne('CampusShuttle', {
-      $or: [
-        { routeId: idToMatch },
-        { busNumber: idToMatch },
-        { _id: idToMatch }
-      ]
+    const lat = parseFloat(rawLat);
+    const lng = parseFloat(rawLng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid GPS coordinates received (out of range or uninitialized 0,0 fix).'
+      });
+    }
+
+    const rawSpeedVal = parseFloat(pos?.speed ?? body.speed ?? query.speed);
+    const isKnotsUnit = Boolean(
+      pos ||
+      query.unit === 'knots' ||
+      body.unit === 'knots' ||
+      (req.method === 'GET' && query.unit !== 'kmh' && body.unit !== 'kmh')
+    );
+    const speedKmH = Number.isFinite(rawSpeedVal)
+      ? Math.max(0, Math.round(isKnotsUnit ? rawSpeedVal * 1.852 : rawSpeedVal))
+      : 0;
+
+    const rawHeading = parseFloat(pos?.course ?? body.heading ?? body.course ?? body.bearing ?? query.heading ?? query.bearing ?? query.course);
+    const heading = Number.isFinite(rawHeading) ? Math.round(rawHeading) : 0;
+
+    const rawAltitude = parseFloat(pos?.altitude ?? body.altitude ?? query.altitude);
+    const altitude = Number.isFinite(rawAltitude) ? Math.round(rawAltitude) : 0;
+
+    const rawIgnition = pos?.attributes?.ignition ?? body.ignition ?? query.ignition;
+    const ignition = typeof rawIgnition === 'boolean'
+      ? rawIgnition
+      : (rawIgnition === 'true' ? true : (rawIgnition === 'false' ? false : undefined));
+
+    const rawBattery = parseFloat(pos?.attributes?.batteryLevel ?? body.batteryLevel ?? query.batteryLevel);
+    const batteryLevel = Number.isFinite(rawBattery) ? Math.round(rawBattery) : undefined;
+
+    const idStr = String(rawId).trim();
+    const idDigits = idStr.replace(/\D/g, '');
+    const fallbackRouteId = String(body.routeId || body.busId || query.routeId || query.busId || idStr).trim();
+    const normalizeBus = (val) => String(val || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const normalizedInput = normalizeBus(body.busNumber || query.busNumber || idStr);
+
+    // Fetch all shuttles and match in JS so both MongoDB and local JSON fallback behave identically
+    const allShuttles = await db.find('CampusShuttle', {});
+    let shuttle = null;
+
+    // Priority 1: Exact GPS IMEI match (handles 15-digit DAGPS / GT06 IMEIs)
+    shuttle = allShuttles.find(s => {
+      if (!s.gpsDeviceImei || !String(s.gpsDeviceImei).trim()) return false;
+      const savedImei = String(s.gpsDeviceImei).trim();
+      const savedDigits = savedImei.replace(/\D/g, '');
+      return (idDigits.length >= 6 && savedDigits === idDigits) || savedImei.toLowerCase() === idStr.toLowerCase();
     });
 
+    // Priority 2: Exact routeId or database _id match
     if (!shuttle) {
-      // Fallback matching
-      const allShuttles = await db.find('CampusShuttle', {});
-      shuttle = allShuttles.find(s => 
-        (s.busNumber && s.busNumber.toLowerCase().replace(/[^a-z0-9]/g, '') === idToMatch.toLowerCase().replace(/[^a-z0-9]/g, '')) ||
-        (s.routeId && s.routeId.toLowerCase().includes(idToMatch.toLowerCase()))
+      shuttle = allShuttles.find(s =>
+        String(s._id) === fallbackRouteId ||
+        String(s._id) === idStr ||
+        (s.routeId && (s.routeId.toLowerCase() === fallbackRouteId.toLowerCase() || s.routeId.toLowerCase() === idStr.toLowerCase()))
+      );
+    }
+
+    // Priority 3: Normalized Bus Registration Number match
+    if (!shuttle && normalizedInput) {
+      shuttle = allShuttles.find(s =>
+        s.busNumber && normalizeBus(s.busNumber) === normalizedInput
       );
     }
 
     if (!shuttle) {
-      return res.status(404).json({ success: false, message: `No shuttle registered for device identifier: ${idToMatch}` });
+      return res.status(404).json({
+        success: false,
+        message: `No shuttle registered for GPS identifier/IMEI: ${idStr}`
+      });
     }
 
+    const stopTelemetry = computeLiveStopTelemetry(shuttle, lat, lng, speedKmH);
     const updatedLocation = {
-      lat: parseFloat(lat),
-      lng: parseFloat(lng),
-      speed: parseFloat(speed) || 0,
-      heading: parseFloat(heading) || 0,
-      altitude: parseFloat(altitude) || 0,
-      currentHalt: shuttle.currentLocation?.currentHalt || 'In Transit',
-      nextHalt: shuttle.currentLocation?.nextHalt || 'SLIIT Campus',
-      nextHaltEta: shuttle.currentLocation?.nextHaltEta || '--',
+      lat,
+      lng,
+      speed: speedKmH,
+      heading,
+      altitude,
+      source: 'hardware',
+      ...(ignition !== undefined ? { ignition } : {}),
+      ...(batteryLevel !== undefined ? { batteryLevel } : {}),
+      currentHalt: stopTelemetry.currentHalt,
+      nextHalt: stopTelemetry.nextHalt,
+      nextHaltEta: stopTelemetry.nextHaltEta,
       isLive: true,
+      simulationActive: false,
+      simulationIndex: stopTelemetry.simulationIndex,
       lastUpdated: new Date().toISOString()
     };
 
-    await db.findByIdAndUpdate('CampusShuttle', shuttle._id, {
-      currentLocation: updatedLocation
-    });
+    let updated = null;
+    if (shuttle._id) {
+      try {
+        updated = await db.findByIdAndUpdate('CampusShuttle', shuttle._id, {
+          currentLocation: updatedLocation
+        });
+      } catch (e) {}
+    }
+
+    if (!updated && shuttle.routeId && !db.isLocal()) {
+      try {
+        const CampusShuttleModel = mongoose.model('CampusShuttle');
+        updated = await CampusShuttleModel.findOneAndUpdate(
+          { routeId: shuttle.routeId },
+          { currentLocation: updatedLocation },
+          { new: true }
+        ).lean();
+      } catch (mongoErr) {}
+    }
+
+    // Keep data/campus_shuttle.json in sync so JSON fallback mode always serves live coordinates
+    try {
+      const jsonPath = path.join(__dirname, '..', '..', 'data', 'campus_shuttle.json');
+      if (fs.existsSync(jsonPath)) {
+        const list = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+        const idx = list.findIndex(s =>
+          (shuttle._id && s._id === shuttle._id) ||
+          (shuttle.routeId && s.routeId === shuttle.routeId) ||
+          (shuttle.gpsDeviceImei && s.gpsDeviceImei === shuttle.gpsDeviceImei)
+        );
+        if (idx !== -1) {
+          list[idx] = {
+            ...list[idx],
+            currentLocation: updatedLocation,
+            updatedAt: new Date().toISOString()
+          };
+          fs.writeFileSync(jsonPath, JSON.stringify(list, null, 2));
+        }
+      }
+    } catch (jsonErr) {
+      console.warn('GPS webhook JSON sync warning:', jsonErr.message);
+    }
 
     res.json({
       success: true,
       message: 'Hardware GPS Telemetry Packet Processed.',
       matchedBus: shuttle.busNumber,
+      routeId: shuttle.routeId,
       updatedLocation
     });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
-});
+}
+
+router.post('/campus/gps/webhook', handleHardwareGpsWebhook);
+router.get('/campus/gps/webhook', handleHardwareGpsWebhook);
 
 module.exports = router;

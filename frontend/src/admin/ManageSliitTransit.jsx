@@ -25,6 +25,7 @@ export default function ManageSliitTransit() {
   const [selectedShuttle, setSelectedShuttle] = useState(null);
   const [previewShuttle, setPreviewShuttle] = useState(null);
   const [mapLayerType, setMapLayerType] = useState('custom'); // 'custom' | 'satellite'
+  const [gpsTestLoading, setGpsTestLoading] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -38,6 +39,7 @@ export default function ManageSliitTransit() {
     busName: '',
     busType: 'AC Luxury Coach',
     busImage: '',
+    gpsDeviceImei: '',
     fare: 250,
     monthlyPassFare: 6500,
     driverName: '',
@@ -201,6 +203,7 @@ export default function ManageSliitTransit() {
       busName: 'SLIIT Campus Express',
       busType: 'AC Luxury Coach',
       busImage: '',
+      gpsDeviceImei: '',
       fare: 250,
       monthlyPassFare: 6500,
       driverName: '',
@@ -273,6 +276,7 @@ export default function ManageSliitTransit() {
       busName: shuttle.busName || '',
       busType: shuttle.busType || 'AC Luxury Coach',
       busImage: shuttle.busImage || shuttle.image || '',
+      gpsDeviceImei: shuttle.gpsDeviceImei || '',
       fare: shuttle.fare !== undefined ? shuttle.fare : 250,
       monthlyPassFare: shuttle.monthlyPassFare !== undefined ? shuttle.monthlyPassFare : 6500,
       driverName: shuttle.driverName || '',
@@ -466,6 +470,7 @@ export default function ManageSliitTransit() {
     try {
       const payload = {
         ...formData,
+        gpsDeviceImei: (formData.gpsDeviceImei || '').trim(),
         status: selectedShuttle ? (selectedShuttle.status || 'Active') : 'Active',
         delayNotice: selectedShuttle ? (selectedShuttle.delayNotice || '') : '',
         fare: Number(formData.fare) || (formData.fareCategories?.[0]?.fare) || 0,
@@ -581,6 +586,43 @@ export default function ManageSliitTransit() {
       }
     } catch (err) {
       alert('Simulation error: ' + (err.message || 'Error'));
+    }
+  };
+
+  // Send Hardware GPS Test Telemetry Ping to Webhook
+  const handleTestGpsPing = async () => {
+    const targetId = selectedShuttle?._id || selectedShuttle?.routeId || formData.routeId || formData.busNumber;
+    const imeiTrimmed = (formData.gpsDeviceImei || '').trim();
+    if (!targetId && !imeiTrimmed) {
+      alert('Please enter a Bus Registration No. or GPS IMEI first.');
+      return;
+    }
+
+    const stops = (formData.stops && formData.stops.length > 0) ? formData.stops : (selectedShuttle?.stops || []);
+    const validStop = stops.find(s => Number.isFinite(parseFloat(s?.lat)) && Number.isFinite(parseFloat(s?.lng)));
+    const lat = validStop ? parseFloat(validStop.lat) : 6.9147;
+    const lng = validStop ? parseFloat(validStop.lng) : 79.9729;
+
+    setGpsTestLoading(true);
+    try {
+      const res = await api.campus.sendGpsPing({
+        imei: imeiTrimmed || undefined,
+        busId: selectedShuttle?.routeId || selectedShuttle?._id || formData.routeId || undefined,
+        busNumber: formData.busNumber || undefined,
+        lat,
+        lng,
+        speed: 42,
+        heading: 90,
+        source: 'hardware'
+      });
+      if (res && res.success) {
+        showNotification(`Hardware GPS test ping verified for ${res.matchedBus || formData.busNumber || 'shuttle'} (${res.updatedLocation?.currentHalt || 'Live'})`);
+        loadShuttles();
+      }
+    } catch (err) {
+      alert('GPS Test Ping failed: ' + (err.message || 'Please save the shuttle route first or check the backend server.'));
+    } finally {
+      setGpsTestLoading(false);
     }
   };
 
@@ -765,9 +807,30 @@ export default function ManageSliitTransit() {
                     />
                   </div>
                   <div className="min-w-0 space-y-1">
-                    <span className="inline-block px-2 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono font-black text-[10px]">
-                      {shuttle.busNumber}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-block px-2 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono font-black text-[10px]">
+                        {shuttle.busNumber}
+                      </span>
+                      {shuttle.gpsDeviceImei ? (
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${
+                            loc.source === 'hardware' && loc.lastUpdated && (Date.now() - new Date(loc.lastUpdated).getTime() < 10 * 60 * 1000)
+                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-300/70 dark:border-emerald-800/70'
+                              : 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200/80 dark:border-cyan-800/60'
+                          }`}
+                          title="Hardware GPS Tracker IMEI linked to this bus"
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${loc.source === 'hardware' && loc.lastUpdated && (Date.now() - new Date(loc.lastUpdated).getTime() < 10 * 60 * 1000) ? 'bg-emerald-500 animate-ping' : 'bg-cyan-500'}`} />
+                          <span>
+                            {loc.source === 'hardware' && loc.lastUpdated && (Date.now() - new Date(loc.lastUpdated).getTime() < 10 * 60 * 1000) ? 'Hardware GPS Live' : 'GPS Linked'} • ...{String(shuttle.gpsDeviceImei).slice(-4)}
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                          <span>No GPS Linked (Sim)</span>
+                        </span>
+                      )}
+                    </div>
                     <p className="font-extrabold text-xs text-slate-900 dark:text-white truncate">
                       {shuttle.busName || 'SLIIT Campus Express'}
                     </p>
@@ -1354,6 +1417,57 @@ export default function ManageSliitTransit() {
                     <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-bold">
                       {formData.busImage ? 'Custom' : 'Default'}
                     </span>
+                  </div>
+                </div>
+
+                {/* Hardware GPS Tracker Linking (DAGPS / GT06 / Traccar) */}
+                <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800/80 space-y-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center space-x-2 text-cyan-600 dark:text-cyan-400 font-black text-[11px] uppercase tracking-wider">
+                      <Navigation className="w-3.5 h-3.5" />
+                      <span>Hardware GPS Tracker Integration (DAGPS / GT06 / Traccar)</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleTestGpsPing}
+                      disabled={gpsTestLoading || (!selectedShuttle && !formData.busNumber && !formData.gpsDeviceImei)}
+                      className="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-black text-[11px] shadow-sm transition-all cursor-pointer flex items-center gap-1.5 self-start sm:self-auto"
+                      title={selectedShuttle ? 'Send a live test telemetry packet via the hardware GPS webhook' : 'Save this shuttle corridor first, then send a test GPS ping'}
+                    >
+                      <Compass className={`w-3.5 h-3.5 ${gpsTestLoading ? 'animate-spin' : ''}`} />
+                      <span>{gpsTestLoading ? 'Sending GPS Ping...' : 'Test GPS Ping'}</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+                    <div className="space-y-1">
+                      <label className="font-extrabold text-slate-700 dark:text-slate-300 block">
+                        GPS Tracker IMEI / Unique ID
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.gpsDeviceImei || ''}
+                        onChange={(e) => setFormData({ ...formData, gpsDeviceImei: e.target.value.replace(/\s+/g, '') })}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold tracking-wider"
+                        placeholder="Enter 15-digit IMEI printed on tracker"
+                        maxLength={24}
+                      />
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-snug">
+                        Enter the 15-digit IMEI printed on the barcode sticker behind your GPS unit. Leave blank to keep virtual simulator mode.
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-slate-900 text-slate-200 border border-slate-700/80 text-[10px] space-y-1">
+                      <div className="flex items-center justify-between text-cyan-400 font-mono font-black uppercase tracking-wider">
+                        <span>Traccar / Webhook Setup</span>
+                        <span>GT06 Port: 5023</span>
+                      </div>
+                      <p className="text-slate-300 leading-relaxed">
+                        1. Point tracker SMS (<code className="text-amber-300 font-mono">SERVER</code>) to Traccar server port <strong className="text-white">5023</strong>.<br />
+                        2. Set Traccar event/position forwarding to:<br />
+                        <code className="text-emerald-300 font-mono break-all">POST /api/campus/gps/webhook</code>
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -243,6 +243,10 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ action, stepIndex })
     }),
+    sendGpsPing: (payload) => request('/campus/gps/webhook', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
     seedDefaults: () => request('/campus/shuttles/seed', {
       method: 'POST'
     }),

@@ -7,7 +7,7 @@ import { api } from '../services/api';
 import YathraBrandLogo from './YathraBrandLogo';
 import { 
   Sun, Moon, Bell, LogOut, User as UserIcon, 
-  Menu, X, Calendar, Compass, ShieldAlert, Award, ArrowLeft
+  Calendar, Compass, ShieldAlert, Award
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -17,7 +17,6 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
@@ -89,20 +88,6 @@ export default function Navbar() {
   };
 
   const unreadCount = notifications.filter(n => !n.read).length;
-
-  const handleGoBack = () => {
-    if (window.history.state && window.history.state.idx > 0) {
-      navigate(-1);
-    } else {
-      if (location.pathname.startsWith('/schedules/')) {
-        navigate('/schedules');
-      } else if (location.pathname.startsWith('/payment/')) {
-        navigate(-1);
-      } else {
-        navigate('/');
-      }
-    }
-  };
 
   return (
     <nav className="sticky top-0 z-40 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 transition-colors duration-300">
@@ -208,10 +193,11 @@ export default function Navbar() {
             {isAdmin && !isAdminPath && (
               <Link 
                 to="/admin" 
-                className="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-accent-emerald dark:bg-emerald-950/20 dark:text-emerald-400 text-xs font-semibold border border-emerald-200/50 dark:border-emerald-800/30 hover:scale-[1.02] transition-transform"
+                className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-50 text-accent-emerald dark:bg-emerald-950/20 dark:text-emerald-400 text-xs font-semibold border border-emerald-200/50 dark:border-emerald-800/30 hover:scale-[1.02] transition-transform"
+                title="Open Admin Panel"
               >
                 <ShieldAlert className="w-4 h-4" />
-                <span>Admin Panel</span>
+                <span className="hidden sm:inline">Admin Panel</span>
               </Link>
             )}
 
@@ -386,154 +372,9 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* Mobile Menu Button */}
-            <button 
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg text-slate-500 hover:text-primary-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/50 transition-all"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
           </div>
         </div>
       </div>
-
-      {/* Mobile Collapsed Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200/50 dark:border-slate-800/50 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
-          {location.pathname !== '/' && (
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleGoBack();
-              }}
-              className="w-full flex items-center space-x-2 px-3 py-2.5 rounded-xl text-sm font-bold text-primary-600 dark:text-primary-400 bg-primary-50/70 dark:bg-primary-950/40 mb-2 border border-primary-200/60 dark:border-primary-800/50 cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Go Back (ආපසු යන්න)</span>
-            </button>
-          )}
-          {/* Mobile Mode Switcher (Public vs Campus Mode) */}
-          <div className="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 mb-3 shadow-inner">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                if (location.pathname !== '/') {
-                  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-                  navigate('/');
-                }
-              }}
-              className={`py-2 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition-all cursor-pointer ${
-                location.pathname !== '/sliit-transit'
-                  ? 'bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm font-black'
-                  : 'text-slate-600 dark:text-slate-400'
-              }`}
-            >
-              <span>🚌</span>
-              <span>Public Travel</span>
-              {!settings?.publicBookingActive && (
-                <span className="text-[9px] bg-amber-500/20 text-amber-600 dark:text-amber-400 font-extrabold px-1 rounded">
-                  Staging
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                if (location.pathname !== '/sliit-transit') {
-                  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-                  navigate('/sliit-transit');
-                }
-              }}
-              className={`py-2 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition-all cursor-pointer ${
-                location.pathname === '/sliit-transit'
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm font-black'
-                  : 'text-slate-600 dark:text-slate-400'
-              }`}
-            >
-              <span>🎓</span>
-              <span>Campus Mode</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[9px] bg-emerald-500/20 text-emerald-300 font-bold px-1 rounded">
-                LIVE
-              </span>
-            </button>
-          </div>
-
-          <Link 
-            to="/" 
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50"
-          >
-            Find Buses
-          </Link>
-          {user && !isAdminPath && (
-            <Link 
-              to="/bookings" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50"
-            >
-              My Journeys
-            </Link>
-          )}
-          <Link 
-            to="/about" 
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50"
-          >
-            About Us
-          </Link>
-          <Link 
-            to="/contact" 
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50"
-          >
-            Contact
-          </Link>
-          {isAdmin && !isAdminPath && (
-            <Link
-              to="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center space-x-2 px-3 py-2 rounded-lg text-base font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30"
-            >
-              <ShieldAlert className="w-4 h-4" />
-              <span>Admin Panel</span>
-            </Link>
-          )}
-          {!displayUser && (
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col space-y-2">
-              <Link 
-                to="/login"
-                onClick={(e) => {
-                  setMobileMenuOpen(false);
-                  if (!isBookingAllowed) {
-                    e.preventDefault();
-                    openNoticeModal();
-                  }
-                }}
-                className="w-full text-center px-4 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 cursor-pointer"
-              >
-                Log In
-              </Link>
-              <Link 
-                to="/register"
-                onClick={(e) => {
-                  setMobileMenuOpen(false);
-                  if (!isBookingAllowed) {
-                    e.preventDefault();
-                    openNoticeModal();
-                  }
-                }}
-                className="w-full text-center px-4 py-2 rounded-lg text-base font-semibold text-white bg-primary-600 hover:bg-primary-700 cursor-pointer"
-              >
-                Register
-              </Link>
-            </div>
-          )}
-        </div>
-      )}
     </nav>
   );
 }

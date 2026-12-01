@@ -188,6 +188,8 @@
   font-family: inherit !important;
   width: 100% !important;
   height: 100% !important;
+  isolation: isolate;
+  z-index: 0;
 }
 
 .leaflet-bar {
@@ -261,5 +263,11 @@
 
 .animate-route-pulse {
   animation: routeTrackPulse 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
 

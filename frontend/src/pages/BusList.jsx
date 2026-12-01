@@ -370,7 +370,7 @@ export default function BusList() {
       </div>
 
       {/* Floating Map Button on Mobile (< lg) */}
-      <div className="lg:hidden fixed bottom-6 right-6 z-40">
+      <div className="lg:hidden fixed bottom-24 md:bottom-6 right-4 md:right-6 z-40">
         <button
           type="button"
           onClick={() => setMobileMapOpen(true)}

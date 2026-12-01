@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { useLaunchSettings } from './context/LaunchSettingsContext';
 import Navbar from './components/Navbar';
+import MobileBottomNav from './components/MobileBottomNav';
 import Sidebar from './components/Sidebar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -130,12 +131,12 @@ export default function App() {
               <Route path="/admin/*" element={
                 <AdminRoute>
                   <div className="flex h-full overflow-hidden">
-                    {/* Admin Sidebar - Always Fixed / Docked on Left */}
-                    <Sidebar className="no-print" />
+                    {/* Admin Sidebar - Fixed / Docked on Left on Desktop */}
+                    <Sidebar className="no-print hidden lg:flex" />
                     
                     {/* Nested Admin views wrapper - Independent scrollable viewport with modern scrollbar */}
                     <div className="flex-1 h-full overflow-y-auto flex flex-col justify-between bg-slate-50 dark:bg-slate-950/40">
-                      <div className="p-6 sm:p-8 flex-1">
+                      <div className="p-4 sm:p-6 lg:p-8 flex-1">
                         <Routes>
                           <Route index element={<AdminDashboard />} />
                           <Route path="users" element={<ManageUsers />} />
@@ -151,7 +152,7 @@ export default function App() {
                       </div>
 
                       {/* Admin Inner Footer */}
-                      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200/50 dark:border-slate-800/80 py-4 text-center text-xs font-semibold text-slate-400 no-print shrink-0">
+                      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200/50 dark:border-slate-800/80 pt-4 pb-20 lg:py-4 text-center text-xs font-semibold text-slate-400 no-print shrink-0">
                         &copy; {new Date().getFullYear()} Yathra (යාත්‍රා) Mobility. Made in Sri Lanka. All Rights Reserved.
                       </footer>
                     </div>
@@ -170,6 +171,9 @@ export default function App() {
 
         {/* Customer Footer banner (Only shown when not on Admin console) */}
         {!isAdminPath && <Footer />}
+
+        {/* Fixed Mobile Bottom Navigation Bar */}
+        {!showAdminPinGate && <MobileBottomNav />}
       </div>
     </ErrorBoundary>
   );

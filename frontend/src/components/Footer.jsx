@@ -257,11 +257,11 @@ export default function Footer() {
                 <FacebookIcon className="w-4 h-4" />
               </a>
               <a 
-                href="https://wa.me/94771234567" 
+                href="https://wa.me/94778277802?text=Hello%20Yathra%20Support%2C%20I%20would%20like%20to%20inquire%20about%20bus%20services." 
                 target="_blank" 
                 rel="noreferrer" 
                 className="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-[#25D366]/20 border border-slate-800 hover:border-[#25D366]/60 text-slate-400 hover:text-[#25D366] flex items-center justify-center transition-all duration-200 hover:scale-110 shadow-xs"
-                title="WhatsApp"
+                title="WhatsApp (+94 77 827 7802)"
               >
                 <WhatsAppIcon className="w-4 h-4" />
               </a>
@@ -306,43 +306,58 @@ export default function Footer() {
 
             <div className="space-y-2.5 pt-1 text-xs">
               <a 
-                href="tel:+94112345678" 
-                className="flex items-center space-x-2.5 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white transition-all group"
+                href="tel:+94778277802" 
+                className="flex items-center space-x-2.5 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 hover:border-cyan-700/60 text-slate-300 hover:text-white transition-all group"
               >
                 <div className="w-7 h-7 rounded-lg bg-cyan-950 border border-cyan-800/60 flex items-center justify-center text-cyan-400 shrink-0">
                   <Phone className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <span className="text-[9px] uppercase font-bold text-slate-500 block">General Hotline</span>
-                  <span className="font-mono font-bold text-xs text-cyan-400 group-hover:text-cyan-300">+94 11 234 5678</span>
+                  <span className="text-[9px] uppercase font-bold text-slate-500 block">Call Hotline • Tap to Call</span>
+                  <span className="font-mono font-bold text-xs text-cyan-400 group-hover:text-cyan-300">+94 77 827 7802</span>
                 </div>
               </a>
 
               <a 
-                href="https://wa.me/94771234567" 
+                href="https://wa.me/94778277802?text=Hello%20Yathra%20Support%2C%20I%20would%20like%20to%20inquire%20about%20bus%20services." 
                 target="_blank" 
                 rel="noreferrer"
-                className="flex items-center space-x-2.5 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white transition-all group"
+                className="flex items-center space-x-2.5 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 hover:border-emerald-700/60 text-slate-300 hover:text-white transition-all group"
               >
                 <div className="w-7 h-7 rounded-lg bg-emerald-950 border border-emerald-800/60 flex items-center justify-center text-emerald-400 shrink-0">
                   <WhatsAppIcon className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <span className="text-[9px] uppercase font-bold text-slate-500 block">WhatsApp Coach Desk</span>
-                  <span className="font-mono font-bold text-xs text-emerald-400 group-hover:text-emerald-300">+94 77 123 4567</span>
+                  <span className="text-[9px] uppercase font-bold text-slate-500 block">WhatsApp Desk • Chat Now</span>
+                  <span className="font-mono font-bold text-xs text-emerald-400 group-hover:text-emerald-300">+94 77 827 7802</span>
                 </div>
               </a>
 
               <a 
-                href="mailto:support@yathra.lk"
-                className="flex items-center space-x-2.5 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white transition-all group"
+                href="mailto:krmgroup.sl@gmail.com"
+                className="flex items-center space-x-2.5 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 hover:border-sky-700/60 text-slate-300 hover:text-white transition-all group"
               >
                 <div className="w-7 h-7 rounded-lg bg-sky-950 border border-sky-800/60 flex items-center justify-center text-sky-400 shrink-0">
                   <Mail className="w-3.5 h-3.5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-[9px] uppercase font-bold text-slate-500 block">Email Support</span>
-                  <span className="font-mono text-xs text-slate-300 group-hover:text-sky-300">support@yathra.lk</span>
+                  <span className="font-mono text-xs text-slate-300 group-hover:text-sky-300 truncate block">krmgroup.sl@gmail.com</span>
+                </div>
+              </a>
+
+              <a 
+                href="https://www.google.com/maps/search/?api=1&query=166%2F5%2C+Stanley+Tilakaratne+Mawatha%2C+Nugegoda%2C+Sri+Lanka"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-start space-x-2.5 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 hover:border-amber-700/60 text-slate-300 hover:text-white transition-all group"
+              >
+                <div className="w-7 h-7 rounded-lg bg-amber-950/90 border border-amber-800/60 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[9px] uppercase font-bold text-slate-500 block">Office Location • Open in Maps ↗</span>
+                  <span className="text-[11px] font-semibold text-slate-300 group-hover:text-amber-300 leading-snug block">166/5, Stanely Thilakaratna Mawatha, Nugegoda</span>
                 </div>
               </a>
             </div>

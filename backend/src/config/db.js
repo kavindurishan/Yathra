@@ -142,7 +142,7 @@ const campusShuttleSchema = new mongoose.Schema({
   }],
   driverName: { type: String, default: 'Staff Driver' },
   driverPhone: { type: String, default: '+94 77 123 4567' },
-  driverWhatsapp: { type: String, default: '94771234567' },
+  driverWhatsapp: { type: String, default: '94778277802' },
   conductorName: { type: String },
   conductorPhone: { type: String },
   seatCapacity: { type: Number, default: 45 },

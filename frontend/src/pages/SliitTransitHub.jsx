@@ -680,7 +680,7 @@ export default function SliitTransitHub() {
             const weekdayReturn = isPanadura ? '05:40 PM' : (activeShuttle.departureTimeEvening || '05:40 PM');
             const saturdayReturn = isPanadura ? '08:10 PM' : (activeShuttle.arrivalTimeEvening || '08:10 PM');
             const originLabel = isPanadura ? 'Panadura' : (activeShuttle.origin?.split(' ')[0] || 'Origin');
-            const cleanWa = String(activeShuttle.driverWhatsapp || '94771234567').replace(/[^0-9]/g, '');
+            const cleanWa = String(activeShuttle.driverWhatsapp || '94778277802').replace(/[^0-9]/g, '');
 
             return (
               <div className="relative rounded-3xl overflow-hidden border border-slate-200/90 dark:border-blue-500/25 bg-white dark:bg-gradient-to-br dark:from-slate-950 dark:via-blue-950/90 dark:to-slate-900 shadow-lg shadow-slate-200/60 dark:shadow-2xl dark:shadow-blue-950/40 transition-all duration-300">
@@ -1006,7 +1006,7 @@ export default function SliitTransitHub() {
                       <span>Call Driver ({activeShuttle.driverPhone})</span>
                     </a>
                     <a
-                      href={`https://wa.me/${activeShuttle.driverWhatsapp || '94771234567'}?text=Hello%20Driver,%20is%20the%20SLIIT%20Shuttle%20operating%20today?`}
+                      href={`https://wa.me/${activeShuttle.driverWhatsapp || '94778277802'}?text=Hello%20Driver,%20is%20the%20SLIIT%20Shuttle%20operating%20today?`}
                       target="_blank"
                       rel="noreferrer"
                       className="p-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-all cursor-pointer"

@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { 
   Bus, MapPin, Compass, Navigation, Phone, 
   Clock, Shield, AlertTriangle, CheckCircle2, RefreshCw, 
-  Layers, ExternalLink, Sparkles, ChevronRight, Play, Eye, EyeOff,
+  Layers, ExternalLink, Sparkles, ChevronRight, ChevronDown, Play, Eye, EyeOff,
   CreditCard, ArrowLeft, Radio, GraduationCap, LogIn, ShieldCheck,
   Tag, Bookmark, Check, Wrench, BellRing, AlertOctagon, ShieldAlert, X
 } from 'lucide-react';
@@ -70,6 +70,7 @@ export default function SliitTransitHub() {
   const [focusBusKey, setFocusBusKey] = useState(0);
   const [isLiveStreaming, setIsLiveStreaming] = useState(true);
   const [isBusPhotoModalOpen, setIsBusPhotoModalOpen] = useState(false);
+  const [showAllHalts, setShowAllHalts] = useState(false);
 
   // Active Shuttle (declared before useEffects and handlers)
   const activeShuttle = shuttles.find(s => (s.routeId === selectedShuttleId || s._id === selectedShuttleId)) || shuttles[0] || DEFAULT_SLIIT_SHUTTLES[0];
@@ -1383,92 +1384,108 @@ export default function SliitTransitHub() {
           </div>
 
           {/* ============================================================== */}
-          {/* INTERACTIVE WAYPOINT HALTS STEPPER                             */}
+          {/* INTERACTIVE WAYPOINT HALTS STEPPER (COLLAPSIBLE ACCORDION)     */}
           {/* ============================================================== */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm transition-all">
             
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
+            <button
+              type="button"
+              onClick={() => setShowAllHalts(prev => !prev)}
+              aria-expanded={showAllHalts}
+              className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left cursor-pointer group"
+            >
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-blue-500" />
-                  <span>Route Halts & Stopping Waypoints ({activeShuttle.stops?.length || 0} Towns)</span>
+                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-blue-500 shrink-0" />
+                  <span>Route Halts &amp; Stopping Waypoints ({activeShuttle.stops?.length || 0} Towns)</span>
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Click on any halt to zoom in and inspect its location on the map.
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {showAllHalts
+                    ? 'Click on any halt to zoom in and inspect its location on the map.'
+                    : 'Click to view all route halts, distances, and stop fares.'}
                 </p>
               </div>
 
-              <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 px-3 py-1 rounded-xl self-start sm:self-auto">
-                Click any stop to inspect on Map
+              <span className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0 self-start sm:self-auto ${
+                showAllHalts
+                  ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                  : 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800/60 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50'
+              }`}>
+                <span>{showAllHalts ? 'Hide Stops' : 'View All Stops'}</span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showAllHalts ? 'rotate-180' : ''}`} />
               </span>
-            </div>
+            </button>
 
-            {/* Stepper Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
-              {(activeShuttle.stops || []).map((stop, sIdx) => {
-                const isFirst = sIdx === 0;
-                const isLast = sIdx === (activeShuttle.stops.length - 1);
-                const isInspected = inspectedStop === stop.name;
-                const stopFareInfo = getStopFareInfo(stop.name, activeShuttle);
+            {/* Stepper Grid (Rendered only when expanded) */}
+            {showAllHalts && (
+              <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 animate-fade-in">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                  {(activeShuttle.stops || []).map((stop, sIdx) => {
+                    const isFirst = sIdx === 0;
+                    const isLast = sIdx === (activeShuttle.stops.length - 1);
+                    const isInspected = inspectedStop === stop.name;
+                    const stopFareInfo = getStopFareInfo(stop.name, activeShuttle);
 
-                return (
-                  <button
-                    key={sIdx}
-                    type="button"
-                    onClick={() => {
-                      handleStopClick(stop.name);
-                      setSelectedBoardingStop(stop.name);
-                    }}
-                    className={`p-3 rounded-2xl text-left transition-all border flex flex-col justify-between group cursor-pointer ${
-                      isInspected
-                        ? 'bg-blue-50 dark:bg-blue-950/80 border-blue-500 ring-2 ring-blue-500/40 shadow-md'
-                        : isFirst
-                        ? 'bg-slate-50 dark:bg-slate-950 border-emerald-300 dark:border-emerald-800 hover:border-emerald-500'
-                        : isLast
-                        ? 'bg-slate-50 dark:bg-slate-950 border-blue-300 dark:border-blue-800 hover:border-blue-500'
-                        : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-blue-400'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <span className={`text-[10px] font-mono font-black px-1.5 py-0.2 rounded ${
-                          isFirst ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' :
-                          isLast ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' :
-                          'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                        }`}>
-                          #{sIdx + 1}
-                        </span>
-                        {!isLast && stopFareInfo?.fare ? (
-                          <span className="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/60">
-                            Rs. {stopFareInfo.fare}
+                    return (
+                      <button
+                        key={sIdx}
+                        type="button"
+                        onClick={() => {
+                          handleStopClick(stop.name);
+                          setSelectedBoardingStop(stop.name);
+                        }}
+                        className={`p-3 rounded-2xl text-left transition-all border flex flex-col justify-between group cursor-pointer ${
+                          isInspected
+                            ? 'bg-blue-50 dark:bg-blue-950/80 border-blue-500 ring-2 ring-blue-500/40 shadow-md'
+                            : isFirst
+                            ? 'bg-slate-50 dark:bg-slate-950 border-emerald-300 dark:border-emerald-800 hover:border-emerald-500'
+                            : isLast
+                            ? 'bg-slate-50 dark:bg-slate-950 border-blue-300 dark:border-blue-800 hover:border-blue-500'
+                            : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between mb-1">
+                            <span className={`text-[10px] font-mono font-black px-1.5 py-0.2 rounded ${
+                              isFirst ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' :
+                              isLast ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' :
+                              'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                            }`}>
+                              #{sIdx + 1}
+                            </span>
+                            {!isLast && stopFareInfo?.fare ? (
+                              <span className="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/60">
+                                Rs. {stopFareInfo.fare}
+                              </span>
+                            ) : stop.timeOffset ? (
+                              <span className="text-[10px] font-mono text-blue-600 dark:text-blue-400 font-bold">
+                                {stop.timeOffset}
+                              </span>
+                            ) : null}
+                          </div>
+
+                          <p className="font-extrabold text-xs text-slate-900 dark:text-white leading-tight group-hover:text-blue-500">
+                            {stop.name}
+                          </p>
+                          {stop.nameSi && (
+                            <p className="text-[10px] text-slate-400 font-semibold truncate mt-0.5">
+                              {stop.nameSi}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="pt-2 mt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[10px]">
+                          <span className="text-slate-400 font-semibold">{stop.km ? `${stop.km} km` : ''}</span>
+                          <span className={`font-bold ${isInspected ? 'text-blue-600 dark:text-blue-400 underline' : 'text-slate-400 group-hover:text-blue-500'}`}>
+                            {isInspected ? 'Active' : 'Inspect'} ➔
                           </span>
-                        ) : stop.timeOffset ? (
-                          <span className="text-[10px] font-mono text-blue-600 dark:text-blue-400 font-bold">
-                            {stop.timeOffset}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <p className="font-extrabold text-xs text-slate-900 dark:text-white leading-tight group-hover:text-blue-500">
-                        {stop.name}
-                      </p>
-                      {stop.nameSi && (
-                        <p className="text-[10px] text-slate-400 font-semibold truncate mt-0.5">
-                          {stop.nameSi}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="pt-2 mt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[10px]">
-                      <span className="text-slate-400 font-semibold">{stop.km ? `${stop.km} km` : ''}</span>
-                      <span className={`font-bold ${isInspected ? 'text-blue-600 dark:text-blue-400 underline' : 'text-slate-400 group-hover:text-blue-500'}`}>
-                        {isInspected ? 'Active' : 'Inspect'} ➔
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
           </div>
 

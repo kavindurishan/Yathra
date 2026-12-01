@@ -5,7 +5,7 @@ import {
   Clock, Shield, AlertTriangle, CheckCircle2, RefreshCw, 
   Layers, ExternalLink, Sparkles, ChevronRight, Play, Eye, EyeOff,
   CreditCard, ArrowLeft, Radio, GraduationCap, LogIn, ShieldCheck,
-  Tag, Bookmark, Check, Wrench, BellRing, AlertOctagon, ShieldAlert, X, ZoomIn
+  Tag, Bookmark, Check, Wrench, BellRing, AlertOctagon, ShieldAlert, X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
@@ -764,8 +764,8 @@ export default function SliitTransitHub() {
 
               <div
                 onClick={() => setIsBusPhotoModalOpen(true)}
-                className="relative h-28 w-full rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 cursor-pointer group"
-                title="Click to inspect full bus photo"
+                className="relative w-36 h-36 sm:w-40 sm:h-40 aspect-square mx-auto rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 cursor-pointer group"
+                title="Click to zoom bus photo"
               >
                 <img
                   src={activeShuttle.busImage || activeShuttle.image || '/krm_express_bus.jpg'}
@@ -773,21 +773,14 @@ export default function SliitTransitHub() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
                 />
-                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-slate-950/85 text-white font-mono font-black text-[10px] backdrop-blur-sm border border-white/10">
-                  {activeShuttle.busNumber}
-                </span>
-                <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-slate-950/80 text-white text-[10px] font-bold flex items-center space-x-1 backdrop-blur-sm group-hover:bg-blue-600 transition-colors">
-                  <ZoomIn className="w-3 h-3" />
-                  <span>Zoom</span>
-                </span>
               </div>
 
-              <div className="space-y-0.5">
+              <div className="space-y-0.5 text-center">
                 <h4 className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
                   {activeShuttle.busName || 'SLIIT Campus Express'}
                 </h4>
-                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">
-                  {activeShuttle.busType || 'AC Luxury Coach'} • {activeShuttle.seatCapacity || 45} Seats
+                <p className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300 truncate">
+                  {activeShuttle.busNumber}
                 </p>
               </div>
             </div>
@@ -1449,7 +1442,7 @@ export default function SliitTransitHub() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-2xl"
+            className="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-2xl"
           >
             <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center space-x-2.5">
@@ -1461,7 +1454,7 @@ export default function SliitTransitHub() {
                     {activeShuttle.busName || 'SLIIT Campus Express'}
                   </h4>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
-                    {activeShuttle.busType || 'AC Luxury Coach'} • {activeShuttle.routeName}
+                    {activeShuttle.busNumber} • {activeShuttle.routeName}
                   </p>
                 </div>
               </div>
@@ -1473,7 +1466,7 @@ export default function SliitTransitHub() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="aspect-[16/9] w-full bg-slate-950">
+            <div className="aspect-square max-h-[75vh] w-full bg-slate-950 flex items-center justify-center">
               <img
                 src={activeShuttle.busImage || activeShuttle.image || '/krm_express_bus.jpg'}
                 alt={activeShuttle.busName || activeShuttle.busNumber}

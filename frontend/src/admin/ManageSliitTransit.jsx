@@ -754,21 +754,26 @@ export default function ManageSliitTransit() {
                   </p>
                 )}
 
-                {/* Shuttle Bus Image Thumbnail */}
-                <div className="relative h-28 w-full rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
-                  <img
-                    src={shuttle.busImage || shuttle.image || '/krm_express_bus.jpg'}
-                    alt={shuttle.busName || shuttle.busNumber}
-                    className="w-full h-full object-cover"
-                    onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
-                  />
-                  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded-lg bg-slate-950/85 text-white font-mono font-black text-[10px] backdrop-blur-sm">
+                {/* Shuttle Bus Image Thumbnail (Square Frame) */}
+                <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/60">
+                  <div className="w-20 h-20 aspect-square rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 shrink-0">
+                    <img
+                      src={shuttle.busImage || shuttle.image || '/krm_express_bus.jpg'}
+                      alt={shuttle.busName || shuttle.busNumber}
+                      className="w-full h-full object-cover"
+                      onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
+                    />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <span className="inline-block px-2 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono font-black text-[10px]">
                       {shuttle.busNumber}
                     </span>
-                    <span className="px-2 py-0.5 rounded-lg bg-slate-950/80 text-slate-200 font-bold text-[10px] backdrop-blur-sm truncate">
+                    <p className="font-extrabold text-xs text-slate-900 dark:text-white truncate">
+                      {shuttle.busName || 'SLIIT Campus Express'}
+                    </p>
+                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">
                       {shuttle.busType || 'AC Luxury Coach'}
-                    </span>
+                    </p>
                   </div>
                 </div>
 
@@ -1339,15 +1344,15 @@ export default function ManageSliitTransit() {
                     </div>
                   </div>
 
-                  <div className="h-24 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 relative flex items-center justify-center">
+                  <div className="w-28 h-28 aspect-square mx-auto rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 relative flex items-center justify-center">
                     <img
                       src={formData.busImage || '/krm_express_bus.jpg'}
                       alt="Shuttle Preview"
                       className="w-full h-full object-cover"
                       onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
                     />
-                    <span className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-slate-950/80 text-white text-[10px] font-bold">
-                      {formData.busImage ? 'Custom Preview' : 'Default Preview'}
+                    <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-bold">
+                      {formData.busImage ? 'Custom' : 'Default'}
                     </span>
                   </div>
                 </div>

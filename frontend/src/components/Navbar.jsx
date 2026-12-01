@@ -96,7 +96,7 @@ export default function Navbar() {
           {/* Logo and Brand */}
           <div className="flex items-center">
             <Link to="/" className="flex items-center group py-1 overflow-visible">
-              <YathraBrandLogo className="h-12 sm:h-14 md:h-16 w-auto filter drop-shadow-sm group-hover:scale-[1.03] transition-transform duration-200" />
+              <YathraBrandLogo className="h-9 sm:h-10 md:h-11 w-auto filter drop-shadow-sm group-hover:scale-[1.03] transition-transform duration-200" />
             </Link>
 
             {/* Premium Mode Switcher: Public Intercity vs Campus Transit */}

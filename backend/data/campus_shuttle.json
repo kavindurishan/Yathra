@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.81494,
-      "lng": 79.87834,
-      "speed": 37,
+      "lat": 6.81945,
+      "lng": 79.87361,
+      "speed": 45,
       "source": "simulation",
-      "currentHalt": "Belekka Junction",
-      "nextHalt": "Ratmalana Maliban Junction",
-      "nextHaltEta": "4 mins",
+      "currentHalt": "Ratmalana Maliban Junction",
+      "nextHalt": "Mount Lavinia",
+      "nextHaltEta": "11 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 10,
-      "lastUpdated": "2026-12-01T15:58:30.837Z"
+      "simulationIndex": 11,
+      "lastUpdated": "2026-12-01T16:43:12.089Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-01T15:58:30.846Z",
+    "updatedAt": "2026-12-01T16:43:12.096Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

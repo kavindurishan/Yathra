@@ -58,7 +58,7 @@ export default function IntroSplash({ onComplete }) {
         <div className="relative flex items-center justify-center animate-fade-in-up">
           <div className="absolute w-64 h-64 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none" />
           <YathraBrandLogo
-            className="h-24 sm:h-32 md:h-36 w-auto filter drop-shadow-[0_12px_36px_rgba(79,102,255,0.4)]"
+            className="h-16 sm:h-20 md:h-24 w-auto filter drop-shadow-[0_12px_36px_rgba(79,102,255,0.4)]"
             isSplash={false}
             forceTheme="dark"
           />

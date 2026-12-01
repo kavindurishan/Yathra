@@ -62,7 +62,7 @@ export default function PageTransitionCurtain({ disabled = false }) {
 
       <div className="relative z-10 flex items-center justify-center px-6">
         <YathraBrandLogo
-          className="h-20 sm:h-24 w-auto filter drop-shadow-[0_10px_30px_rgba(6,182,212,0.35)]"
+          className="h-14 sm:h-16 w-auto filter drop-shadow-[0_10px_30px_rgba(6,182,212,0.35)]"
           isSplash={false}
           forceTheme="dark"
         />

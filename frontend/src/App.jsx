@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { useLaunchSettings } from './context/LaunchSettingsContext';
@@ -10,6 +10,8 @@ import ScrollToTop from './components/ScrollToTop';
 import ErrorBoundary from './components/ErrorBoundary';
 import PublicBookingNoticeModal from './components/PublicBookingNoticeModal';
 import LaunchAnnouncementBanner from './components/LaunchAnnouncementBanner';
+import IntroSplash from './components/IntroSplash';
+import PageTransitionCurtain from './components/PageTransitionCurtain';
 
 // Pages
 import Home from './pages/Home';
@@ -75,9 +77,13 @@ export default function App() {
   const isAdminPath = location.pathname.startsWith('/admin');
   const hasAdminAccess = isAdmin;
   const showAdminPinGate = isAdminPath && !hasAdminAccess;
+  const [showIntro, setShowIntro] = useState(true);
 
   return (
     <ErrorBoundary>
+      {showIntro && <IntroSplash onComplete={() => setShowIntro(false)} />}
+      <PageTransitionCurtain disabled={showIntro} />
+
       <div className={`${isAdminPath && hasAdminAccess ? 'h-screen overflow-hidden' : 'min-h-screen'} bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors flex flex-col font-sans`}>
         {/* Auto-scroll to top on route and search query changes */}
         <ScrollToTop />

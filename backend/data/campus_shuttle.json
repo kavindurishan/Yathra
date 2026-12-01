@@ -294,20 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.79573,
-      "lng": 79.888,
-      "speed": 42,
-      "currentHalt": "Katubedda K Zone",
-      "nextHalt": "Soysa Flat",
-      "nextHaltEta": "7 mins",
+      "lat": 6.81494,
+      "lng": 79.87834,
+      "speed": 37,
+      "source": "simulation",
+      "currentHalt": "Belekka Junction",
+      "nextHalt": "Ratmalana Maliban Junction",
+      "nextHaltEta": "4 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 7,
-      "lastUpdated": "2026-12-01T04:50:33.565Z"
+      "simulationIndex": 10,
+      "lastUpdated": "2026-12-01T15:58:30.837Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-01T06:12:57.342Z",
+    "updatedAt": "2026-12-01T15:58:30.846Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

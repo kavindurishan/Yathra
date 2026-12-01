@@ -4,6 +4,7 @@ import YathraBrandLogo from './YathraBrandLogo';
 import WeAcceptPaymentStrip from './PaymentLogos';
 import { FacebookIcon, WhatsAppIcon, LinkedInIcon, InstagramIcon, YouTubeIcon } from './SocialIcons';
 import { api } from '../services/api';
+import { useLaunchSettings } from '../context/LaunchSettingsContext';
 import { 
   Phone, Mail, MapPin, Clock, ShieldCheck, 
   Bus, Compass, Heart, ArrowRight, Shield, X, 
@@ -11,7 +12,15 @@ import {
 } from 'lucide-react';
 
 export default function Footer() {
+  const { isBookingAllowed, openNoticeModal } = useLaunchSettings();
   const [activePolicy, setActivePolicy] = useState(null);
+
+  const handleGuardedLinkClick = (e) => {
+    if (!isBookingAllowed) {
+      e.preventDefault();
+      openNoticeModal();
+    }
+  };
   const [popularRoutes, setPopularRoutes] = useState([
     { startingLocation: 'Colombo', destination: 'Kandy' },
     { startingLocation: 'Colombo', destination: 'Galle' },
@@ -171,7 +180,8 @@ export default function Footer() {
                 <li key={route._id || `${route.startingLocation}-${route.destination}`}>
                   <Link 
                     to={`/schedules?from=${encodeURIComponent(route.startingLocation)}&to=${encodeURIComponent(route.destination)}`} 
-                    className="text-slate-400 hover:text-cyan-300 transition-colors inline-block py-0.5"
+                    onClick={handleGuardedLinkClick}
+                    className="text-slate-400 hover:text-cyan-300 transition-colors inline-block py-0.5 cursor-pointer"
                   >
                     {route.startingLocation} ⇄ {route.destination}
                   </Link>
@@ -187,17 +197,29 @@ export default function Footer() {
             </span>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/" className="text-slate-400 hover:text-cyan-300 transition-colors inline-block py-0.5">
+                <Link 
+                  to="/" 
+                  onClick={handleGuardedLinkClick}
+                  className="text-slate-400 hover:text-cyan-300 transition-colors inline-block py-0.5 cursor-pointer"
+                >
                   Find Available Buses
                 </Link>
               </li>
               <li>
-                <Link to="/schedules" className="text-slate-400 hover:text-cyan-300 transition-colors inline-block py-0.5">
+                <Link 
+                  to="/schedules" 
+                  onClick={handleGuardedLinkClick}
+                  className="text-slate-400 hover:text-cyan-300 transition-colors inline-block py-0.5 cursor-pointer"
+                >
                   Live Timetables
                 </Link>
               </li>
               <li>
-                <Link to="/bookings" className="text-slate-400 hover:text-cyan-300 transition-colors inline-block py-0.5">
+                <Link 
+                  to="/bookings" 
+                  onClick={handleGuardedLinkClick}
+                  className="text-slate-400 hover:text-cyan-300 transition-colors inline-block py-0.5 cursor-pointer"
+                >
                   My Bookings
                 </Link>
               </li>

@@ -2092,6 +2092,7 @@ export default function ManageSliitTransit() {
                 shuttle={previewShuttle}
                 mapLayerType={mapLayerType}
                 isLive={true}
+                controlsBottomClass="bottom-20 sm:bottom-16 right-3"
               />
 
               {/* Overlay HUD */}

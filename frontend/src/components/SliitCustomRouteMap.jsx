@@ -19,13 +19,15 @@ export default function SliitCustomRouteMap({
   onMapClick = null,
   onStopClick = null,
   isLive = true,
-  focusBusKey = 0 // Increment to trigger map flyTo bus location
+  focusBusKey = 0, // Increment to trigger map flyTo bus location
+  controlsBottomClass = 'bottom-3 right-3'
 }) {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const userInteractedRef = useRef(false);
   const lastFittedRouteRef = useRef(null);
   const lastInspectedStopRef = useRef(null);
+  const resizeHandlerRef = useRef(null);
   const layersRef = useRef({
     tileLayer: null,
     currentLayerType: null,
@@ -48,7 +50,8 @@ export default function SliitCustomRouteMap({
     if (validStops.length > 0) {
       userInteractedRef.current = false;
       const bounds = L.latLngBounds(validStops.map(s => [s.lat, s.lng]));
-      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+      const fitPadding = (typeof window !== 'undefined' && window.innerWidth < 640) ? [24, 24] : [40, 40];
+      map.fitBounds(bounds, { padding: fitPadding, maxZoom: 14 });
     }
   };
 
@@ -70,6 +73,10 @@ export default function SliitCustomRouteMap({
   // Clean up Leaflet map instance on unmount
   useEffect(() => {
     return () => {
+      if (resizeHandlerRef.current && typeof window !== 'undefined') {
+        window.removeEventListener('resize', resizeHandlerRef.current);
+        resizeHandlerRef.current = null;
+      }
       if (mapInstanceRef.current) {
         try {
           mapInstanceRef.current.remove();
@@ -135,19 +142,24 @@ export default function SliitCustomRouteMap({
         }
       });
 
-      // Track zoom level to declutter halt text when zoomed out so live bus stands out clearly
+      mapInstanceRef.current = map;
+
+      // Track zoom level & viewport width to declutter intermediate halt labels on mobile / zoomed-out views
       const handleZoomCheck = () => {
-        if (!mapContainerRef.current) return;
-        if (map.getZoom() < 13) {
+        if (!mapContainerRef.current || !mapInstanceRef.current) return;
+        const minLabelZoom = (typeof window !== 'undefined' && window.innerWidth < 640) ? 15 : 13;
+        if (mapInstanceRef.current.getZoom() < minLabelZoom) {
           mapContainerRef.current.classList.add('map-zoomed-far');
         } else {
           mapContainerRef.current.classList.remove('map-zoomed-far');
         }
       };
       map.on('zoomend', handleZoomCheck);
+      if (typeof window !== 'undefined') {
+        resizeHandlerRef.current = handleZoomCheck;
+        window.addEventListener('resize', handleZoomCheck);
+      }
       handleZoomCheck();
-
-      mapInstanceRef.current = map;
 
       // Handle Map Click for Admin Manual Route Builder
       if (onMapClick) {
@@ -305,12 +317,13 @@ export default function SliitCustomRouteMap({
         if (isLast) bgClass = 'background: #2563eb; color: #ffffff;';
         if (isInspected) bgClass = 'background: #f59e0b; color: #ffffff; transform: scale(1.3); box-shadow: 0 0 14px #f59e0b;';
 
+        const isIntermediate = !isFirst && !isLast && !isInspected;
         const stopHtml = `
           <div style="position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; user-select: none;">
-            <div style="width: 24px; height: 24px; border-radius: 50%; ${bgClass} border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 10px; font-family: monospace;">
+            <div class="${isIntermediate ? 'custom-stop-dot-mid' : ''}" style="width: 24px; height: 24px; border-radius: 50%; ${bgClass} border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 10px; font-family: monospace;">
               ${index + 1}
             </div>
-            <div class="halt-label" style="position: absolute; bottom: -20px; white-space: nowrap; background: rgba(15, 23, 42, 0.9); color: #ffffff; padding: 1px 6px; border-radius: 5px; font-size: 9px; font-weight: 800; border: 1px solid rgba(255,255,255,0.2); pointer-events: none; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+            <div class="halt-label ${isFirst || isLast || isInspected ? 'halt-label-always' : ''}" style="position: absolute; bottom: -20px; white-space: nowrap; background: rgba(15, 23, 42, 0.9); color: #ffffff; padding: 1px 6px; border-radius: 5px; font-size: 9px; font-weight: 800; border: 1px solid rgba(255,255,255,0.2); pointer-events: none; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">
               ${stop.name}
             </div>
           </div>
@@ -425,7 +438,7 @@ export default function SliitCustomRouteMap({
             </div>
             <div style="display: flex; justify-content: space-between;">
               <span style="color: #64748b;">වේගය:</span>
-              <b style="color: #d97706;">⚡ ${loc.speed || 38} km/h</b>
+              <b style="color: #d97706;">⚡ ${loc.speed ?? (loc.source === 'hardware' ? 0 : 38)} km/h</b>
             </div>
           </div>
 
@@ -471,7 +484,8 @@ export default function SliitCustomRouteMap({
     if ((isNewRoute || !layers.hasFittedInitialBounds) && !userInteractedRef.current && latLngs.length > 0) {
       layers.hasFittedInitialBounds = true;
       const bounds = L.latLngBounds(latLngs);
-      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+      const fitPadding = (typeof window !== 'undefined' && window.innerWidth < 640) ? [24, 24] : [40, 40];
+      map.fitBounds(bounds, { padding: fitPadding, maxZoom: 14 });
     }
 
   }, [shuttle, inspectedStop, mapLayerType, isLive]);
@@ -487,11 +501,18 @@ export default function SliitCustomRouteMap({
     <div className="absolute inset-0 w-full h-full select-none">
       <style>{`
         .leaflet-top.leaflet-left {
-          top: 56px !important;
-          left: 14px !important;
+          top: 12px !important;
+          left: 12px !important;
         }
-        .map-zoomed-far .custom-stop-point .halt-label {
+        .map-zoomed-far .custom-stop-point .halt-label:not(.halt-label-always) {
           display: none !important;
+        }
+        @media (max-width: 639px) {
+          .custom-stop-dot-mid {
+            width: 18px !important;
+            height: 18px !important;
+            font-size: 9px !important;
+          }
         }
         .prominent-bus-live-marker {
           z-index: 99999 !important;
@@ -508,27 +529,30 @@ export default function SliitCustomRouteMap({
       />
 
       {/* Floating Map Controls (Focus Bus & Fit Route) */}
-      <div className="absolute bottom-14 sm:bottom-16 right-3 z-[400] flex flex-col items-end space-y-2">
+      <div className={`absolute ${controlsBottomClass} z-[400] flex items-center sm:flex-col sm:items-end gap-2`}>
         {/* Reset / Fit Whole Route Button */}
         <button
           type="button"
           onClick={fitWholeRoute}
-          className="px-3 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 text-slate-200 hover:text-white font-bold text-[11px] shadow-xl flex items-center space-x-1.5 transition-all border border-slate-700/80 cursor-pointer backdrop-blur-md"
+          className="px-2.5 py-2 sm:px-3 sm:py-1.5 rounded-full sm:rounded-xl bg-slate-900/95 hover:bg-slate-800 text-slate-200 hover:text-white font-bold text-[11px] shadow-xl flex items-center space-x-1.5 transition-all border border-slate-700/80 cursor-pointer backdrop-blur-md"
           title="මුළු බස් මාර්ගයම එකවර බලාගන්න (Fit Whole Route)"
         >
           <span>🗺️</span>
-          <span>Fit Route (මුළු මාර්ගය)</span>
+          <span className="sm:hidden text-[11px]">Route</span>
+          <span className="hidden sm:inline">Fit Route (මුළු මාර්ගය)</span>
         </button>
 
         {/* Focus Live Bus Button */}
         <button
           type="button"
           onClick={flyToBus}
-          className="px-3.5 py-2 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-2xl flex items-center space-x-1.5 transition-all transform hover:scale-105 border-2 border-white cursor-pointer"
+          className="px-3 py-2 sm:px-3.5 sm:py-2 rounded-full sm:rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-2xl flex items-center space-x-1.5 transition-all transform hover:scale-105 border-2 border-white cursor-pointer"
           title="Map එක කෙලින්ම බස් රථය දැන් තිබෙන තැනට Focus කරන්න"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping" />
-          <span>🎯 Focus Bus (දැන් බස් එක මෙතන)</span>
+          <span>🎯</span>
+          <span className="sm:hidden">Focus Bus</span>
+          <span className="hidden sm:inline">Focus Bus (දැන් බස් එක මෙතන)</span>
         </button>
       </div>
     </div>

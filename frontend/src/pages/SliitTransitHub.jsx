@@ -1020,211 +1020,214 @@ export default function SliitTransitHub() {
               </div>
             </div>
           ) : (
-            /* Normal Interactive GPS Radar Map Canvas */
-            <div className="relative rounded-3xl overflow-hidden border-2 border-slate-200 dark:border-slate-800 shadow-2xl h-[440px] sm:h-[520px] w-full bg-slate-950">
-            
-            {/* Map Engine Render */}
-            {mapEngine === 'google' ? (
-              <iframe
-                key={`${activeShuttle.routeId}-${inspectedStop || 'full'}-google-${loc.simulationIndex || 0}`}
-                title={`SLIIT Shuttle GPS Radar - ${activeShuttle.routeName}`}
-                src={buildShuttleMapUrl(activeShuttle, inspectedStop)}
-                className="w-full h-full border-0 filter brightness-[0.96] contrast-[1.02]"
-                loading="lazy"
-                allowFullScreen=""
-              />
-            ) : (
-              <SliitCustomRouteMap
-                key={`${activeShuttle.routeId}-${mapEngine}`}
-                shuttle={activeShuttle}
-                inspectedStop={inspectedStop}
-                mapLayerType={mapEngine}
-                isLive={isLive}
-                onStopClick={handleStopClick}
-                focusBusKey={focusBusKey}
-              />
-            )}
+            /* Normal Interactive GPS Radar Map Card (Clean 3-Section Stack: Controls | Unobstructed Map | Live Telemetry) */
+            <div className="rounded-3xl overflow-hidden border-2 border-slate-200 dark:border-slate-800 shadow-2xl bg-slate-950">
 
-            {/* Top Floating Controls on Map */}
-            <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between pointer-events-none gap-2 z-10">
-              
-              {/* Active Halt Indicator */}
-              <div className="pointer-events-auto bg-slate-900/90 border border-slate-700/80 px-3.5 py-1.5 rounded-xl text-xs text-white backdrop-blur-md shadow-xl flex items-center space-x-2">
-                <span className={`w-2.5 h-2.5 rounded-full ${isLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'} shrink-0`} />
-                <span className="font-bold">
-                  {inspectedStop ? (
-                    <>
-                      📍 Inspected: <strong className="text-cyan-300">{inspectedStop}</strong>
-                      <span className="ml-1.5 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-black text-[10px]">
+              {/* 1. Top Map Control Bar (Above Canvas - Never Covers Roads) */}
+              <div className="bg-slate-900 border-b border-slate-800 px-3 py-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+                {/* Left Group: Live GPS Status + Optional Admin Step + Inspected Stop Reset */}
+                <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
+                  {isHardwareGpsLive ? (
+                    <span
+                      className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white border border-emerald-400 font-black text-[11px] shadow-md flex items-center gap-1.5"
+                      title="Receiving real-time hardware GPS telemetry from bus tracker"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping" />
+                      <span className="sm:hidden">🛰️ GPS Live</span>
+                      <span className="hidden sm:inline">🛰️ Hardware GPS Live</span>
+                    </span>
+                  ) : hasHardwareGpsConfigured ? (
+                    <span
+                      className="px-2.5 py-1 rounded-xl bg-slate-800 text-amber-300 border border-amber-500/40 font-black text-[11px] shadow-md flex items-center gap-1.5"
+                      title="Hardware GPS tracker registered for this shuttle; awaiting next telemetry ping"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                      <span className="sm:hidden">📡 GPS Standby</span>
+                      <span className="hidden sm:inline">📡 GPS Standby (Awaiting Signal)</span>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setIsLiveStreaming(prev => !prev)}
+                      className={`px-2.5 py-1 rounded-xl font-black text-[11px] shadow-md flex items-center gap-1.5 transition-all cursor-pointer ${
+                        isLiveStreaming
+                          ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400'
+                          : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600'
+                      }`}
+                      title={isLiveStreaming ? 'Click to Pause live telemetry streaming' : 'Click to Resume live GPS streaming'}
+                    >
+                      <span className={`w-2 h-2 rounded-full ${isLiveStreaming ? 'bg-emerald-300 animate-ping' : 'bg-slate-400'}`} />
+                      <span className="sm:hidden">{isLiveStreaming ? '🔴 LIVE GPS' : '⏸️ Paused'}</span>
+                      <span className="hidden sm:inline">{isLiveStreaming ? '🔴 LIVE GPS Active' : '⏸️ Stream Paused'}</span>
+                    </button>
+                  )}
+
+                  {/* Manual Step Button (Hidden from students when Hardware GPS is configured; hidden altogether while live hardware signal is active) */}
+                  {(!isHardwareGpsLive && (!hasHardwareGpsConfigured || isAdmin)) && (
+                    <button
+                      type="button"
+                      onClick={() => handleAdvanceSimulation(false)}
+                      className="px-2.5 py-1 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-[11px] shadow-md flex items-center gap-1 transition-all cursor-pointer"
+                      title="Simulate advancing bus forward along its route"
+                    >
+                      <Play className="w-3 h-3 fill-white" />
+                      <span>Step</span>
+                    </button>
+                  )}
+
+                  {/* Inspected Stop Pill & Reset */}
+                  {inspectedStop && (
+                    <button
+                      type="button"
+                      onClick={() => setInspectedStop(null)}
+                      className="px-2.5 py-1 rounded-xl bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-500/40 text-white font-bold text-[11px] shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
+                      title="Reset map to full route view"
+                    >
+                      <span>📍</span>
+                      <span className="text-cyan-300 font-black max-w-[110px] sm:max-w-none truncate">{inspectedStop}</span>
+                      <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[10px]">
                         Rs. {getStopFareInfo(inspectedStop, activeShuttle).fare}
                       </span>
-                    </>
-                  ) : isLive ? (
-                    <>🚍 Next Halt: <strong className="text-cyan-300">{loc.nextHalt || 'SLIIT Campus'}</strong> ({loc.nextHaltEta || '--'})</>
-                  ) : (
-                    <>📅 Route: <strong className="text-blue-300">{activeShuttle.origin} ➔ SLIIT</strong></>
+                      <span className="text-cyan-300 font-black text-xs pl-0.5">✕</span>
+                      <span className="hidden sm:inline text-cyan-200 font-semibold">Full Route</span>
+                    </button>
                   )}
-                </span>
-              </div>
-
-              {/* Right Map Action Buttons */}
-              <div className="flex items-center space-x-2 pointer-events-auto flex-wrap gap-y-1">
-                
-                {/* 3-Engine View Switcher: Custom Road vs Google Maps vs Satellite */}
-                <div className="inline-flex p-0.5 bg-slate-900/95 border border-slate-700 rounded-xl text-xs font-bold shadow-lg backdrop-blur-md">
-                  <button
-                    type="button"
-                    onClick={() => setMapEngine('custom')}
-                    className={`px-2.5 py-1 rounded-lg flex items-center space-x-1 transition-all cursor-pointer ${
-                      mapEngine === 'custom'
-                        ? 'bg-blue-600 text-white font-black shadow-sm'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                    title="Authentic Google Maps Road View with Real Road-Snapped Bus Route"
-                  >
-                    <span>🛣️</span>
-                    <span className="text-[11px]">Google Roads</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setMapEngine('satellite')}
-                    className={`px-2.5 py-1 rounded-lg flex items-center space-x-1 transition-all cursor-pointer ${
-                      mapEngine === 'satellite'
-                        ? 'bg-blue-600 text-white font-black shadow-sm'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                    title="Real Google Satellite Aerial View"
-                  >
-                    <span>🛰️</span>
-                    <span className="text-[11px]">Google Satellite</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setMapEngine('google')}
-                    className={`px-2.5 py-1 rounded-lg flex items-center space-x-1 transition-all cursor-pointer ${
-                      mapEngine === 'google'
-                        ? 'bg-blue-600 text-white font-black shadow-sm'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                    title="Google Maps Driving Directions Navigation"
-                  >
-                    <span>🗺️</span>
-                    <span className="text-[11px]">Google Directions</span>
-                  </button>
                 </div>
 
-                {/* Reset to Full Route */}
-                {inspectedStop && (
-                  <button
-                    type="button"
-                    onClick={() => setInspectedStop(null)}
-                    className="px-2.5 py-1 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-lg flex items-center gap-1 transition-all cursor-pointer"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5" />
-                    <span>Full Route</span>
-                  </button>
-                )}
+                {/* Right Group: Compact 3-Engine Switcher (+ Locate Bus only in Google Directions iframe mode) */}
+                <div className="flex items-center gap-1.5">
+                  <div className="inline-flex p-0.5 bg-slate-950 border border-slate-700/90 rounded-xl text-[11px] font-bold shadow-inner">
+                    <button
+                      type="button"
+                      onClick={() => setMapEngine('custom')}
+                      className={`px-2 sm:px-2.5 py-1 rounded-lg flex items-center space-x-1 transition-all cursor-pointer ${
+                        mapEngine === 'custom'
+                          ? 'bg-blue-600 text-white font-black shadow-sm'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                      title="Authentic Google Maps Road View with Real Road-Snapped Bus Route"
+                    >
+                      <span>🛣️</span>
+                      <span className="sm:hidden">Roads</span>
+                      <span className="hidden sm:inline">Google Roads</span>
+                    </button>
 
-                {/* Hardware GPS Status Badge or Legacy Simulation Stream Toggle */}
-                {isHardwareGpsLive ? (
-                  <span
-                    className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white border border-emerald-400 font-black text-[11px] shadow-lg flex items-center gap-1.5"
-                    title="Receiving real-time hardware GPS telemetry from bus tracker"
-                  >
-                    <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping" />
-                    <span>🛰️ Hardware GPS Live</span>
-                  </span>
-                ) : hasHardwareGpsConfigured ? (
-                  <span
-                    className="px-2.5 py-1 rounded-xl bg-slate-900/95 text-amber-300 border border-amber-500/40 font-black text-[11px] shadow-lg flex items-center gap-1.5"
-                    title="Hardware GPS tracker registered for this shuttle; awaiting next telemetry ping"
-                  >
-                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                    <span>📡 GPS Standby (Awaiting Signal)</span>
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setIsLiveStreaming(prev => !prev)}
-                    className={`px-2.5 py-1 rounded-xl font-black text-[11px] shadow-lg flex items-center gap-1.5 transition-all cursor-pointer ${
-                      isLiveStreaming
-                        ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400'
-                        : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600'
-                    }`}
-                    title={isLiveStreaming ? 'Click to Pause live telemetry streaming' : 'Click to Resume live GPS streaming'}
-                  >
-                    <span className={`w-2 h-2 rounded-full ${isLiveStreaming ? 'bg-emerald-300 animate-ping' : 'bg-slate-400'}`} />
-                    <span>{isLiveStreaming ? '🔴 LIVE GPS Active' : '⏸️ Stream Paused'}</span>
-                  </button>
-                )}
+                    <button
+                      type="button"
+                      onClick={() => setMapEngine('satellite')}
+                      className={`px-2 sm:px-2.5 py-1 rounded-lg flex items-center space-x-1 transition-all cursor-pointer ${
+                        mapEngine === 'satellite'
+                          ? 'bg-blue-600 text-white font-black shadow-sm'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                      title="Real Google Satellite Aerial View"
+                    >
+                      <span>🛰️</span>
+                      <span className="sm:hidden">Satellite</span>
+                      <span className="hidden sm:inline">Google Satellite</span>
+                    </button>
 
-                {/* Find Bus Quick Button */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInspectedStop(null);
-                    setFocusBusKey(prev => prev + 1);
-                  }}
-                  className="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] shadow-lg flex items-center gap-1 transition-all cursor-pointer"
-                  title="Focus map directly on the live bus position"
-                >
-                  <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
-                  <span>🎯 Locate Bus</span>
-                </button>
-
-                {/* Manual Step Button (Hidden from students when Hardware GPS is configured; hidden altogether while live hardware signal is active) */}
-                {(!isHardwareGpsLive && (!hasHardwareGpsConfigured || isAdmin)) && (
-                  <button
-                    type="button"
-                    onClick={() => handleAdvanceSimulation(false)}
-                    className="px-2.5 py-1 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-[11px] shadow-lg flex items-center gap-1 transition-all cursor-pointer"
-                    title="Simulate advancing bus forward along its route"
-                  >
-                    <Play className="w-3 h-3 fill-white" />
-                    <span>Step</span>
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Bottom HUD Bar on Map */}
-            <div className="absolute bottom-3 left-3 right-3 bg-slate-900/95 border border-slate-700/80 rounded-2xl p-3 sm:p-4 text-xs backdrop-blur-md shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between text-white gap-3 z-10">
-              <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shrink-0">
-                  <Bus className="w-5 h-5 animate-pulse" />
-                </div>
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <span className="font-black text-sm text-white">{activeShuttle.routeName}</span>
-                    <span className="font-mono text-[10px] bg-blue-950 text-blue-300 border border-blue-800 px-2 py-0.5 rounded font-extrabold">
-                      {activeShuttle.busNumber}
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setMapEngine('google')}
+                      className={`px-2 sm:px-2.5 py-1 rounded-lg flex items-center space-x-1 transition-all cursor-pointer ${
+                        mapEngine === 'google'
+                          ? 'bg-blue-600 text-white font-black shadow-sm'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                      title="Google Maps Driving Directions Navigation"
+                    >
+                      <span>🗺️</span>
+                      <span className="sm:hidden">Maps</span>
+                      <span className="hidden sm:inline">Google Directions</span>
+                    </button>
                   </div>
-                  <p className="text-[11px] text-slate-300 mt-0.5">
-                    {isLive ? (
-                      <>Current Halt: <strong className="text-emerald-400">{loc.currentHalt || activeShuttle.origin}</strong> ➔ Heading towards <strong className="text-cyan-300">{loc.nextHalt || 'SLIIT Campus'}</strong></>
-                    ) : (
-                      <>Parked at SLIIT Campus • Next morning service departs at <strong className="text-emerald-400">{activeShuttle.departureTimeMorning}</strong></>
-                    )}
-                  </p>
+
+                  {mapEngine === 'google' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInspectedStop(null);
+                        setFocusBusKey(prev => prev + 1);
+                      }}
+                      className="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] shadow-md flex items-center gap-1 transition-all cursor-pointer"
+                      title="Focus map directly on the live bus position"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
+                      <span className="sm:hidden">🎯 Bus</span>
+                      <span className="hidden sm:inline">🎯 Locate Bus</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 text-xs">
-                <div className="text-right">
-                  <span className="text-[10px] text-slate-400 uppercase block font-bold">Speed:</span>
-                  <span className="font-mono font-black text-emerald-400">{isLive ? `${loc.speed ?? (isHardwareGpsLive ? 0 : 38)} km/h` : '0 km/h (Parked)'}</span>
+              {/* 2. Pure Unobstructed Map Canvas */}
+              <div className="relative h-[420px] sm:h-[500px] w-full bg-slate-950">
+                {mapEngine === 'google' ? (
+                  <iframe
+                    key={`${activeShuttle.routeId}-${inspectedStop || 'full'}-google-${loc.simulationIndex || 0}`}
+                    title={`SLIIT Shuttle GPS Radar - ${activeShuttle.routeName}`}
+                    src={buildShuttleMapUrl(activeShuttle, inspectedStop)}
+                    className="w-full h-full border-0 filter brightness-[0.96] contrast-[1.02]"
+                    loading="lazy"
+                    allowFullScreen=""
+                  />
+                ) : (
+                  <SliitCustomRouteMap
+                    key={`${activeShuttle.routeId}-${mapEngine}`}
+                    shuttle={activeShuttle}
+                    inspectedStop={inspectedStop}
+                    mapLayerType={mapEngine}
+                    isLive={isLive}
+                    onStopClick={handleStopClick}
+                    focusBusKey={focusBusKey}
+                  />
+                )}
+              </div>
+
+              {/* 3. Live Telemetry Strip (Below Canvas - Zero Map Obstruction) */}
+              <div className="bg-slate-900 border-t border-slate-800 px-3.5 py-3 sm:px-5 sm:py-3.5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex items-start sm:items-center space-x-3 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shrink-0 mt-0.5 sm:mt-0">
+                    <Bus className="w-5 h-5 animate-pulse" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-black text-xs sm:text-sm text-white truncate">{activeShuttle.routeName}</span>
+                      <span className="font-mono text-[10px] bg-blue-950 text-blue-300 border border-blue-800 px-2 py-0.5 rounded font-extrabold shrink-0">
+                        {activeShuttle.busNumber}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-300 mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                      {isLive ? (
+                        <>
+                          <span>Now: <strong className="text-emerald-400">{loc.currentHalt || activeShuttle.origin}</strong></span>
+                          <span className="text-slate-500">➔</span>
+                          <span>Next: <strong className="text-cyan-300">{loc.nextHalt || 'SLIIT Campus'}</strong></span>
+                          <span className="px-1.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold text-[10px]">
+                            {loc.nextHaltEta || '--'}
+                          </span>
+                        </>
+                      ) : (
+                        <>Parked at SLIIT Campus • Next morning departure: <strong className="text-emerald-400">{activeShuttle.departureTimeMorning}</strong></>
+                      )}
+                    </p>
+                  </div>
                 </div>
-                <div className="text-right pl-3 border-l border-slate-800">
-                  <span className="text-[10px] text-slate-400 uppercase block font-bold">SLIIT Arrival ETA:</span>
-                  <span className="font-extrabold text-blue-300">{activeShuttle.arrivalTimeMorning}</span>
+
+                <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t border-slate-800/80 sm:border-t-0 text-xs shrink-0">
+                  <div className="sm:text-right">
+                    <span className="text-[10px] text-slate-400 uppercase block font-bold">Speed</span>
+                    <span className="font-mono font-black text-emerald-400">{isLive ? `${loc.speed ?? (isHardwareGpsLive ? 0 : 38)} km/h` : '0 km/h (Parked)'}</span>
+                  </div>
+                  <div className="text-right sm:pl-4 sm:border-l sm:border-slate-800">
+                    <span className="text-[10px] text-slate-400 uppercase block font-bold">SLIIT Arrival ETA</span>
+                    <span className="font-extrabold text-blue-300">{activeShuttle.arrivalTimeMorning}</span>
+                  </div>
                 </div>
               </div>
+
             </div>
-
-          </div>
           )}
 
           {/* ============================================================== */}

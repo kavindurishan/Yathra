@@ -213,7 +213,7 @@ export default function ManageSliitTransit() {
       arrivalTimeMorning: '07:45 AM',
       departureTimeEvening: '04:45 PM',
       arrivalTimeEvening: '06:15 PM',
-      delayNotice: 'Operating smoothly on schedule.',
+      delayNotice: '',
       status: 'Active',
       fareCategories: [
         {
@@ -284,7 +284,7 @@ export default function ManageSliitTransit() {
       arrivalTimeMorning: shuttle.arrivalTimeMorning || '07:45 AM',
       departureTimeEvening: shuttle.departureTimeEvening || '04:45 PM',
       arrivalTimeEvening: shuttle.arrivalTimeEvening || '06:15 PM',
-      delayNotice: shuttle.delayNotice || 'Operating smoothly on schedule.',
+      delayNotice: shuttle.delayNotice || '',
       status: shuttle.status || 'Active',
       fareCategories: (shuttle.fareCategories && shuttle.fareCategories.length > 0)
         ? JSON.parse(JSON.stringify(shuttle.fareCategories))
@@ -463,6 +463,8 @@ export default function ManageSliitTransit() {
     try {
       const payload = {
         ...formData,
+        status: selectedShuttle ? (selectedShuttle.status || 'Active') : 'Active',
+        delayNotice: selectedShuttle ? (selectedShuttle.delayNotice || '') : '',
         fare: Number(formData.fare) || (formData.fareCategories?.[0]?.fare) || 0,
         monthlyPassFare: Number(formData.monthlyPassFare) || (formData.fareCategories?.[0]?.monthlyPassFare) || 0,
         seatCapacity: Number(formData.seatCapacity) || 45,
@@ -1017,6 +1019,8 @@ export default function ManageSliitTransit() {
                       setQuickNotice(p.text);
                       if (p.label.toLowerCase().includes('maintenance')) {
                         setQuickStatus('Maintenance');
+                      } else if (p.label.toLowerCase().includes('normal operation')) {
+                        setQuickStatus('Active');
                       }
                     }}
                     className="p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-rose-400 text-left text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
@@ -1148,7 +1152,7 @@ export default function ManageSliitTransit() {
                     />
                   </div>
 
-                  <div className="space-y-1">
+                  <div className="space-y-1 sm:col-span-2">
                     <label className="font-extrabold text-slate-700 dark:text-slate-300">Destination</label>
                     <input
                       type="text"
@@ -1158,34 +1162,6 @@ export default function ManageSliitTransit() {
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
                       placeholder="SLIIT Malabe Campus"
                     />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">Service Status</label>
-                    <select
-                      value={formData.status}
-                      onChange={(e) => {
-                        const newStatus = e.target.value;
-                        let newDelayNotice = formData.delayNotice || '';
-                        if (newStatus === 'Maintenance') {
-                          newDelayNotice = 'Shuttle bus is placed under scheduled maintenance and will not operate.';
-                        } else if (newStatus === 'Inactive') {
-                          newDelayNotice = 'Shuttle service on this corridor is temporarily suspended.';
-                        } else if (newStatus === 'Active') {
-                          newDelayNotice = '';
-                        }
-                        setFormData({
-                          ...formData,
-                          status: newStatus,
-                          delayNotice: newDelayNotice
-                        });
-                      }}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold cursor-pointer"
-                    >
-                      <option value="Active">🟢 Active (Live Telemetry ON)</option>
-                      <option value="Maintenance">🟡 Maintenance (Schedules active, Map alerts)</option>
-                      <option value="Inactive">🔴 Inactive (Service Suspended)</option>
-                    </select>
                   </div>
                 </div>
               </div>
@@ -1786,55 +1762,6 @@ export default function ManageSliitTransit() {
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* SECTION 5: Traffic & Delay Announcement */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2 text-rose-600 dark:text-rose-400 font-black text-xs uppercase tracking-wider">
-                    <AlertTriangle className="w-3.5 h-3.5" />
-                    <span>5. Live Delay Notice & Announcements (ප්‍රමාද දැනුම්දීම්)</span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1">
-                    <button
-                      type="button"
-                      onClick={() => setFormData({ ...formData, delayNotice: '', status: 'Active' })}
-                      className="px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold cursor-pointer transition-colors"
-                    >
-                      ✅ On Schedule
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setFormData({ ...formData, delayNotice: 'Heavy traffic reported. Expected delay of approx 15 minutes.' })}
-                      className="px-2 py-0.5 rounded-lg bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 text-[10px] font-bold cursor-pointer transition-colors"
-                    >
-                      ⚠️ 15m Delay
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setFormData({ ...formData, delayNotice: 'Slow traffic due to adverse weather and heavy rain.' })}
-                      className="px-2 py-0.5 rounded-lg bg-blue-100 hover:bg-blue-200 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 text-[10px] font-bold cursor-pointer transition-colors"
-                    >
-                      🌧️ Heavy Rain
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setFormData({ ...formData, delayNotice: 'ශිෂ්‍ය බස් රථය නඩත්තු කටයුතු (Scheduled Maintenance) සඳහා යොමු කර ඇති බැවින් ධාවනය නොවේ.', status: 'Maintenance' })}
-                      className="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-[10px] font-bold cursor-pointer transition-colors"
-                    >
-                      🔧 Maintenance
-                    </button>
-                  </div>
-                </div>
-
-                <input
-                  type="text"
-                  value={formData.delayNotice || ''}
-                  onChange={(e) => setFormData({ ...formData, delayNotice: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
-                  placeholder="e.g. Normal Traffic. Operating smoothly on schedule."
-                />
               </div>
 
               {/* Note about Route Map & Drawing Studio */}

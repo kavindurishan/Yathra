@@ -73,21 +73,22 @@ export default function App() {
   const { isAdmin } = useAuth();
   const isAdminPath = location.pathname.startsWith('/admin');
   const hasAdminAccess = isAdmin;
+  const showAdminPinGate = isAdminPath && !hasAdminAccess;
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors flex flex-col font-sans">
+      <div className={`${isAdminPath && hasAdminAccess ? 'h-screen overflow-hidden' : 'min-h-screen'} bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors flex flex-col font-sans`}>
         {/* Auto-scroll to top on route and search query changes */}
         <ScrollToTop />
 
-        {/* Global Navigation header (Only shown on Customer side, not on Admin console) */}
-        {!isAdminPath && <Navbar className="no-print" />}
+        {/* Global Navigation header (Shown on Customer side and inside unlocked Admin Panel; hidden on Admin PIN gate) */}
+        {!showAdminPinGate && <Navbar className="no-print" />}
 
         {/* Early Access Announcement Banner */}
         {!isAdminPath && <LaunchAnnouncementBanner />}
 
         {/* Main Page Content Body */}
-        <main className={`flex-grow ${isAdminPath && hasAdminAccess ? 'h-screen overflow-hidden' : ''}`}>
+        <main className={`flex-grow ${isAdminPath && hasAdminAccess ? 'flex-1 min-h-0 overflow-hidden' : ''}`}>
           <ErrorBoundary>
             <Routes>
               {/* Public customer routes */}

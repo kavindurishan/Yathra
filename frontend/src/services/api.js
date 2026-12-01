@@ -16,7 +16,7 @@ const getBaseUrl = () => {
 const BASE_URL = getBaseUrl();
 
 const request = async (endpoint, options = {}) => {
-  const adminToken = typeof window !== 'undefined' ? localStorage.getItem('yathra_admin_token') : null;
+  const adminToken = typeof window !== 'undefined' ? (sessionStorage.getItem('yathra_admin_token') || localStorage.getItem('yathra_admin_token')) : null;
   const userToken = typeof window !== 'undefined' ? (localStorage.getItem('yathra_token') || localStorage.getItem('tripzo_token')) : null;
   
   const isAdminPath = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
@@ -48,9 +48,9 @@ const request = async (endpoint, options = {}) => {
         });
         const pinData = await pinRes.json();
         if (pinData && pinData.success && pinData.token) {
-          localStorage.setItem('yathra_admin_token', pinData.token);
+          sessionStorage.setItem('yathra_admin_token', pinData.token);
           if (pinData.user) {
-            localStorage.setItem('yathra_admin_user', JSON.stringify(pinData.user));
+            sessionStorage.setItem('yathra_admin_user', JSON.stringify(pinData.user));
           }
           config.headers['Authorization'] = `Bearer ${pinData.token}`;
           res = await fetch(`${BASE_URL}${endpoint}`, config);

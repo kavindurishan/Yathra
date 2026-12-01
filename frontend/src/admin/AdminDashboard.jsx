@@ -208,6 +208,8 @@ export default function AdminDashboard() {
           </button>
           <button
             onClick={() => {
+              sessionStorage.removeItem('yathra_admin_token');
+              sessionStorage.removeItem('yathra_admin_user');
               localStorage.removeItem('yathra_admin_token');
               localStorage.removeItem('yathra_admin_user');
               window.location.reload();

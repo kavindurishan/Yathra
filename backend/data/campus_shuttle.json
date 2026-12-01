@@ -294,20 +294,20 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.88422,
-      "lng": 79.90292,
-      "speed": 35,
-      "currentHalt": "Pitakotte Junction",
-      "nextHalt": "Beddagana ",
-      "nextHaltEta": "10 mins",
+      "lat": 6.79573,
+      "lng": 79.888,
+      "speed": 42,
+      "currentHalt": "Katubedda K Zone",
+      "nextHalt": "Soysa Flat",
+      "nextHaltEta": "7 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 20,
-      "lastUpdated": "2026-11-26T03:57:54.287Z"
+      "simulationIndex": 7,
+      "lastUpdated": "2026-12-01T04:50:33.565Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-11-26T03:57:54.290Z",
+    "updatedAt": "2026-12-01T04:50:33.570Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

@@ -22,7 +22,8 @@ export default function Navbar() {
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
 
-  const displayUser = user || (isAdminUnlocked ? adminUser : null);
+  const isAdminPath = location.pathname.startsWith('/admin');
+  const displayUser = isAdminPath ? (adminUser || user) : user;
 
   // Refs for click-outside detection
   const notifRef = useRef(null);
@@ -76,11 +77,15 @@ export default function Navbar() {
   };
 
   const handleLogout = () => {
-    const onlyAdminSession = !user && isAdminUnlocked;
+    if (isAdminPath) {
+      lockAdmin();
+      setProfileDropdownOpen(false);
+      navigate('/admin');
+      return;
+    }
     if (user) logout();
-    if (onlyAdminSession) lockAdmin();
     setProfileDropdownOpen(false);
-    navigate(onlyAdminSession ? '/admin' : '/login');
+    navigate('/login');
   };
 
   const unreadCount = notifications.filter(n => !n.read).length;
@@ -165,7 +170,7 @@ export default function Navbar() {
               >
                 Find Buses
               </Link>
-              {user && !isAdmin && (
+              {user && !isAdminPath && (
                 <Link 
                   to="/bookings" 
                   className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === '/bookings' ? 'text-primary-600 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/20' : 'text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400'}`}
@@ -199,18 +204,19 @@ export default function Navbar() {
               {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
 
+            {/* Admin Quick Entry (Only visible in an Admin-unlocked session) */}
+            {isAdmin && !isAdminPath && (
+              <Link 
+                to="/admin" 
+                className="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-accent-emerald dark:bg-emerald-950/20 dark:text-emerald-400 text-xs font-semibold border border-emerald-200/50 dark:border-emerald-800/30 hover:scale-[1.02] transition-transform"
+              >
+                <ShieldAlert className="w-4 h-4" />
+                <span>Admin Panel</span>
+              </Link>
+            )}
+
             {displayUser && (
               <>
-                {/* Admin Quick Entry (Only visible when Admin is authenticated) */}
-                {isAdmin && (
-                  <Link 
-                    to="/admin" 
-                    className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-accent-emerald dark:bg-emerald-950/20 dark:text-emerald-400 text-xs font-semibold border border-emerald-200/50 dark:border-emerald-800/30 hover:scale-[1.02] transition-transform"
-                  >
-                    <ShieldAlert className="w-4 h-4" />
-                    <span className="hidden sm:inline">Admin Panel</span>
-                  </Link>
-                )}
 
                 {/* Notifications Bell */}
                 <div ref={notifRef} className="relative">
@@ -309,24 +315,24 @@ export default function Navbar() {
                         </div>
                       </div>
                       <Link 
-                        to={isAdmin ? "/admin" : "/bookings"} 
+                        to={isAdminPath ? "/admin" : "/bookings"} 
                         onClick={() => setProfileDropdownOpen(false)}
                         className="flex items-center space-x-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/50"
                       >
                         <UserIcon className="w-4 h-4" />
-                        <span>{isAdmin ? 'Admin Console' : 'My Account'}</span>
+                        <span>{isAdminPath ? 'Admin Console' : 'My Account'}</span>
                       </Link>
-                      {isAdminUnlocked && !user && (
+                      {isAdminPath && (
                         <Link
-                          to="/login"
+                          to="/"
                           onClick={() => setProfileDropdownOpen(false)}
                           className="flex items-center space-x-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/50"
                         >
                           <Compass className="w-4 h-4" />
-                          <span>Customer Login</span>
+                          <span>View Customer Site</span>
                         </Link>
                       )}
-                      {isAdminUnlocked && user && (
+                      {isAdminUnlocked && user && !isAdminPath && (
                         <button
                           onClick={() => {
                             lockAdmin();
@@ -343,7 +349,7 @@ export default function Navbar() {
                         className="flex items-center space-x-2 w-full text-left px-4 py-2 text-sm text-accent-rose hover:bg-rose-50 dark:hover:bg-rose-950/20"
                       >
                         <LogOut className="w-4 h-4" />
-                        <span>{!user && isAdminUnlocked ? 'Lock Admin & Exit' : 'Log Out'}</span>
+                        <span>{isAdminPath && !user ? 'Lock Admin & Exit' : 'Log Out'}</span>
                       </button>
                     </div>
                   )}
@@ -463,7 +469,7 @@ export default function Navbar() {
           >
             Find Buses
           </Link>
-          {user && !isAdmin && (
+          {user && !isAdminPath && (
             <Link 
               to="/bookings" 
               onClick={() => setMobileMenuOpen(false)}
@@ -486,7 +492,7 @@ export default function Navbar() {
           >
             Contact
           </Link>
-          {isAdmin && (
+          {isAdmin && !isAdminPath && (
             <Link
               to="/admin"
               onClick={() => setMobileMenuOpen(false)}

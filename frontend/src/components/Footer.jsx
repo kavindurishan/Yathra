@@ -211,11 +211,6 @@ export default function Footer() {
                   Contact &amp; Support
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="text-slate-500 hover:text-slate-300 transition-colors inline-block py-0.5">
-                  Operator Login
-                </Link>
-              </li>
             </ul>
           </div>
 

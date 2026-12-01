@@ -8,22 +8,22 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('yathra_token') || localStorage.getItem('tripzo_token') || null);
   const [loading, setLoading] = useState(true);
 
-  // 2. Isolated Admin Console Terminal Session (Gated by Master PIN)
+  // 2. Isolated Admin Console Terminal Session (Gated by Master PIN, scoped to browser tab session)
   const [adminToken, setAdminToken] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('yathra_admin_token') || null;
+      return sessionStorage.getItem('yathra_admin_token') || null;
     }
     return null;
   });
   const [adminUser, setAdminUser] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
-        const cached = localStorage.getItem('yathra_admin_user');
+        const cached = sessionStorage.getItem('yathra_admin_user');
         if (cached && cached !== 'undefined') {
           return JSON.parse(cached);
         }
       } catch (e) {
-        localStorage.removeItem('yathra_admin_user');
+        sessionStorage.removeItem('yathra_admin_user');
       }
     }
     return null;
@@ -35,22 +35,17 @@ export const AuthProvider = ({ children }) => {
     (user && (user.role === 'Admin' || user.role === 'Operator'))
   );
 
-  // Automatically separate any legacy admin sessions from customer session
+  // Clean up any legacy persistent admin tokens from localStorage and separate legacy admin customer sessions
   useEffect(() => {
     try {
+      localStorage.removeItem('yathra_admin_token');
+      localStorage.removeItem('yathra_admin_user');
+
       const cachedCustomer = localStorage.getItem('yathra_user');
       if (cachedCustomer && cachedCustomer !== 'undefined') {
         const parsed = JSON.parse(cachedCustomer);
         if (parsed && (parsed.role === 'Admin' || parsed.role === 'Operator')) {
-          // Migrate to isolated admin session if not already set
-          if (!localStorage.getItem('yathra_admin_token')) {
-            const legacyToken = localStorage.getItem('yathra_token') || 'admin_master_session';
-            localStorage.setItem('yathra_admin_token', legacyToken);
-            localStorage.setItem('yathra_admin_user', JSON.stringify(parsed));
-            setAdminToken(legacyToken);
-            setAdminUser(parsed);
-          }
-          // Remove from public customer session so customer side stays clean
+          // Remove from public customer session so customer side always stays clean
           localStorage.removeItem('yathra_user');
           localStorage.removeItem('yathra_token');
           localStorage.removeItem('tripzo_user');
@@ -65,7 +60,7 @@ export const AuthProvider = ({ children }) => {
 
     // Auto-upgrade offline admin token to real JWT if backend is reachable
     const autoUpgradeAdminToken = async () => {
-      const currentToken = localStorage.getItem('yathra_admin_token');
+      const currentToken = sessionStorage.getItem('yathra_admin_token');
       if (currentToken === 'mock_admin_token_2026' || currentToken === 'admin_master_session') {
         const cachedPin = localStorage.getItem('yathra_admin_pin') || '2026';
         try {
@@ -78,8 +73,8 @@ export const AuthProvider = ({ children }) => {
           if (data && data.success && data.token) {
             setAdminToken(data.token);
             setAdminUser(data.user);
-            localStorage.setItem('yathra_admin_token', data.token);
-            localStorage.setItem('yathra_admin_user', JSON.stringify(data.user));
+            sessionStorage.setItem('yathra_admin_token', data.token);
+            sessionStorage.setItem('yathra_admin_user', JSON.stringify(data.user));
           }
         } catch (err) {
           // Backend offline or unreachable, mock token remains valid via backend offline middleware
@@ -152,8 +147,8 @@ export const AuthProvider = ({ children }) => {
         // Store Admin/Operator login in the isolated admin session
         setAdminToken(data.token);
         setAdminUser(data.user);
-        localStorage.setItem('yathra_admin_token', data.token);
-        localStorage.setItem('yathra_admin_user', JSON.stringify(data.user));
+        sessionStorage.setItem('yathra_admin_token', data.token);
+        sessionStorage.setItem('yathra_admin_user', JSON.stringify(data.user));
         return { success: true, user: data.user };
       }
       setToken(data.token);
@@ -207,8 +202,8 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem('yathra_admin_pin', cleanPin);
         setAdminToken(data.token);
         setAdminUser(data.user);
-        localStorage.setItem('yathra_admin_token', data.token);
-        localStorage.setItem('yathra_admin_user', JSON.stringify(data.user));
+        sessionStorage.setItem('yathra_admin_token', data.token);
+        sessionStorage.setItem('yathra_admin_user', JSON.stringify(data.user));
         return { success: true, message: data.message };
       } else {
         return { success: false, message: data.message || 'Invalid Security PIN.' };
@@ -228,8 +223,8 @@ export const AuthProvider = ({ children }) => {
         const mockToken = 'mock_admin_token_2026';
         setAdminToken(mockToken);
         setAdminUser(mockAdmin);
-        localStorage.setItem('yathra_admin_token', mockToken);
-        localStorage.setItem('yathra_admin_user', JSON.stringify(mockAdmin));
+        sessionStorage.setItem('yathra_admin_token', mockToken);
+        sessionStorage.setItem('yathra_admin_user', JSON.stringify(mockAdmin));
         return { success: true };
       }
       return { success: false, message: 'Invalid Admin Security PIN.' };
@@ -239,6 +234,8 @@ export const AuthProvider = ({ children }) => {
   const lockAdmin = () => {
     setAdminToken(null);
     setAdminUser(null);
+    sessionStorage.removeItem('yathra_admin_token');
+    sessionStorage.removeItem('yathra_admin_user');
     localStorage.removeItem('yathra_admin_token');
     localStorage.removeItem('yathra_admin_user');
     // Also clear any legacy admin customer-session tokens if present

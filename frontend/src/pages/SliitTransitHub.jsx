@@ -28,7 +28,7 @@ export default function SliitTransitHub() {
   const [error, setError] = useState('');
   
   // Test Mode & Simulation State
-  const { user, login } = useAuth();
+  const { user, isAdmin, login } = useAuth();
   const [fastLoginLoading, setFastLoginLoading] = useState(false);
 
   const isSliitStudent = Boolean(
@@ -175,7 +175,7 @@ export default function SliitTransitHub() {
     if (showLoadingSpinner) setLoading(true);
     setError('');
     try {
-      const res = await api.campus.getAll(forceWindowActive);
+      const res = await api.campus.getAll(isAdmin || forceWindowActive, isAdmin ? 'admin' : '');
       if (res && res.success && res.shuttles && res.shuttles.length > 0) {
         // Ensure all shuttles have valid coordinates & latest stops from defaults if missing
         const enhanced = res.shuttles.map(s => {
@@ -260,7 +260,7 @@ export default function SliitTransitHub() {
       loadShuttles(false);
     }, 8000);
     return () => clearInterval(interval);
-  }, [forceWindowActive]);
+  }, [forceWindowActive, isAdmin]);
 
   // Continuous Live GPS Simulation Stream (Advances bus along waypoints every 5s without interrupting user zoom)
   useEffect(() => {
@@ -311,7 +311,7 @@ export default function SliitTransitHub() {
     return `https://maps.google.com/maps?saddr=${origin}&daddr=${daddr}&output=embed`;
   };
 
-  const isLive = Boolean(forceWindowActive || activeShuttle?.isWithinOperatingWindow);
+  const isLive = Boolean(isAdmin || forceWindowActive || activeShuttle?.isWithinOperatingWindow);
   const loc = activeShuttle?.currentLocation || {};
 
   const isMaintenance = activeShuttle?.status === 'Maintenance';
@@ -817,7 +817,7 @@ export default function SliitTransitHub() {
           {/* ============================================================== */}
           {/* LIVE GPS RADAR MAP CANVAS OR MAINTENANCE LOCKOUT DISPLAY       */}
           {/* ============================================================== */}
-          {!mapEnabled && !isMaintenanceOrInactive ? (
+          {!mapEnabled && !isAdmin && !isMaintenanceOrInactive ? (
             /* Outside operating window: Pattern 4 – Blue Neon Scan Lines */
             <div className="relative rounded-3xl overflow-hidden border-2 shadow-2xl h-[440px] sm:h-[500px] w-full flex flex-col items-center justify-center p-6 text-center"
               style={{ background: '#020814', borderColor: 'rgba(59,130,246,0.4)', boxShadow: '0 0 40px rgba(59,130,246,0.1)' }}>

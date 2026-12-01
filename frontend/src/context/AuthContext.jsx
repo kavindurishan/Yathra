@@ -30,6 +30,10 @@ export const AuthProvider = ({ children }) => {
   });
 
   const isAdminUnlocked = Boolean(adminToken && adminUser);
+  const isAdmin = Boolean(
+    isAdminUnlocked ||
+    (user && (user.role === 'Admin' || user.role === 'Operator'))
+  );
 
   // Automatically separate any legacy admin sessions from customer session
   useEffect(() => {
@@ -144,11 +148,19 @@ export const AuthProvider = ({ children }) => {
     });
     const data = await res.json();
     if (data.success) {
+      if (data.user && (data.user.role === 'Admin' || data.user.role === 'Operator')) {
+        // Store Admin/Operator login in the isolated admin session
+        setAdminToken(data.token);
+        setAdminUser(data.user);
+        localStorage.setItem('yathra_admin_token', data.token);
+        localStorage.setItem('yathra_admin_user', JSON.stringify(data.user));
+        return { success: true, user: data.user };
+      }
       setToken(data.token);
       setUser(data.user);
       localStorage.setItem('tripzo_user', JSON.stringify(data.user));
       localStorage.setItem('yathra_user', JSON.stringify(data.user));
-      return { success: true };
+      return { success: true, user: data.user };
     } else {
       return { success: false, message: data.message };
     }
@@ -183,7 +195,6 @@ export const AuthProvider = ({ children }) => {
 
   const loginWithPin = async (pin) => {
     const cleanPin = String(pin).trim();
-    localStorage.setItem('yathra_admin_pin', cleanPin);
     try {
       const res = await fetch('http://127.0.0.1:5000/api/admin/verify-pin', {
         method: 'POST',
@@ -193,6 +204,7 @@ export const AuthProvider = ({ children }) => {
       const data = await res.json();
       if (data.success && data.token) {
         // Authenticate ISOLATED Admin Console Session ONLY - Public customer session stays untouched
+        localStorage.setItem('yathra_admin_pin', cleanPin);
         setAdminToken(data.token);
         setAdminUser(data.user);
         localStorage.setItem('yathra_admin_token', data.token);
@@ -202,7 +214,7 @@ export const AuthProvider = ({ children }) => {
         return { success: false, message: data.message || 'Invalid Security PIN.' };
       }
     } catch (err) {
-      // Offline fallback
+      // Offline fallback: verify against previously saved PIN or default 2026
       const cachedPin = localStorage.getItem('yathra_admin_pin') || '2026';
       if (cleanPin === cachedPin) {
         const mockAdmin = {
@@ -229,6 +241,10 @@ export const AuthProvider = ({ children }) => {
     setAdminUser(null);
     localStorage.removeItem('yathra_admin_token');
     localStorage.removeItem('yathra_admin_user');
+    // Also clear any legacy admin customer-session tokens if present
+    if (user && (user.role === 'Admin' || user.role === 'Operator')) {
+      logout();
+    }
   };
 
   return (
@@ -243,6 +259,7 @@ export const AuthProvider = ({ children }) => {
       adminUser,
       adminToken,
       isAdminUnlocked,
+      isAdmin,
       lockAdmin
     }}>
       {children}

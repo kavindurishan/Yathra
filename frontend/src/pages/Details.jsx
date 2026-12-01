@@ -13,7 +13,8 @@ import {
 export default function Details() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, adminUser, isAdminUnlocked } = useAuth();
+  const activeUser = user || (isAdminUnlocked ? adminUser : null);
 
   const [schedule, setSchedule] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -188,15 +189,15 @@ export default function Details() {
       setSelectedSeats(updated);
       
       const isFirst = selectedSeats.length === 0;
-      const primaryPhone = passengers[selectedSeats[0]]?.phone || user?.phone || '';
-      const primaryEmail = passengers[selectedSeats[0]]?.email || user?.email || '';
+      const primaryPhone = passengers[selectedSeats[0]]?.phone || activeUser?.phone || '';
+      const primaryEmail = passengers[selectedSeats[0]]?.email || activeUser?.email || '';
 
       setPassengers({
         ...passengers,
         [seatNum]: { 
-          fullName: isFirst && user?.fullName ? user.fullName : '', 
-          phone: isFirst && user?.phone ? user.phone : primaryPhone,
-          email: isFirst && user?.email ? user.email : primaryEmail,
+          fullName: isFirst && activeUser?.fullName ? activeUser.fullName : '', 
+          phone: isFirst && activeUser?.phone ? activeUser.phone : primaryPhone,
+          email: isFirst && activeUser?.email ? activeUser.email : primaryEmail,
           age: '', 
           gender: 'Male' 
         }
@@ -266,7 +267,7 @@ export default function Details() {
 
   const handleCheckoutSubmit = async (e) => {
     e.preventDefault();
-    if (!user) {
+    if (!activeUser) {
       navigate('/login');
       return;
     }
@@ -288,7 +289,7 @@ export default function Details() {
       // Contact detail validation: ensures we have a valid contact phone for the passenger
       const contactPhone = (p.phone && p.phone.trim()) || 
                            (passengers[selectedSeats[0]]?.phone && passengers[selectedSeats[0]]?.phone.trim()) || 
-                           (user?.phone && user.phone.trim()) || '';
+                           (activeUser?.phone && activeUser.phone.trim()) || '';
 
       if (!contactPhone) {
         alert(`Please enter a contact phone number for Seat ${seat}. (හදිසි ඇමතුම් හා ගමන් තොරතුරු සඳහා දුරකථන අංකයක් අවශ්‍ය වේ)`);
@@ -298,7 +299,7 @@ export default function Details() {
       passArray.push({
         fullName: p.fullName.trim(),
         phone: (p.phone && p.phone.trim()) || contactPhone,
-        email: (p.email && p.email.trim()) || (passengers[selectedSeats[0]]?.email && passengers[selectedSeats[0]]?.email.trim()) || (user?.email || ''),
+        email: (p.email && p.email.trim()) || (passengers[selectedSeats[0]]?.email && passengers[selectedSeats[0]]?.email.trim()) || (activeUser?.email || ''),
         age: parseInt(p.age),
         gender: p.gender || 'Male',
         seatNumber: seat

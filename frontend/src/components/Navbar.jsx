@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, adminUser, isAdminUnlocked, isAdmin, logout, lockAdmin } = useAuth();
   const { darkMode, toggleDarkMode } = useTheme();
   const { settings, isBookingAllowed, openNoticeModal } = useLaunchSettings();
   const navigate = useNavigate();
@@ -21,6 +21,8 @@ export default function Navbar() {
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
+
+  const displayUser = user || (isAdminUnlocked ? adminUser : null);
 
   // Refs for click-outside detection
   const notifRef = useRef(null);
@@ -46,12 +48,12 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (user) {
+    if (displayUser) {
       loadNotifications();
       const interval = setInterval(loadNotifications, 10000);
       return () => clearInterval(interval);
     }
-  }, [user]);
+  }, [displayUser]);
 
   const loadNotifications = async () => {
     try {
@@ -74,13 +76,14 @@ export default function Navbar() {
   };
 
   const handleLogout = () => {
-    logout();
+    const onlyAdminSession = !user && isAdminUnlocked;
+    if (user) logout();
+    if (onlyAdminSession) lockAdmin();
     setProfileDropdownOpen(false);
-    navigate('/login');
+    navigate(onlyAdminSession ? '/admin' : '/login');
   };
 
   const unreadCount = notifications.filter(n => !n.read).length;
-  const isAdmin = user && (user.role === 'Admin' || user.role === 'Operator');
 
   const handleGoBack = () => {
     if (window.history.state && window.history.state.idx > 0) {
@@ -196,9 +199,9 @@ export default function Navbar() {
               {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
 
-            {user && (
+            {displayUser && (
               <>
-                {/* Admin Quick Entry */}
+                {/* Admin Quick Entry (Only visible when Admin is authenticated) */}
                 {isAdmin && (
                   <Link 
                     to="/admin" 
@@ -280,12 +283,12 @@ export default function Navbar() {
                     className="flex items-center space-x-1.5 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all focus:outline-none"
                   >
                     <div className="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center font-bold text-sm border border-primary-200/20">
-                      {user.fullName ? user.fullName[0].toUpperCase() : 'Y'}
+                      {displayUser.fullName ? displayUser.fullName[0].toUpperCase() : 'Y'}
                     </div>
                     <span className="hidden sm:inline text-sm font-semibold text-slate-700 dark:text-slate-300">
-                      {user.fullName ? user.fullName.split(' ')[0] : 'User'}
+                      {displayUser.fullName ? displayUser.fullName.split(' ')[0] : 'User'}
                     </span>
-                    {Boolean(user?.isSliitStudent || (user?.email && (user.email.endsWith('@my.sliit.lk') || user.email.endsWith('@sliit.lk')))) && (
+                    {Boolean(displayUser?.isSliitStudent || (displayUser?.email && (displayUser.email.endsWith('@my.sliit.lk') || displayUser.email.endsWith('@sliit.lk')))) && (
                       <span className="hidden md:inline-flex px-1.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[10px] font-black">
                         🎓 SLIIT
                       </span>
@@ -294,31 +297,53 @@ export default function Navbar() {
 
                   {/* Profile Dropdown */}
                   {profileDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-48 rounded-xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden py-1">
+                    <div className="absolute right-0 mt-2 w-52 rounded-xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden py-1">
                       <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800/60">
                         <p className="text-xs font-semibold text-slate-400">Signed in as</p>
-                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{user.email}</p>
+                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{displayUser.email}</p>
                         <div className="flex items-center gap-1 mt-1">
-                          <p className="text-[10px] text-primary-500 font-bold bg-primary-50 dark:bg-primary-950/30 px-1.5 py-0.5 rounded uppercase tracking-wider">{user.role}</p>
-                          {Boolean(user?.isSliitStudent || (user?.email && (user.email.endsWith('@my.sliit.lk') || user.email.endsWith('@sliit.lk')))) && (
+                          <p className="text-[10px] text-primary-500 font-bold bg-primary-50 dark:bg-primary-950/30 px-1.5 py-0.5 rounded uppercase tracking-wider">{displayUser.role}</p>
+                          {Boolean(displayUser?.isSliitStudent || (displayUser?.email && (displayUser.email.endsWith('@my.sliit.lk') || displayUser.email.endsWith('@sliit.lk')))) && (
                             <p className="text-[10px] text-blue-600 dark:text-blue-400 font-black bg-blue-50 dark:bg-blue-950/40 px-1.5 py-0.5 rounded">🎓 SLIIT</p>
                           )}
                         </div>
                       </div>
                       <Link 
-                        to={isAdmin ? "/admin/settings" : "/bookings"} 
+                        to={isAdmin ? "/admin" : "/bookings"} 
                         onClick={() => setProfileDropdownOpen(false)}
                         className="flex items-center space-x-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/50"
                       >
                         <UserIcon className="w-4 h-4" />
-                        <span>My Account</span>
+                        <span>{isAdmin ? 'Admin Console' : 'My Account'}</span>
                       </Link>
+                      {isAdminUnlocked && !user && (
+                        <Link
+                          to="/login"
+                          onClick={() => setProfileDropdownOpen(false)}
+                          className="flex items-center space-x-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/50"
+                        >
+                          <Compass className="w-4 h-4" />
+                          <span>Customer Login</span>
+                        </Link>
+                      )}
+                      {isAdminUnlocked && user && (
+                        <button
+                          onClick={() => {
+                            lockAdmin();
+                            setProfileDropdownOpen(false);
+                          }}
+                          className="flex items-center space-x-2 w-full text-left px-4 py-2 text-sm text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/20"
+                        >
+                          <ShieldAlert className="w-4 h-4" />
+                          <span>Lock Admin Session</span>
+                        </button>
+                      )}
                       <button 
                         onClick={handleLogout}
                         className="flex items-center space-x-2 w-full text-left px-4 py-2 text-sm text-accent-rose hover:bg-rose-50 dark:hover:bg-rose-950/20"
                       >
                         <LogOut className="w-4 h-4" />
-                        <span>Log Out</span>
+                        <span>{!user && isAdminUnlocked ? 'Lock Admin & Exit' : 'Log Out'}</span>
                       </button>
                     </div>
                   )}
@@ -326,7 +351,7 @@ export default function Navbar() {
               </>
             )}
 
-            {!user && (
+            {!displayUser && (
               <div className="hidden sm:flex items-center space-x-1.5">
                 <Link 
                   to="/login"
@@ -461,7 +486,17 @@ export default function Navbar() {
           >
             Contact
           </Link>
-          {!user && (
+          {isAdmin && (
+            <Link
+              to="/admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center space-x-2 px-3 py-2 rounded-lg text-base font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30"
+            >
+              <ShieldAlert className="w-4 h-4" />
+              <span>Admin Panel</span>
+            </Link>
+          )}
+          {!displayUser && (
             <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col space-y-2">
               <Link 
                 to="/login"

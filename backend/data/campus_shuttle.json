@@ -294,20 +294,20 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.87652,
-      "lng": 79.90052,
-      "speed": 43,
-      "currentHalt": "Jubilee Post",
-      "nextHalt": "Pitakotte Junction",
-      "nextHaltEta": "9 mins",
+      "lat": 6.88422,
+      "lng": 79.90292,
+      "speed": 35,
+      "currentHalt": "Pitakotte Junction",
+      "nextHalt": "Beddagana ",
+      "nextHaltEta": "10 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 19,
-      "lastUpdated": "2026-11-24T14:46:44.961Z"
+      "simulationIndex": 20,
+      "lastUpdated": "2026-11-26T03:57:54.287Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-11-25T05:55:38.047Z",
+    "updatedAt": "2026-11-26T03:57:54.290Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",
@@ -388,7 +388,7 @@
     "_id": "sliit-negombo",
     "routeId": "sliit-negombo",
     "routeNumber": "SLIIT-SH-02",
-    "routeName": "Negombo ⇄ SLIIT Malabe Highway Shuttle",
+    "routeName": "Negombo ⇄ SLIIT Malabe Shuttle",
     "routeNameSi": "",
     "origin": "Negombo Bus Stand",
     "destination": "SLIIT Malabe Campus",
@@ -519,7 +519,7 @@
       "simulationIndex": 3,
       "lastUpdated": "2026-11-21T08:38:22.176Z"
     },
-    "delayNotice": "",
+    "delayNotice": "Operating smoothly on schedule.",
     "status": "Active",
     "fareCategories": [
       {
@@ -568,13 +568,13 @@
         "description": "Kelaniya, Bandarawatta & Kaduwela expressway link"
       }
     ],
-    "updatedAt": "2026-11-25T06:40:39.398Z"
+    "updatedAt": "2026-11-26T03:59:59.051Z"
   },
   {
     "_id": "sliit-minuwangoda",
     "routeId": "sliit-minuwangoda",
     "routeNumber": "SLIIT-SH-03",
-    "routeName": "Minuwangoda ⇄ SLIIT Malabe Highway Shuttle",
+    "routeName": "Minuwangoda ⇄ SLIIT Malabe Shuttle",
     "routeNameSi": "",
     "origin": "Minuwangoda Bus Stand",
     "destination": "SLIIT Malabe Campus",
@@ -752,13 +752,14 @@
         ],
         "description": "Expressway outer circular interchange & Kaduwela ramp"
       }
-    ]
+    ],
+    "updatedAt": "2026-11-26T04:00:08.160Z"
   },
   {
     "_id": "sliit-ganemulla",
     "routeId": "sliit-ganemulla",
     "routeNumber": "SLIIT-SH-04",
-    "routeName": "Ganemulla ⇄ SLIIT Malabe Highway Shuttle",
+    "routeName": "Ganemulla ⇄ SLIIT Malabe Shuttle",
     "routeNameSi": "",
     "origin": "Ganemulla Bus Stand",
     "destination": "SLIIT Malabe Campus",
@@ -905,6 +906,6 @@
         "description": "Kaduwela town & Malabe junction connection"
       }
     ],
-    "updatedAt": "2026-11-21T09:14:40.558Z"
+    "updatedAt": "2026-11-26T04:00:20.646Z"
   }
 ]

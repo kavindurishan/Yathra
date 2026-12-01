@@ -46,14 +46,16 @@ export function Login() {
     try {
       const res = await login(trimmedEmail, password);
       if (res.success) {
-        let cachedUser = {};
-        try {
-          const userStr = localStorage.getItem('yathra_user') || localStorage.getItem('tripzo_user');
-          if (userStr && userStr !== 'undefined') {
-            cachedUser = JSON.parse(userStr);
+        let cachedUser = res.user || {};
+        if (!cachedUser.role) {
+          try {
+            const userStr = localStorage.getItem('yathra_user') || localStorage.getItem('tripzo_user');
+            if (userStr && userStr !== 'undefined') {
+              cachedUser = JSON.parse(userStr);
+            }
+          } catch (e) {
+            cachedUser = {};
           }
-        } catch (e) {
-          cachedUser = {};
         }
         if (cachedUser && (cachedUser.role === 'Admin' || cachedUser.role === 'Operator')) {
           navigate('/admin');

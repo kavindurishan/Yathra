@@ -17,7 +17,7 @@ const DEFAULT_SETTINGS = {
 };
 
 export const LaunchSettingsProvider = ({ children }) => {
-  const { user } = useAuth();
+  const { user, adminUser, isAdminUnlocked, isAdmin: authIsAdmin } = useAuth();
   const [settings, setSettings] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -36,7 +36,12 @@ export const LaunchSettingsProvider = ({ children }) => {
   const [isNoticeModalOpen, setIsNoticeModalOpen] = useState(false);
 
   const safeSettings = settings || DEFAULT_SETTINGS;
-  const isAdmin = Boolean(user && (user.role === 'Admin' || user.role === 'Operator'));
+  const isAdmin = Boolean(
+    authIsAdmin ||
+    isAdminUnlocked ||
+    (adminUser && (adminUser.role === 'Admin' || adminUser.role === 'Operator')) ||
+    (user && (user.role === 'Admin' || user.role === 'Operator'))
+  );
   const isBookingAllowed = Boolean(safeSettings.publicBookingActive || (isAdmin && safeSettings.allowAdminBypass));
 
   useEffect(() => {

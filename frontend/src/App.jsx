@@ -41,16 +41,15 @@ function RouteLoadingFallback() {
 }
 
 function PrivateRoute({ children }) {
-  const { user, loading } = useAuth();
+  const { user, isAdminUnlocked, loading } = useAuth();
   if (loading) return <RouteLoadingFallback />;
-  return user ? children : <Navigate to="/login" />;
+  return (user || isAdminUnlocked) ? children : <Navigate to="/login" />;
 }
 
 function AdminRoute({ children }) {
-  const { user, isAdminUnlocked, loading } = useAuth();
+  const { isAdmin, loading } = useAuth();
   if (loading) return <RouteLoadingFallback />;
-  const hasAdminAccess = isAdminUnlocked || (user && (user.role === 'Admin' || user.role === 'Operator'));
-  return hasAdminAccess ? children : <AdminPinGate />;
+  return isAdmin ? children : <AdminPinGate />;
 }
 
 // Guard for Public Booking Routes: allows Admins, blocks normal users when in Maintenance/Early Access
@@ -71,9 +70,9 @@ function PublicBookingRouteGuard({ children }) {
 
 export default function App() {
   const location = useLocation();
-  const { user, isAdminUnlocked } = useAuth();
+  const { isAdmin } = useAuth();
   const isAdminPath = location.pathname.startsWith('/admin');
-  const hasAdminAccess = isAdminUnlocked || (user && (user.role === 'Admin' || user.role === 'Operator'));
+  const hasAdminAccess = isAdmin;
 
   return (
     <ErrorBoundary>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLaunchSettings } from '../context/LaunchSettingsContext';
 import YathraBrandLogo from '../components/YathraBrandLogo';
 import { 
   ShieldCheck, ShieldAlert, KeyRound, ArrowLeft, 
@@ -10,6 +11,8 @@ import {
 export default function AdminPinGate() {
   const navigate = useNavigate();
   const { loginWithPin } = useAuth();
+  const { settings } = useLaunchSettings();
+  const expectedPinLength = Math.min(6, Math.max(4, String(settings?.adminSecurityPin || '2026').trim().length));
   
   const [pin, setPin] = useState('');
   const [error, setError] = useState('');
@@ -55,7 +58,7 @@ export default function AdminPinGate() {
       const nextPin = pin + digit;
       setPin(nextPin);
       setError('');
-      if (nextPin.length === 4) {
+      if (nextPin.length === expectedPinLength) {
         submitPin(nextPin);
       }
     }
@@ -144,7 +147,7 @@ export default function AdminPinGate() {
 
         {/* PIN Indicators (4-6 Circles) */}
         <div className={`flex items-center justify-center space-x-3 mb-6 transition-transform ${shake ? 'animate-bounce text-rose-500' : ''}`}>
-          {[0, 1, 2, 3].map((idx) => {
+          {Array.from({ length: expectedPinLength }).map((_, idx) => {
             const isFilled = pin.length > idx;
             return (
               <div

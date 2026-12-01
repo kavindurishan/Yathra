@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import { getTrilingualCity } from '../services/cityTranslations';
 import { 
-  X, Compass, MapPin, Clock, Phone, MessageSquare, 
+  X, Compass, MapPin, Clock, Phone, 
   RefreshCcw, AlertTriangle, CheckCircle, Navigation, Bus
 } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 
 export default function LiveBusTrackerModal({ bookingId, onClose }) {
   const [trackingData, setTrackingData] = useState(null);
@@ -352,7 +353,7 @@ export default function LiveBusTrackerModal({ bookingId, onClose }) {
                     rel="noreferrer"
                     className="flex-1 sm:flex-none px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 shadow-md shadow-emerald-500/10 transition-all"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <WhatsAppIcon className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
                   </a>
                 </div>

@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { 
-  Bus, MapPin, Compass, Navigation, Phone, MessageSquare, 
+  Bus, MapPin, Compass, Navigation, Phone, 
   Clock, Shield, AlertTriangle, CheckCircle2, RefreshCw, 
   Layers, ExternalLink, Sparkles, ChevronRight, Play, Eye, EyeOff,
   CreditCard, ArrowLeft, Radio, GraduationCap, LogIn, ShieldCheck,
   Tag, Bookmark, Check, Wrench, BellRing, AlertOctagon, ShieldAlert, X
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { DEFAULT_SLIIT_SHUTTLES } from '../data/sliitTransitData';
@@ -780,7 +781,7 @@ export default function SliitTransitHub() {
                     className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-all cursor-pointer"
                     title="WhatsApp Driver"
                   >
-                    <MessageSquare className="w-3 h-3" />
+                    <WhatsAppIcon className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
@@ -982,7 +983,7 @@ export default function SliitTransitHub() {
                       className="p-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-all cursor-pointer"
                       title="WhatsApp Driver"
                     >
-                      <MessageSquare className="w-4 h-4" />
+                      <WhatsAppIcon className="w-4 h-4" />
                     </a>
                   </div>
                 </div>

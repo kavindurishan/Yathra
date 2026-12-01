@@ -6,8 +6,9 @@ import LiveBusTrackerModal from '../components/LiveBusTrackerModal';
 import YathraBrandLogo from '../components/YathraBrandLogo';
 import { 
   Printer, ArrowLeft, Calendar, Compass, MapPin, 
-  User, CheckCircle, Smartphone, Info, Bus, Phone, MessageSquare, AlertTriangle, Mail
+  User, CheckCircle, Smartphone, Info, Bus, Phone, AlertTriangle, Mail
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/SocialIcons';
 
 export default function Ticket() {
   const { bookingId } = useParams();
@@ -207,7 +208,7 @@ export default function Ticket() {
               rel="noreferrer"
               className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[11px] flex items-center space-x-1 shadow-sm"
             >
-              <MessageSquare className="w-3 h-3" />
+              <WhatsAppIcon className="w-3 h-3" />
               <span>WhatsApp</span>
             </a>
           </div>

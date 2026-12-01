@@ -8,7 +8,7 @@ import { useLaunchSettings } from '../context/LaunchSettingsContext';
 import { 
   Phone, Mail, MapPin, Clock, ShieldCheck, 
   Bus, Compass, Heart, ArrowRight, Shield, X, 
-  MessageSquare, Lock, Navigation, Sparkles, CheckCircle2, ChevronRight
+  Lock, Navigation, Sparkles, CheckCircle2, ChevronRight
 } from 'lucide-react';
 
 export default function Footer() {
@@ -325,7 +325,7 @@ export default function Footer() {
                 className="flex items-center space-x-2.5 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white transition-all group"
               >
                 <div className="w-7 h-7 rounded-lg bg-emerald-950 border border-emerald-800/60 flex items-center justify-center text-emerald-400 shrink-0">
-                  <MessageSquare className="w-3.5 h-3.5" />
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <span className="text-[9px] uppercase font-bold text-slate-500 block">WhatsApp Coach Desk</span>

@@ -661,180 +661,201 @@ export default function SliitTransitHub() {
             )}
           
                     {/* ============================================================== */}
-          {/* KEY DETAILS GRID: Ticket Fare, Shuttle Coach, Driver & Occupancy */}
+          {/* EXECUTIVE LANDSCAPE DECK (DESIGN B): Fares, Coach, Schedule    */}
           {/* ============================================================== */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-stretch">
-            
-            {/* Card 1: Ticket Fare - All Stages Displayed Separately */}
-            <div className="lg:col-span-4 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-1.5">
-              <div className="flex items-center justify-between text-slate-400">
-                <span className="text-[11px] font-bold uppercase tracking-wider">Ticket Fare</span>
-                <div className="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                  <CreditCard className="w-3.5 h-3.5" />
-                </div>
-              </div>
+          {(() => {
+            const fares = activeShuttle.fareCategories || [];
+            const fareGridClass = fares.length === 1 ? 'grid-cols-1' : fares.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3';
+            const isPanadura = activeShuttle?.routeId === 'sliit-panadura' || String(activeShuttle?.origin || '').toLowerCase().includes('panadura');
+            const morningStart = isPanadura ? '06:10 AM' : (activeShuttle.departureTimeMorning || '06:10 AM');
+            const morningEnd = isPanadura ? '08:00 AM' : (activeShuttle.arrivalTimeMorning || '08:00 AM');
+            const weekdayReturn = isPanadura ? '05:40 PM' : (activeShuttle.departureTimeEvening || '05:40 PM');
+            const saturdayReturn = isPanadura ? '08:10 PM' : (activeShuttle.arrivalTimeEvening || '08:10 PM');
+            const originLabel = isPanadura ? 'Panadura' : (activeShuttle.origin?.split(' ')[0] || 'Origin');
+            const cleanWa = String(activeShuttle.driverWhatsapp || '94771234567').replace(/[^0-9]/g, '');
 
-              <div className="space-y-1 my-0.5">
-                {activeShuttle.fareCategories && activeShuttle.fareCategories.length > 0 ? (
-                  activeShuttle.fareCategories.map((cat, cIdx) => (
+            return (
+              <div className="relative rounded-3xl overflow-hidden border border-slate-200/90 dark:border-blue-500/25 bg-white dark:bg-gradient-to-br dark:from-slate-950 dark:via-blue-950/90 dark:to-slate-900 shadow-lg shadow-slate-200/60 dark:shadow-2xl dark:shadow-blue-950/40 transition-all duration-300">
+                {/* Ambient Corner Glow Orbs */}
+                <div className="absolute -top-20 -left-16 w-56 h-56 rounded-full bg-blue-500/10 dark:bg-blue-500/15 blur-3xl pointer-events-none" />
+                <div className="absolute -bottom-20 -right-16 w-56 h-56 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl pointer-events-none" />
+
+                {/* Top Specular Gradient Accent Strip */}
+                <div className="h-[2.5px] w-full bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-600 relative overflow-hidden">
+                  <div className="animate-deck-sweep absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                </div>
+
+                <div className="relative z-10 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-0 items-center">
+
+                  {/* Column 1: Ticket Fares */}
+                  <div className="lg:col-span-4 lg:pr-5 flex flex-col justify-between gap-2.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-2">
+                        <div className="w-6 h-6 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-sky-400 flex items-center justify-center border border-blue-200/70 dark:border-sky-500/25">
+                          <CreditCard className="w-3.5 h-3.5" />
+                        </div>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-blue-200/80">
+                          Ticket Fares
+                        </span>
+                      </div>
+                    </div>
+
+                    {fares.length > 0 ? (
+                      <div className={`grid ${fareGridClass} gap-2`}>
+                        {fares.map((cat, cIdx) => {
+                          const townName = cat.fromStop || (cat.categoryName ? cat.categoryName.replace(/\s*to\s*SLIIT.*$/i, '').trim() : `Stage ${cIdx + 1}`);
+                          return (
+                            <div
+                              key={cat.id || cIdx}
+                              className="group p-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-blue-500/20 hover:-translate-y-0.5 hover:border-blue-500/60 hover:shadow-md hover:shadow-blue-500/10 transition-all duration-300 cursor-default"
+                            >
+                              <div className="text-[10px] font-bold text-blue-600 dark:text-sky-400 uppercase tracking-wider">
+                                Stage {cIdx + 1}
+                              </div>
+                              <div className="text-base sm:text-lg font-black tabular-nums text-slate-900 dark:text-white leading-tight mt-0.5">
+                                Rs. {cat.fare}
+                              </div>
+                              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                {townName}
+                              </div>
+                              <div className="h-[2px] w-4 group-hover:w-full bg-gradient-to-r from-blue-500 to-sky-400 rounded-full transition-all duration-300 mt-1.5" />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-blue-500/20 flex items-baseline space-x-1.5">
+                        <span className="text-xl font-black tabular-nums text-slate-900 dark:text-white">
+                          Rs. {activeShuttle.fare}
+                        </span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">/ single ride</span>
+                      </div>
+                    )}
+
+                    <span className="text-[11px] text-slate-400 dark:text-slate-400/90 font-medium">
+                      Direct daily cash payment to bus conductor.
+                    </span>
+                  </div>
+
+                  {/* Column 2: Square Coach Photo + Coach Identity + Driver Contact */}
+                  <div className="lg:col-span-4 lg:px-5 lg:border-x border-slate-200/80 dark:border-slate-800/80 pt-4 lg:pt-0 border-t lg:border-t-0 flex items-center gap-4">
                     <div
-                      key={cat.id || cIdx}
-                      className="flex items-center justify-between py-1 px-2 rounded-lg bg-slate-50 dark:bg-slate-950/80 border border-slate-200/60 dark:border-slate-800 text-xs"
+                      onClick={() => setIsBusPhotoModalOpen(true)}
+                      className="p-[2px] rounded-2xl bg-gradient-to-br from-blue-500/75 via-sky-400/60 to-indigo-500/75 shadow-lg shadow-blue-500/15 hover:shadow-blue-500/30 transition-all duration-300 shrink-0 cursor-pointer group"
+                      title="Click to inspect full bus photo"
                     >
-                      <div className="flex items-center space-x-1.5 truncate pr-2">
-                        <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/90 text-amber-800 dark:text-amber-300">
-                          Stage #{cIdx + 1}
-                        </span>
-                        <span className="font-bold text-slate-800 dark:text-slate-200 truncate text-[11px]">
-                          {cat.categoryName || `${cat.fromStop} to SLIIT`}
+                      <div className="w-24 h-24 sm:w-28 sm:h-28 aspect-square rounded-[14px] overflow-hidden bg-slate-100 dark:bg-slate-950">
+                        <img
+                          src={activeShuttle.busImage || activeShuttle.image || '/krm_express_bus.jpg'}
+                          alt={activeShuttle.busName || activeShuttle.busNumber}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                          onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="min-w-0 flex-1 space-y-2.5">
+                      <div>
+                        <div className="flex items-center space-x-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-blue-200/70">
+                            Shuttle Coach
+                          </span>
+                        </div>
+                        <h4 className="text-sm sm:text-base font-black text-slate-900 dark:text-white truncate mt-0.5">
+                          {activeShuttle.busName || 'SLIIT Campus Express'}
+                        </h4>
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-sky-300 border border-blue-200/80 dark:border-sky-500/25 font-mono text-[11px] font-bold">
+                          {activeShuttle.busNumber}
                         </span>
                       </div>
-                      <span className="font-black text-slate-900 dark:text-white shrink-0 text-xs">
-                        Rs. {cat.fare}
+
+                      <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                            {activeShuttle.driverName || 'Campus Driver'}
+                          </div>
+                          <div className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 truncate">
+                            {activeShuttle.driverPhone || '+94 77 123 4567'}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center space-x-1.5 shrink-0">
+                          <a
+                            href={`tel:${activeShuttle.driverPhone}`}
+                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold shadow-sm shadow-blue-500/25 hover:scale-105 transition-all cursor-pointer"
+                          >
+                            <Phone className="w-3 h-3" />
+                            <span>Call</span>
+                          </a>
+                          <a
+                            href={`https://wa.me/${cleanWa}?text=Hello%20Driver,%20I%20am%20waiting%20for%20the%20SLIIT%20Shuttle`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center justify-center p-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white shadow-sm shadow-emerald-500/25 hover:scale-105 transition-all cursor-pointer"
+                            title="WhatsApp Driver"
+                          >
+                            <WhatsAppIcon className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Column 3: Animated Bus Schedule */}
+                  <div className="lg:col-span-4 lg:pl-5 pt-4 lg:pt-0 border-t lg:border-t-0 flex flex-col justify-between gap-2.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-2">
+                        <div className="w-6 h-6 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-sky-400 flex items-center justify-center border border-blue-200/70 dark:border-sky-500/25">
+                          <Clock className="w-3.5 h-3.5" />
+                        </div>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-blue-200/80">
+                          Bus Schedule
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                        Mon – Sat
                       </span>
                     </div>
-                  ))
-                ) : (
-                  <div className="flex items-baseline space-x-1">
-                    <span className="text-xl font-black text-slate-900 dark:text-white">Rs. {activeShuttle.fare}</span>
-                    <span className="text-[11px] text-slate-500 font-semibold">/ single ride</span>
-                  </div>
-                )}
-              </div>
 
-              <div className="border-t border-slate-100 dark:border-slate-800/80 pt-1.5 flex flex-col space-y-0.5">
-                <span className="text-[10px] text-slate-400 font-medium">
-                  Direct daily cash payment to bus conductor.
-                </span>
-                <a
-                  href="#fare-stages"
-                  className="text-[10px] text-blue-600 dark:text-blue-400 font-bold hover:underline flex items-center space-x-1"
-                >
-                  <span>View All Intermediate Stops & Calculator ➔</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Card 2: Shuttle Vehicle Picture & Details (Right after Ticket Fare) */}
-            <div className="lg:col-span-4 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-2">
-              <div className="flex items-center justify-between text-slate-400">
-                <span className="text-[11px] font-bold uppercase tracking-wider">Shuttle Coach</span>
-                <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                  <Bus className="w-3.5 h-3.5" />
-                </div>
-              </div>
-
-              <div
-                onClick={() => setIsBusPhotoModalOpen(true)}
-                className="relative w-28 h-28 sm:w-32 sm:h-32 aspect-square mx-auto rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 cursor-pointer group"
-                title="Click to zoom bus photo"
-              >
-                <img
-                  src={activeShuttle.busImage || activeShuttle.image || '/krm_express_bus.jpg'}
-                  alt={activeShuttle.busName || activeShuttle.busNumber}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
-                />
-              </div>
-
-              <div className="space-y-0.5 text-center">
-                <h4 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">
-                  {activeShuttle.busName || 'SLIIT Campus Express'}
-                </h4>
-                <p className="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300 truncate">
-                  {activeShuttle.busNumber}
-                </p>
-              </div>
-            </div>
-
-            {/* Column 3: Compact Driver Contact & Compact Bus Occupancy */}
-            <div className="md:col-span-2 lg:col-span-4 flex flex-col justify-between gap-2.5">
-              {/* Compact Driver Contact Card */}
-              <div className="flex-1 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-2">
-                <div className="flex items-center justify-between">
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Driver Contact</span>
-                    <h4 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate mt-0.5">
-                      {activeShuttle.driverName || 'Campus Driver'}
-                    </h4>
-                    <p className="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300">
-                      {activeShuttle.driverPhone || '+94 77 123 4567'}
-                    </p>
-                  </div>
-                  <div className="w-6 h-6 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                    <Phone className="w-3 h-3" />
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-1.5">
-                  <a
-                    href={`tel:${activeShuttle.driverPhone}`}
-                    className="flex-1 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] flex items-center justify-center space-x-1 transition-all cursor-pointer"
-                  >
-                    <Phone className="w-3 h-3" />
-                    <span>Call Driver</span>
-                  </a>
-                  <a
-                    href={`https://wa.me/${activeShuttle.driverWhatsapp || '94771234567'}?text=Hello%20Driver,%20I%20am%20waiting%20for%20the%20SLIIT%20Shuttle`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-all cursor-pointer"
-                    title="WhatsApp Driver"
-                  >
-                    <WhatsAppIcon className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Compact Bus Schedule Card */}
-              {(() => {
-                const isPanadura = activeShuttle?.routeId === 'sliit-panadura' || String(activeShuttle?.origin || '').toLowerCase().includes('panadura');
-                return (
-                  <div className="flex-1 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-1.5">
-                    <div className="flex items-center justify-between text-slate-400">
-                      <span className="text-[10px] font-bold uppercase tracking-wider">Bus Schedule</span>
-                      <div className="w-6 h-6 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                        <Clock className="w-3 h-3" />
+                    {/* Animated Morning Track */}
+                    <div className="px-3 py-2 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-blue-500/20 space-y-1">
+                      <div className="flex items-center justify-between text-xs sm:text-sm font-black tabular-nums text-slate-900 dark:text-white">
+                        <span>{morningStart}</span>
+                        <div className="relative flex-1 mx-2.5 h-[2px] rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                          <div className="animate-route-pulse w-1/3 h-full rounded-full bg-gradient-to-r from-transparent via-sky-400 to-blue-500" />
+                        </div>
+                        <span>{morningEnd}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        <span>{originLabel}</span>
+                        <span>SLIIT Malabe</span>
                       </div>
                     </div>
 
-                    <div className="space-y-1 text-[11px]">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-500 dark:text-slate-400 font-semibold truncate">
-                          Daily ({isPanadura ? 'Panadura' : (activeShuttle.origin?.split(' ')[0] || 'Origin')} ➔ Uni)
-                        </span>
-                        <span className="font-black text-emerald-600 dark:text-emerald-400 shrink-0">
-                          {isPanadura ? '6:10 AM – 8:00 AM' : `${activeShuttle.departureTimeMorning} – ${activeShuttle.arrivalTimeMorning}`}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between gap-2">
+                    {/* Return Rows & Sunday Notice */}
+                    <div className="space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between py-1 border-b border-slate-200/70 dark:border-slate-800/80">
                         <span className="text-slate-500 dark:text-slate-400 font-semibold">Weekdays (From Uni)</span>
-                        <span className="font-black text-indigo-600 dark:text-indigo-400 shrink-0">
-                          {isPanadura ? '5:40 PM' : activeShuttle.departureTimeEvening}
-                        </span>
+                        <span className="font-bold tabular-nums text-slate-900 dark:text-white">{weekdayReturn}</span>
                       </div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between py-1 border-b border-slate-200/70 dark:border-slate-800/80">
                         <span className="text-slate-500 dark:text-slate-400 font-semibold">Saturday (From Uni)</span>
-                        <span className="font-black text-amber-600 dark:text-amber-400 shrink-0">
-                          {isPanadura ? '8:10 PM' : (activeShuttle.arrivalTimeEvening || '8:10 PM')}
+                        <span className="font-bold tabular-nums text-slate-900 dark:text-white">{saturdayReturn}</span>
+                      </div>
+                      <div className="flex items-center justify-between pt-0.5">
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Weekdays &amp; Saturday</span>
+                        <span className="font-black text-[11px] text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/15 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-500/35">
+                          No Bus on Sunday
                         </span>
                       </div>
-                    </div>
-
-                    <div className="pt-1 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-1 text-[10px]">
-                      <span className="font-extrabold text-slate-700 dark:text-slate-200">
-                        Weekdays &amp; Saturday
-                      </span>
-                      <span className="font-black text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 rounded border border-rose-200 dark:border-rose-800/60">
-                        No Bus on Sunday
-                      </span>
                     </div>
                   </div>
-                );
-              })()}
-            </div>
 
-          </div>
+                </div>
+              </div>
+            );
+          })()}
 
 {/* Operational notice moved to high-visibility top red banner */}
 

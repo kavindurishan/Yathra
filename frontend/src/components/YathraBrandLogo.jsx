@@ -24,14 +24,15 @@ export default function YathraBrandLogo({
     };
   }, []);
 
-  const letterFillClass =
+  const baseColor =
     forceTheme === 'dark'
-      ? 'fill-white'
+      ? '#ffffff'
       : forceTheme === 'light'
-      ? 'fill-[#0c1427]'
-      : 'fill-[#0c1427] dark:fill-white';
+      ? '#0c1427'
+      : 'var(--yathra-logo-base, #0c1427)';
 
   const pinId = `yathra-pin-grad-${uid}`;
+  const sweepId = `yathra-letter-sweep-${uid}`;
   const maskEnId = `yathra-mask-en-${uid}`;
 
   return (
@@ -40,9 +41,9 @@ export default function YathraBrandLogo({
       style={animated ? syncStyle : undefined}
     >
       <div
-        className={`relative inline-flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-[1.03] ${
+        className={`relative inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03] ${
           isSplash ? 'p-1' : ''
-        } ${animated ? 'animate-yathra-glide' : ''}`}
+        }`}
       >
         <svg
           viewBox="0 -14 456 128"
@@ -54,6 +55,38 @@ export default function YathraBrandLogo({
             <linearGradient id={pinId} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#3b45f5" />
               <stop offset="100%" stopColor="#06b6d4" />
+            </linearGradient>
+
+            {/* Sweeping Color Wave Through the Letters (wear inhouse style) */}
+            <linearGradient
+              id={sweepId}
+              x1="-100%"
+              y1="0%"
+              x2="0%"
+              y2="0%"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor={baseColor} />
+              <stop offset="30%" stopColor="#3b45f5" />
+              <stop offset="50%" stopColor="#06b6d4" />
+              <stop offset="70%" stopColor="#3b45f5" />
+              <stop offset="100%" stopColor={baseColor} />
+              {animated && (
+                <>
+                  <animate
+                    attributeName="x1"
+                    values="-450;460"
+                    dur="2.4s"
+                    repeatCount="indefinite"
+                  />
+                  <animate
+                    attributeName="x2"
+                    values="-50;860"
+                    dur="2.4s"
+                    repeatCount="indefinite"
+                  />
+                </>
+              )}
             </linearGradient>
 
             {/* Negative-Space Cutout Mask for Pro Logo 1 */}
@@ -86,8 +119,11 @@ export default function YathraBrandLogo({
             </mask>
           </defs>
 
-          {/* Bold Architectural Block Letters "YATHRA" */}
-          <g mask={`url(#${maskEnId})`} className={`${letterFillClass} transition-colors duration-300`}>
+          {/* Bold Architectural Block Letters "YATHRA" with In-Letter Sweep Fill */}
+          <g
+            mask={`url(#${maskEnId})`}
+            fill={animated ? `url(#${sweepId})` : baseColor}
+          >
             <path d="M12 14 H36 L52 44 L76 14 H102 L65 56 V88 H34 V56 L12 14 Z" />
             <path d="M84 88 L112 14 H142 L170 88 H148 L142 71 H112 L106 88 H84 Z" />
             <path d="M168 14 H228 V31 H208 V88 H188 V31 H168 V14 Z" />
@@ -139,13 +175,6 @@ export default function YathraBrandLogo({
             <circle cx="398" cy="51" r="5.8" fill="#ffffff" />
           </g>
         </svg>
-
-        {/* Luxury Light Sheen Sweep */}
-        {animated && (
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            <div className="w-1/3 h-full bg-gradient-to-r from-transparent via-white/35 dark:via-white/20 to-transparent animate-yathra-sheen pointer-events-none" />
-          </div>
-        )}
       </div>
 
       {showTagline && (

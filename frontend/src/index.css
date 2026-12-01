@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --yathra-logo-base: #0c1427;
+  }
+  .dark {
+    --yathra-logo-base: #ffffff;
+  }
   body {
     @apply antialiased text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 font-sans;
   }
@@ -271,7 +277,7 @@
 }
 
 .animate-laser-sweep {
-  animation: laserSweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: laserSweep 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes slowKenBurns {

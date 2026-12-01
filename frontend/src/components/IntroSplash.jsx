@@ -1,87 +1,59 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import YathraBrandLogo from './YathraBrandLogo';
-import heroBusImg from '../assets/hero_bus.jpg';
 
 /**
- * Exact Methum-Construction-style Intro Overlay:
- * Dark #070b14 cinematic backdrop (video/Ken Burns poster + radial vignette + dot grid + glow orb),
- * centered frameless Yathra logo with laser-sweep bar underneath, and blur/scale/opacity exit.
+ * Clean frosted-glass Intro Overlay matching the user's reference video:
+ * Translucent dark blur over the landing page with centered Yathra logo + laser sweep bar.
  */
 export default function IntroSplash({ onComplete }) {
   const [isExiting, setIsExiting] = useState(false);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     const exitTimer = setTimeout(() => {
       setIsExiting(true);
-    }, 2400);
+    }, 1500);
 
     const doneTimer = setTimeout(() => {
-      onComplete?.();
-    }, 3200);
+      onCompleteRef.current?.();
+    }, 2050);
 
     return () => {
       clearTimeout(exitTimer);
       clearTimeout(doneTimer);
     };
-  }, [onComplete]);
+  }, []);
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#070b14] text-white flex flex-col items-center justify-center p-6 select-none transition-all duration-700 ease-out ${
+      className={`fixed inset-0 z-[100] bg-[#070b14]/90 backdrop-blur-md text-white flex flex-col items-center justify-center p-6 select-none transition-all duration-500 ease-out ${
         isExiting
-          ? 'opacity-0 blur-lg scale-105 pointer-events-none'
-          : 'opacity-100 blur-none scale-100 pointer-events-auto'
+          ? 'opacity-0 backdrop-blur-none scale-105 pointer-events-none'
+          : 'opacity-100 scale-100 pointer-events-auto'
       }`}
       aria-label="Yathra loading intro"
     >
-      {/* Background Video + Animated Poster Fallback */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
-          src={heroBusImg}
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover filter brightness-[0.24] contrast-125 animate-slow-ken-burns"
-        />
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster={heroBusImg}
-          className="absolute inset-0 w-full h-full object-cover filter brightness-[0.24] contrast-125 scale-105 transition duration-700"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-[#070b14]/70 backdrop-blur-[1.5px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(7,11,20,0.8)_65%,#070b14_100%)]" />
-      </div>
-
-      {/* Central Glow Orb */}
+      {/* Subtle Central Glow */}
       <div
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[600px] h-[480px] sm:h-[600px] bg-indigo-500/20 rounded-full blur-[130px] pointer-events-none transition-all duration-700 ease-out z-0 ${
+        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/20 rounded-full blur-[110px] pointer-events-none transition-all duration-500 ease-out ${
           isExiting ? 'scale-150 opacity-0' : 'scale-100 opacity-100'
         }`}
       />
 
-      {/* Subtle Dot Grid */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.05] bg-[radial-gradient(#06b6d4_1px,transparent_1px)] [background-size:24px_24px] z-0"
-        aria-hidden="true"
-      />
-
       {/* Centered Logo + Laser Sweep Bar */}
       <div
-        className={`relative z-10 flex flex-col items-center justify-center text-center px-4 transition-all duration-700 ease-out ${
-          isExiting ? 'scale-110 blur-md opacity-0' : 'scale-100 blur-none opacity-100'
+        className={`relative z-10 flex flex-col items-center justify-center text-center px-4 transition-all duration-500 ease-out ${
+          isExiting ? 'scale-105 blur-sm opacity-0' : 'scale-100 blur-none opacity-100'
         }`}
       >
         <YathraBrandLogo
-          className="h-14 sm:h-20 md:h-24 w-auto filter drop-shadow-[0_0_35px_rgba(6,182,212,0.5)]"
+          className="h-14 sm:h-20 md:h-24 w-auto filter drop-shadow-[0_0_32px_rgba(6,182,212,0.45)]"
           isSplash={false}
           forceTheme="dark"
         />
 
-        <div className="w-56 sm:w-72 md:w-80 h-[2px] bg-slate-800 mt-4 relative overflow-hidden rounded-full">
+        <div className="w-52 sm:w-64 md:w-72 h-[2px] bg-slate-800/80 mt-4 relative overflow-hidden rounded-full">
           <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-laser-sweep" />
         </div>
       </div>

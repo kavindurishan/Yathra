@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.81945,
-      "lng": 79.87361,
-      "speed": 45,
+      "lat": 6.87597,
+      "lng": 79.93479,
+      "speed": 47,
       "source": "simulation",
-      "currentHalt": "Ratmalana Maliban Junction",
-      "nextHalt": "Mount Lavinia",
+      "currentHalt": "Thalawathugoda Junction",
+      "nextHalt": "Hokandara Junction",
       "nextHaltEta": "11 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 11,
-      "lastUpdated": "2026-12-01T16:43:12.089Z"
+      "simulationIndex": 24,
+      "lastUpdated": "2026-12-01T17:10:00.820Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-01T16:43:12.096Z",
+    "updatedAt": "2026-12-01T17:10:00.826Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

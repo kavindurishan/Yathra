@@ -105,22 +105,13 @@ export default function SriLankaRouteMapExplorer({
       </div>
 
       {/* Embedded Google Map with Real Waypoint Trajectory */}
-      <div className="relative rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl h-80 sm:h-[420px] w-full bg-slate-950">
-        <iframe
-          key={`${selectedRouteKey}-${inspectedStop || 'full'}-${mapLayerType}`}
-          title={`Sri Lankan Transit Route Map: ${activeRoute.name}`}
-          src={googleMapUrl}
-          className="w-full h-full border-0 filter brightness-[0.92] contrast-[1.05]"
-          loading="lazy"
-          allowFullScreen=""
-        />
-
-        {/* Top Floating Controls */}
-        <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between pointer-events-none gap-2">
+      <div className="relative flex flex-col gap-2.5 sm:block">
+        {/* Top Controls: Stacked cleanly above map on mobile, floating on desktop */}
+        <div className="sm:absolute sm:top-3 sm:left-3 sm:right-3 sm:z-10 flex flex-wrap items-center justify-between sm:pointer-events-none gap-2">
           {/* Active View Indicator */}
-          <div className="pointer-events-auto bg-slate-900/90 border border-slate-700 px-3 py-1.5 rounded-xl text-xs text-white backdrop-blur-md shadow-lg flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-bold">
+          <div className="sm:pointer-events-auto bg-slate-900/90 border border-slate-700 px-3 py-1.5 rounded-xl text-xs text-white backdrop-blur-md shadow-lg flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+            <span className="font-bold truncate">
               {inspectedStop ? (
                 <>📍 Inspecting: <strong className="text-cyan-400">{inspectedStop}</strong></>
               ) : (
@@ -129,7 +120,7 @@ export default function SriLankaRouteMapExplorer({
             </span>
           </div>
 
-          <div className="flex items-center space-x-2 pointer-events-auto flex-wrap gap-y-1.5">
+          <div className="flex items-center space-x-2 sm:pointer-events-auto flex-wrap gap-y-1.5">
             {/* Two Views Switcher Tabs (Roadmap vs Satellite) */}
             <div className="inline-flex p-0.5 bg-slate-900/95 border border-slate-700 rounded-xl text-xs font-bold shadow-lg backdrop-blur-md">
               <button
@@ -143,7 +134,7 @@ export default function SriLankaRouteMapExplorer({
                 title="Standard Roadmap View (සාමාන්‍ය මාර්ග සිතියම)"
               >
                 <span>🗺️</span>
-                <span className="text-[11px]">Roadmap (මාර්ග)</span>
+                <span className="text-[11px]">Roadmap</span>
               </button>
               <button
                 type="button"
@@ -156,7 +147,7 @@ export default function SriLankaRouteMapExplorer({
                 title="Satellite Imagery View (චන්ද්‍රිකා සිතියම)"
               >
                 <span>🛰️</span>
-                <span className="text-[11px]">Satellite (චන්ද්‍රිකා)</span>
+                <span className="text-[11px]">Satellite</span>
               </button>
             </div>
 
@@ -186,14 +177,26 @@ export default function SriLankaRouteMapExplorer({
           </div>
         </div>
 
-        {/* Bottom Floating Route HUD */}
-        <div className="absolute bottom-3 left-3 right-3 bg-slate-900/95 border border-slate-700/90 rounded-2xl p-3 sm:p-4 text-xs backdrop-blur-md shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between text-white gap-3">
+        {/* Map Viewport (Full unobstructed view on mobile) */}
+        <div className="relative rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl h-[340px] sm:h-[440px] w-full bg-slate-950">
+          <iframe
+            key={`${selectedRouteKey}-${inspectedStop || 'full'}-${mapLayerType}`}
+            title={`Sri Lankan Transit Route Map: ${activeRoute.name}`}
+            src={googleMapUrl}
+            className="w-full h-full border-0 filter brightness-[0.92] contrast-[1.05]"
+            loading="lazy"
+            allowFullScreen=""
+          />
+        </div>
+
+        {/* Route HUD: Cleanly below map on mobile, floating at bottom on desktop */}
+        <div className="sm:absolute sm:bottom-3 sm:left-3 sm:right-3 sm:z-10 bg-slate-900/95 border border-slate-700/90 rounded-2xl p-3 sm:p-4 text-xs backdrop-blur-md shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between text-white gap-3">
           <div className="flex items-start sm:items-center space-x-3">
             <span className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-lg shrink-0">
               🚍
             </span>
             <div>
-              <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-black text-sm text-white">{activeRoute.name}</span>
                 <span className="text-[10px] font-mono bg-cyan-950 text-cyan-400 border border-cyan-800/60 px-2 py-0.5 rounded font-bold">
                   {activeRoute.highway}

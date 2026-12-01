@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.87597,
-      "lng": 79.93479,
-      "speed": 47,
+      "lat": 6.91407,
+      "lng": 79.97207,
+      "speed": 0,
       "source": "simulation",
-      "currentHalt": "Thalawathugoda Junction",
-      "nextHalt": "Hokandara Junction",
-      "nextHaltEta": "11 mins",
+      "currentHalt": "SLIIT Malabe ",
+      "nextHalt": "Panadura Bus Stand",
+      "nextHaltEta": "Arrived",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 24,
-      "lastUpdated": "2026-12-01T17:10:00.820Z"
+      "simulationIndex": 28,
+      "lastUpdated": "2026-12-01T17:13:24.457Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-01T17:10:00.826Z",
+    "updatedAt": "2026-12-01T17:13:24.488Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

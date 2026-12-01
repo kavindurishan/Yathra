@@ -37,6 +37,7 @@ export default function ManageSliitTransit() {
     busNumber: '',
     busName: '',
     busType: 'AC Luxury Coach',
+    busImage: '',
     fare: 250,
     monthlyPassFare: 6500,
     driverName: '',
@@ -199,6 +200,7 @@ export default function ManageSliitTransit() {
       busNumber: '',
       busName: 'SLIIT Campus Express',
       busType: 'AC Luxury Coach',
+      busImage: '',
       fare: 250,
       monthlyPassFare: 6500,
       driverName: '',
@@ -270,6 +272,7 @@ export default function ManageSliitTransit() {
       busNumber: shuttle.busNumber || '',
       busName: shuttle.busName || '',
       busType: shuttle.busType || 'AC Luxury Coach',
+      busImage: shuttle.busImage || shuttle.image || '',
       fare: shuttle.fare !== undefined ? shuttle.fare : 250,
       monthlyPassFare: shuttle.monthlyPassFare !== undefined ? shuttle.monthlyPassFare : 6500,
       driverName: shuttle.driverName || '',
@@ -544,6 +547,29 @@ export default function ManageSliitTransit() {
     }
   };
 
+  // Resize & compress uploaded shuttle bus photo into a lightweight base64 data URL
+  const handleBusImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxWidth = 900;
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.82);
+        setFormData(prev => ({ ...prev, busImage: compressed }));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
   // Virtual GPS Simulator Step
   const handleSimulateStep = async (shuttleOrId, action = 'next') => {
     const id = typeof shuttleOrId === 'object' ? (shuttleOrId._id || shuttleOrId.routeId) : shuttleOrId;
@@ -727,6 +753,24 @@ export default function ManageSliitTransit() {
                     {shuttle.routeNameSi}
                   </p>
                 )}
+
+                {/* Shuttle Bus Image Thumbnail */}
+                <div className="relative h-28 w-full rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+                  <img
+                    src={shuttle.busImage || shuttle.image || '/krm_express_bus.jpg'}
+                    alt={shuttle.busName || shuttle.busNumber}
+                    className="w-full h-full object-cover"
+                    onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
+                  />
+                  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
+                    <span className="px-2 py-0.5 rounded-lg bg-slate-950/85 text-white font-mono font-black text-[10px] backdrop-blur-sm">
+                      {shuttle.busNumber}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-lg bg-slate-950/80 text-slate-200 font-bold text-[10px] backdrop-blur-sm truncate">
+                      {shuttle.busType || 'AC Luxury Coach'}
+                    </span>
+                  </div>
+                </div>
 
                 {/* Key Details Grid */}
                 <div className="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/60 text-xs">
@@ -1243,6 +1287,68 @@ export default function ManageSliitTransit() {
                       <option value="Standing Only">Standing Only</option>
                       <option value="Bus Full">Bus Full</option>
                     </select>
+                  </div>
+                </div>
+
+                {/* Shuttle Vehicle Photo Uploader & URL */}
+                <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800/80 grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+                  <label className="flex flex-col items-center justify-center p-3.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 transition-colors cursor-pointer text-center">
+                    <span className="font-black text-blue-600 dark:text-blue-400">📷 Upload Bus Photo</span>
+                    <span className="text-[10px] text-slate-400 mt-0.5">JPG / PNG / WebP (Auto-optimized)</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleBusImageUpload}
+                      className="hidden"
+                    />
+                  </label>
+
+                  <div className="space-y-1.5">
+                    <label className="font-extrabold text-slate-700 dark:text-slate-300 block">Or Image URL / Path</label>
+                    <input
+                      type="text"
+                      value={formData.busImage || ''}
+                      onChange={(e) => setFormData({ ...formData, busImage: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
+                      placeholder="https://... or /krm_express_bus.jpg"
+                    />
+                    <div className="flex flex-wrap gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setFormData({ ...formData, busImage: '/krm_express_bus.jpg' })}
+                        className="px-2 py-0.5 rounded bg-slate-200/80 hover:bg-blue-100 dark:bg-slate-800 text-[10px] font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
+                      >
+                        Sample Coach 1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setFormData({ ...formData, busImage: '/hero_bus.jpg' })}
+                        className="px-2 py-0.5 rounded bg-slate-200/80 hover:bg-blue-100 dark:bg-slate-800 text-[10px] font-bold text-slate-700 dark:text-slate-300 cursor-pointer"
+                      >
+                        Sample Coach 2
+                      </button>
+                      {formData.busImage && (
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, busImage: '' })}
+                          className="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 text-[10px] font-bold text-rose-600 dark:text-rose-400 cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="h-24 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 relative flex items-center justify-center">
+                    <img
+                      src={formData.busImage || '/krm_express_bus.jpg'}
+                      alt="Shuttle Preview"
+                      className="w-full h-full object-cover"
+                      onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
+                    />
+                    <span className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-slate-950/80 text-white text-[10px] font-bold">
+                      {formData.busImage ? 'Custom Preview' : 'Default Preview'}
+                    </span>
                   </div>
                 </div>
               </div>

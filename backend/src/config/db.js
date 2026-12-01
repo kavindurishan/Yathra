@@ -125,6 +125,7 @@ const campusShuttleSchema = new mongoose.Schema({
   busNumber: { type: String, required: true },
   busName: { type: String },
   busType: { type: String, default: 'AC Luxury Coach' },
+  busImage: { type: String, default: '' },
   fare: { type: Number, default: 250 },
   monthlyPassFare: { type: Number, default: 6500 },
   fareCategories: [{

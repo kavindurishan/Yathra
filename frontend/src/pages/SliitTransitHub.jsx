@@ -5,7 +5,7 @@ import {
   Clock, Shield, AlertTriangle, CheckCircle2, RefreshCw, 
   Layers, ExternalLink, Sparkles, ChevronRight, Play, Eye, EyeOff,
   CreditCard, ArrowLeft, Radio, GraduationCap, LogIn, ShieldCheck,
-  Tag, Bookmark, Check, Wrench, BellRing, AlertOctagon, ShieldAlert
+  Tag, Bookmark, Check, Wrench, BellRing, AlertOctagon, ShieldAlert, X, ZoomIn
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
@@ -68,6 +68,7 @@ export default function SliitTransitHub() {
   const [serverTimeInfo, setServerTimeInfo] = useState(null);
   const [focusBusKey, setFocusBusKey] = useState(0);
   const [isLiveStreaming, setIsLiveStreaming] = useState(true);
+  const [isBusPhotoModalOpen, setIsBusPhotoModalOpen] = useState(false);
 
   // Active Shuttle (declared before useEffects and handlers)
   const activeShuttle = shuttles.find(s => (s.routeId === selectedShuttleId || s._id === selectedShuttleId)) || shuttles[0] || DEFAULT_SLIIT_SHUTTLES[0];
@@ -752,33 +753,43 @@ export default function SliitTransitHub() {
               </div>
             </div>
 
-            {/* Card 3: Shuttle Timetable */}
-            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-2">
+            {/* Card 3: Shuttle Vehicle Picture & Details */}
+            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-2.5">
               <div className="flex items-center justify-between text-slate-400">
-                <span className="text-xs font-bold uppercase tracking-wider">Schedule</span>
+                <span className="text-xs font-bold uppercase tracking-wider">Shuttle Coach</span>
                 <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                  <Clock className="w-4 h-4" />
+                  <Bus className="w-4 h-4" />
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-500">Morning Departure:</span>
-                  <span className="font-black text-emerald-600 dark:text-emerald-400">{activeShuttle.departureTimeMorning}</span>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-500">SLIIT Arrival ETA:</span>
-                  <span className="font-black text-slate-900 dark:text-white">{activeShuttle.arrivalTimeMorning}</span>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-500">Evening Return:</span>
-                  <span className="font-black text-indigo-600 dark:text-indigo-400">{activeShuttle.departureTimeEvening}</span>
-                </div>
+              <div
+                onClick={() => setIsBusPhotoModalOpen(true)}
+                className="relative h-28 w-full rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 cursor-pointer group"
+                title="Click to inspect full bus photo"
+              >
+                <img
+                  src={activeShuttle.busImage || activeShuttle.image || '/krm_express_bus.jpg'}
+                  alt={activeShuttle.busName || activeShuttle.busNumber}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
+                />
+                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-slate-950/85 text-white font-mono font-black text-[10px] backdrop-blur-sm border border-white/10">
+                  {activeShuttle.busNumber}
+                </span>
+                <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-slate-950/80 text-white text-[10px] font-bold flex items-center space-x-1 backdrop-blur-sm group-hover:bg-blue-600 transition-colors">
+                  <ZoomIn className="w-3 h-3" />
+                  <span>Zoom</span>
+                </span>
               </div>
 
-              <span className="text-[10px] text-slate-400 font-medium border-t border-slate-100 dark:border-slate-800/80 pt-2 block">
-                Monday to Friday academic weekdays.
-              </span>
+              <div className="space-y-0.5">
+                <h4 className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                  {activeShuttle.busName || 'SLIIT Campus Express'}
+                </h4>
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                  {activeShuttle.busType || 'AC Luxury Coach'} • {activeShuttle.seatCapacity || 45} Seats
+                </p>
+              </div>
             </div>
 
             {/* Card 4: Occupancy & Seat Availability */}
@@ -1427,6 +1438,50 @@ export default function SliitTransitHub() {
 
           </div>
 
+        </div>
+      )}
+
+      {/* Full-Size Shuttle Bus Photo Lightbox Modal */}
+      {isBusPhotoModalOpen && activeShuttle && (
+        <div
+          onClick={() => setIsBusPhotoModalOpen(false)}
+          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-2xl"
+          >
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div className="flex items-center space-x-2.5">
+                <span className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-mono font-black text-xs">
+                  {activeShuttle.busNumber}
+                </span>
+                <div>
+                  <h4 className="font-black text-sm text-slate-900 dark:text-white">
+                    {activeShuttle.busName || 'SLIIT Campus Express'}
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+                    {activeShuttle.busType || 'AC Luxury Coach'} • {activeShuttle.routeName}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsBusPhotoModalOpen(false)}
+                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="aspect-[16/9] w-full bg-slate-950">
+              <img
+                src={activeShuttle.busImage || activeShuttle.image || '/krm_express_bus.jpg'}
+                alt={activeShuttle.busName || activeShuttle.busNumber}
+                className="w-full h-full object-contain"
+                onError={(e) => { e.currentTarget.src = '/krm_express_bus.jpg'; }}
+              />
+            </div>
+          </div>
         </div>
       )}
 

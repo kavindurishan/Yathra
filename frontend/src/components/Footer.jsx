@@ -14,6 +14,19 @@ import {
 export default function Footer() {
   const { isBookingAllowed, openNoticeModal } = useLaunchSettings();
   const [activePolicy, setActivePolicy] = useState(null);
+  const [isKrmModalOpen, setIsKrmModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isKrmModalOpen && !activePolicy) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsKrmModalOpen(false);
+        setActivePolicy(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isKrmModalOpen, activePolicy]);
 
   const handleGuardedLinkClick = (e) => {
     if (!isBookingAllowed) {
@@ -399,13 +412,13 @@ export default function Footer() {
               <span>Designed &amp; Developed with</span>
               <span className="text-rose-500 font-bold inline-block mx-0.5">♡</span>
               <span>by</span>
-              <a 
-                href="#krm" 
-                onClick={(e) => { e.preventDefault(); }}
-                className="text-sky-400 hover:text-sky-300 font-semibold hover:underline"
+              <button 
+                type="button"
+                onClick={() => setIsKrmModalOpen(true)}
+                className="text-sky-400 hover:text-cyan-300 font-semibold hover:underline cursor-pointer transition-colors"
               >
                 KRM Technologies
-              </a>
+              </button>
             </p>
           </div>
         </div>
@@ -416,8 +429,14 @@ export default function Footer() {
       {/* INTERACTIVE POLICY DRAWER MODAL                            */}
       {/* ========================================================== */}
       {activePolicy && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-          <div className="max-w-lg w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4 text-white relative">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in"
+          onClick={() => setActivePolicy(null)}
+        >
+          <div
+            className="max-w-lg w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4 text-white relative"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-extrabold text-white flex items-center gap-2">
@@ -447,6 +466,172 @@ export default function Footer() {
               >
                 Close
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================== */}
+      {/* KRM TECHNOLOGIES — FULL AGENCY PROFILE MODAL (ALWAYS LIGHT)*/}
+      {/* ========================================================== */}
+      {isKrmModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in"
+          onClick={() => setIsKrmModalOpen(false)}
+        >
+          <div
+            className="relative max-w-md w-full rounded-3xl overflow-hidden bg-white text-slate-900 border border-slate-200/90 shadow-[0_25px_70px_-12px_rgba(15,23,42,0.35)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Subtle Light Pastel Ambient Glows */}
+            <div className="absolute -top-20 -right-16 w-48 h-48 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-cyan-400/10 blur-3xl pointer-events-none" />
+
+            {/* Top Animated Specular Accent Bar */}
+            <div className="h-[3px] w-full bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 relative overflow-hidden">
+              <div className="animate-deck-sweep absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+            </div>
+
+            <div className="relative p-5 sm:p-6 space-y-4">
+              {/* Header Row */}
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-cyan-500 to-indigo-600 p-[1.5px] shadow-md shadow-blue-500/20 shrink-0">
+                    <div className="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
+                      <span className="font-mono font-black text-sm tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                        KRM
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base sm:text-lg font-black tracking-tight text-slate-900">
+                        KRM Technologies
+                      </h3>
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                        </span>
+                        <span>Available</span>
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-blue-600 leading-snug">
+                      Web Platforms, Mobile-First Apps &amp; Live GPS Systems
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsKrmModalOpen(false)}
+                  className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer shrink-0"
+                  aria-label="Close KRM Technologies modal"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Division Highlight Strip */}
+              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <div className="text-slate-500 font-semibold">Technology Division</div>
+                  <div className="text-slate-900 font-bold mt-0.5">KRM Group • Built Yathra (යාත්‍රා)</div>
+                </div>
+                <span className="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 font-bold shrink-0">
+                  Sri Lanka
+                </span>
+              </div>
+
+              {/* Service Specialty Chips */}
+              <div className="flex flex-wrap gap-1.5">
+                <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold">
+                  Web &amp; SaaS Platforms
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold">
+                  Live GPS &amp; Fleet Systems
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold">
+                  Mobile-First Booking Apps
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold">
+                  Custom UI/UX &amp; APIs
+                </span>
+              </div>
+
+              {/* Primary WhatsApp CTA */}
+              <a
+                href="https://wa.me/94778277802?text=Hi%20KRM%20Technologies%2C%20I%20saw%20the%20Yathra%20website%20and%20would%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noreferrer"
+                className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition hover:scale-[1.01] cursor-pointer"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>WhatsApp Project Inquiry (+94 77 827 7802)</span>
+              </a>
+
+              {/* Quick Actions Row: Call & Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <a
+                  href="tel:+94778277802"
+                  className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 text-slate-900 transition cursor-pointer"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-blue-100 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Call Now</div>
+                    <div className="font-mono font-bold text-slate-900 truncate">+94 77 827 7802</div>
+                  </div>
+                </a>
+
+                <a
+                  href="mailto:krmgroup.sl@gmail.com"
+                  className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50/70 border border-slate-200 hover:border-sky-300 text-slate-900 transition cursor-pointer"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-sky-100 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Email</div>
+                    <div className="font-mono font-bold text-slate-900 truncate">krmgroup.sl@gmail.com</div>
+                  </div>
+                </a>
+              </div>
+
+              {/* Studio / Office Location */}
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=166%2F5%2C+Stanley+Tilakaratne+Mawatha%2C+Nugegoda%2C+Sri+Lanka"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-300 text-slate-900 transition text-xs cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Studio / Office Location</div>
+                    <div className="font-semibold text-slate-800 truncate">166/5, Stanely Thilakaratna Mawatha, Nugegoda</div>
+                  </div>
+                </div>
+                <span className="text-amber-600 font-bold shrink-0">Maps ↗</span>
+              </a>
+
+              {/* Footer Credits Row */}
+              <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-slate-500">
+                  Engineered in Sri Lanka • KRM Group
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsKrmModalOpen(false)}
+                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </div>
         </div>

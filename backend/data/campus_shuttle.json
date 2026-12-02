@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.77486,
-      "lng": 79.88245,
-      "speed": 49,
+      "lat": 6.78351,
+      "lng": 79.88424,
+      "speed": 35,
       "source": "simulation",
-      "currentHalt": "Moratuwa ",
-      "nextHalt": "Moratuwa Mendis Lane ",
-      "nextHaltEta": "5 mins",
+      "currentHalt": "Moratuwa Mendis Lane ",
+      "nextHalt": "Katubedda Junction",
+      "nextHaltEta": "10 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 4,
-      "lastUpdated": "2026-12-02T03:35:55.960Z"
+      "simulationIndex": 5,
+      "lastUpdated": "2026-12-02T03:43:17.101Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T03:35:55.965Z",
+    "updatedAt": "2026-12-02T03:43:17.110Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

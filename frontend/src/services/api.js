@@ -2,7 +2,16 @@ const getBaseUrl = () => {
   if (typeof window !== 'undefined') {
     const customUrl = localStorage.getItem('api_base_url');
     if (customUrl) return customUrl;
-    
+  }
+
+  // Use Vite environment variable when deployed (e.g., Vercel -> live backend URL)
+  const envUrl = import.meta.env?.VITE_API_URL;
+  if (envUrl && envUrl.trim()) {
+    const trimmed = envUrl.trim().replace(/\/+$/, '');
+    return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+  }
+
+  if (typeof window !== 'undefined') {
     // Check if running in Capacitor Native Android environment
     const isCapacitor = window.Capacitor !== undefined || /capacitor/i.test(navigator.userAgent);
     if (isCapacitor) {

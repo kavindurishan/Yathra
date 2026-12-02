@@ -10,6 +10,7 @@ export const DEFAULT_SLIIT_SHUTTLES = [
     "busNumber": "WP NB-5208",
     "busName": "Lanka Ashok Leyland",
     "busType": "AC Luxury Coach",
+    "busImage": "/bus_NB-5208.jpg",
     "fare": 180,
     "monthlyPassFare": 4500,
     "driverName": "Chaminda Jayalath",
@@ -276,8 +277,8 @@ export const DEFAULT_SLIIT_SHUTTLES = [
       "simulationIndex": 3,
       "lastUpdated": "2026-11-21T07:30:53.277Z"
     },
-    "delayNotice": "Shuttle undergoing scheduled vehicle maintenance today.",
-    "status": "Maintenance",
+    "delayNotice": "",
+    "status": "Active",
     "updatedAt": "2026-11-21T07:30:53.282Z",
     "fareCategories": [
       {
@@ -360,6 +361,7 @@ export const DEFAULT_SLIIT_SHUTTLES = [
     "busNumber": "WP NA-9124",
     "busName": "SLIIT Negombo Highway Cruiser",
     "busType": "AC Luxury Coach",
+    "busImage": "/bus_NC-9682.jpg",
     "fare": 280,
     "monthlyPassFare": 7000,
     "driverName": "Prasanna Bandara",

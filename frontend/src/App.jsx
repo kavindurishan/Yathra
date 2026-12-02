@@ -12,6 +12,7 @@ import PublicBookingNoticeModal from './components/PublicBookingNoticeModal';
 import LaunchAnnouncementBanner from './components/LaunchAnnouncementBanner';
 import IntroSplash from './components/IntroSplash';
 import PageTransitionCurtain from './components/PageTransitionCurtain';
+import FeedbackPrompt from './components/FeedbackPrompt';
 
 // Pages
 import Home from './pages/Home';
@@ -174,6 +175,9 @@ export default function App() {
 
         {/* Global Interactive Launch Staging Modal */}
         <PublicBookingNoticeModal />
+
+        {/* Early-Launch Yellow Feedback Toast & Modal */}
+        <FeedbackPrompt />
 
         {/* Customer Footer banner (Only shown when not on Admin console) */}
         {!isAdminPath && <Footer />}

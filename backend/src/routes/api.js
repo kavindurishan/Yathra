@@ -2069,4 +2069,69 @@ async function handleHardwareGpsWebhook(req, res) {
 router.post('/campus/gps/webhook', handleHardwareGpsWebhook);
 router.get('/campus/gps/webhook', handleHardwareGpsWebhook);
 
+// ==============================================================
+// USER FEEDBACK ENDPOINTS (Early-Launch Feedback Collection)
+// ==============================================================
+const FEEDBACK_FILE = path.join(__dirname, '..', '..', 'data', 'feedback.json');
+
+const readFeedbackList = () => {
+  try {
+    if (fs.existsSync(FEEDBACK_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(FEEDBACK_FILE, 'utf8'));
+      return Array.isArray(parsed) ? parsed : [];
+    }
+  } catch (err) {
+    console.error('Error reading feedback file:', err);
+  }
+  return [];
+};
+
+const writeFeedbackList = (list) => {
+  const dir = path.dirname(FEEDBACK_FILE);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(FEEDBACK_FILE, JSON.stringify(list, null, 2), 'utf8');
+};
+
+router.post('/feedback', (req, res) => {
+  try {
+    const { rating, topic, message, page } = req.body || {};
+    if (!rating && !message?.trim()) {
+      return res.status(400).json({ success: false, message: 'Please provide a rating or message.' });
+    }
+    const list = readFeedbackList();
+    const entry = {
+      id: `fb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      rating: Number(rating) || 5,
+      topic: String(topic || 'General').slice(0, 60),
+      message: String(message || '').trim().slice(0, 1000),
+      page: String(page || '/').slice(0, 120),
+      createdAt: new Date().toISOString()
+    };
+    list.unshift(entry);
+    writeFeedbackList(list);
+    res.status(201).json({ success: true, feedback: entry, message: 'Thank you for your feedback!' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+router.get('/feedback', authenticate, authorize(['Admin', 'Operator']), (req, res) => {
+  try {
+    const list = readFeedbackList();
+    res.json({ success: true, feedbacks: list });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+router.delete('/feedback/:id', authenticate, authorize(['Admin', 'Operator']), (req, res) => {
+  try {
+    const list = readFeedbackList().filter(item => item.id !== req.params.id);
+    writeFeedbackList(list);
+    res.json({ success: true, message: 'Feedback deleted.' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
 module.exports = router;

@@ -261,6 +261,16 @@ export const api = {
     }),
   },
 
+  // User Feedback
+  feedback: {
+    submit: (data) => request('/feedback', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    }),
+    getAll: () => request('/feedback'),
+    delete: (id) => request(`/feedback/${id}`, { method: 'DELETE' }),
+  },
+
   // System Launch Settings
   settings: {
     get: () => request('/settings'),

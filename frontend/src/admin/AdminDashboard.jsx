@@ -6,7 +6,7 @@ import {
   Users, Bus, Calendar, Landmark, BookOpen, AlertOctagon, 
   TrendingUp, CircleDollarSign, Clock, ShieldAlert, ArrowRight,
   Sparkles, CheckCircle2, Eye, ShieldCheck, GraduationCap, KeyRound,
-  Radio, Send, RotateCcw
+  Radio, Send, RotateCcw, MessageSquare, Trash2
 } from 'lucide-react';
 // Recharts charts
 import { 
@@ -81,6 +81,7 @@ export default function AdminDashboard() {
   const [kpis, setKpis] = useState(null);
   const [recentPayments, setRecentPayments] = useState([]);
   const [chartData, setChartData] = useState([]);
+  const [feedbackList, setFeedbackList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -117,7 +118,28 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     loadDashboardStats();
+    loadFeedback();
   }, []);
+
+  const loadFeedback = async () => {
+    try {
+      const res = await api.feedback.getAll();
+      if (res?.success && Array.isArray(res.feedbacks)) {
+        setFeedbackList(res.feedbacks);
+      }
+    } catch (err) {
+      console.warn('Could not load user feedback:', err);
+    }
+  };
+
+  const handleDeleteFeedback = async (id) => {
+    try {
+      await api.feedback.delete(id);
+      setFeedbackList(prev => prev.filter(f => f.id !== id));
+    } catch (err) {
+      console.error('Failed to delete feedback:', err);
+    }
+  };
 
   const loadDashboardStats = async (retryCount = 0) => {
     try {
@@ -605,6 +627,76 @@ export default function AdminDashboard() {
             )}
           </div>
         </div>
+      </div>
+
+      {/* Early-Launch User Feedback Panel */}
+      <div className="bg-white dark:bg-slate-900 border border-amber-300/60 dark:border-amber-500/30 p-5 rounded-2xl shadow-sm space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="flex items-center space-x-2">
+            <span className="p-1.5 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
+              <MessageSquare className="w-4 h-4" />
+            </span>
+            <div>
+              <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                User Feedback ({feedbackList.length})
+              </h3>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Early-launch feedback submitted by commuters from the yellow prompt
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={loadFeedback}
+            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+          >
+            Refresh
+          </button>
+        </div>
+
+        {feedbackList.length === 0 ? (
+          <div className="text-center py-6 text-xs text-slate-400">
+            No user feedback submitted yet.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-80 overflow-y-auto pr-1">
+            {feedbackList.map((fb) => {
+              const emojis = { 1: '😞', 2: '😐', 3: '🙂', 4: '😊', 5: '🤩' };
+              return (
+                <div
+                  key={fb.id}
+                  className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-2 flex flex-col justify-between"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-base">{emojis[fb.rating] || '🙂'}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
+                          {fb.topic || 'General'}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteFeedback(fb.id)}
+                        className="p-1 text-slate-400 hover:text-rose-500 transition-colors cursor-pointer"
+                        title="Delete feedback"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                      {fb.message || <span className="italic text-slate-400">No comment provided (rating only)</span>}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-200/60 dark:border-slate-800/80">
+                    <span className="font-mono">{fb.page || '/'}</span>
+                    <span>{fb.createdAt ? new Date(fb.createdAt).toLocaleString() : ''}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

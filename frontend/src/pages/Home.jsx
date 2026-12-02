@@ -167,7 +167,7 @@ export default function Home() {
           </div>
 
           {/* Feature Trust Highlights (Horizontal swipe on mobile, 3-col grid on sm+) */}
-          <div className="flex overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-3xl pt-2 sm:pt-4 text-left pb-1 sm:pb-0">
+          <div className="flex overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-3xl pt-2 sm:pt-4 text-left py-1.5 px-1 sm:p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="shrink-0 w-52 sm:w-auto snap-start p-3 sm:p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800/80 backdrop-blur-md flex items-center space-x-3">
               <span className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 text-base sm:text-lg">⚡</span>
               <div>
@@ -404,7 +404,7 @@ export default function Home() {
       {/* TRUST BADGES & GUARANTEES (Horizontal swipe on mobile)         */}
       {/* ============================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 sm:pb-0 sm:grid sm:grid-cols-3 sm:gap-6">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 py-1.5 px-1 sm:p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-3 sm:gap-6">
           <div className="shrink-0 w-64 sm:w-auto snap-start flex flex-col items-center text-center p-5 sm:p-6 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 rounded-3xl shadow-sm">
             <div className="w-11 h-11 sm:w-12 sm:h-12 bg-primary-50 dark:bg-cyan-950/40 text-cyan-400 rounded-2xl flex items-center justify-center mb-3 sm:mb-4 shadow-md shadow-cyan-500/10">
               <Shield className="w-5 h-5 sm:w-6 sm:h-6" />

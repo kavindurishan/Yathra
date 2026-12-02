@@ -437,7 +437,7 @@ export default function SliitTransitHub() {
         </div>
 
         {/* Corridor Cards Grid (Horizontal swipe on mobile, grid on sm+) */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-3.5">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 py-1.5 px-1 sm:p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-3.5">
           {shuttles.map((shuttle) => {
             const isSelected = (shuttle.routeId === selectedShuttleId || shuttle._id === selectedShuttleId);
             const minFare = shuttle.fareCategories?.length > 0 ? Math.min(...shuttle.fareCategories.map(c => c.fare)) : shuttle.fare;
@@ -449,7 +449,7 @@ export default function SliitTransitHub() {
                 onClick={() => handleSelectShuttle(shuttle.routeId || shuttle._id)}
                 className={`shrink-0 w-56 sm:w-auto snap-start p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2.5 sm:space-y-3 relative group ${
                   isSelected
-                    ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-500 ring-2 ring-blue-500/30 shadow-md scale-[1.01]'
+                    ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-500 ring-2 ring-blue-500/30 shadow-md sm:scale-[1.01]'
                     : 'bg-slate-50/70 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-blue-400 hover:bg-white dark:hover:bg-slate-900'
                 }`}
               >
@@ -1296,8 +1296,8 @@ export default function SliitTransitHub() {
               </div>
 
               {/* Quick Boarding Selector */}
-              <div className="flex items-center space-x-2 self-start md:self-auto bg-slate-50 dark:bg-slate-950 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 shrink-0">
-                <span className="text-[11px] font-black text-slate-600 dark:text-slate-300 pl-2">
+              <div className="w-full md:w-auto flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 bg-slate-50 dark:bg-slate-950 p-2 sm:p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <span className="text-[11px] font-black text-slate-600 dark:text-slate-300 px-1 sm:pl-2 whitespace-nowrap">
                   📍 Boarding From:
                 </span>
                 <select
@@ -1306,7 +1306,7 @@ export default function SliitTransitHub() {
                     setSelectedBoardingStop(e.target.value);
                     handleStopClick(e.target.value);
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-black text-slate-900 dark:text-white cursor-pointer shadow-2xs focus:ring-2 focus:ring-blue-500"
+                  className="w-full sm:w-auto min-w-0 px-3 py-2 sm:py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-black text-slate-900 dark:text-white cursor-pointer shadow-2xs focus:ring-2 focus:ring-blue-500"
                 >
                   {(allBoardingStops || []).map((stopName, idx) => {
                     const stopFare = getStopFareInfo(stopName, activeShuttle);

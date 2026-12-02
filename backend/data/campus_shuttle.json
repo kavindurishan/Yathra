@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.89106,
-      "lng": 79.96435,
-      "speed": 34,
+      "lat": 6.86659,
+      "lng": 79.87613,
+      "speed": 49,
       "source": "simulation",
-      "currentHalt": "Arangala Junction",
-      "nextHalt": "Malabe Junction",
-      "nextHaltEta": "7 mins",
+      "currentHalt": "Kalubowila Hospital",
+      "nextHalt": "Kohuwala Junction",
+      "nextHaltEta": "11 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 26,
-      "lastUpdated": "2026-12-02T04:37:58.817Z"
+      "simulationIndex": 15,
+      "lastUpdated": "2026-12-02T04:46:14.843Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T04:37:58.821Z",
+    "updatedAt": "2026-12-02T04:46:14.849Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

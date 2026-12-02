@@ -139,7 +139,7 @@ export default function Navbar() {
                 }`}
               >
                 <span>🎓</span>
-                <span>Campus Mode</span>
+                <span>SLIIT Shuttle</span>
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-0.5" />
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-black px-1.5 py-0.5 rounded-md">
                   LIVE

@@ -290,7 +290,7 @@ export default function MobileBottomNav() {
     },
     {
       key: 'campus',
-      label: 'Campus',
+      label: 'SLIIT',
       path: '/sliit-transit',
       icon: GraduationCap,
       isActive: location.pathname === '/sliit-transit',

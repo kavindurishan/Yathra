@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.86659,
-      "lng": 79.87613,
-      "speed": 49,
+      "lat": 6.83299,
+      "lng": 79.86729,
+      "speed": 36,
       "source": "simulation",
-      "currentHalt": "Kalubowila Hospital",
-      "nextHalt": "Kohuwala Junction",
+      "currentHalt": "Mount Lavinia",
+      "nextHalt": "Dehiwala Junction",
       "nextHaltEta": "11 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 15,
-      "lastUpdated": "2026-12-02T04:46:14.843Z"
+      "simulationIndex": 12,
+      "lastUpdated": "2026-12-02T04:49:42.975Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T04:46:14.849Z",
+    "updatedAt": "2026-12-02T04:49:42.997Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

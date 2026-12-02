@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.83299,
-      "lng": 79.86729,
-      "speed": 36,
+      "lat": 6.81494,
+      "lng": 79.87834,
+      "speed": 30,
       "source": "simulation",
-      "currentHalt": "Mount Lavinia",
-      "nextHalt": "Dehiwala Junction",
-      "nextHaltEta": "11 mins",
+      "currentHalt": "Belekka Junction",
+      "nextHalt": "Ratmalana Maliban Junction",
+      "nextHaltEta": "4 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 12,
-      "lastUpdated": "2026-12-02T04:49:42.975Z"
+      "simulationIndex": 10,
+      "lastUpdated": "2026-12-02T05:40:44.799Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T04:49:42.997Z",
+    "updatedAt": "2026-12-02T05:40:44.802Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

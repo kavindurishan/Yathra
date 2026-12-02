@@ -437,7 +437,7 @@ export default function SliitTransitHub() {
         </div>
 
         {/* Corridor Cards Grid (Horizontal swipe on mobile, grid on sm+) */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 py-1.5 px-1 sm:p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-3.5">
+        <div className="flex overflow-x-auto sm:overflow-visible snap-x snap-mandatory gap-3 p-2 sm:p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-3.5">
           {shuttles.map((shuttle) => {
             const isSelected = (shuttle.routeId === selectedShuttleId || shuttle._id === selectedShuttleId);
             const minFare = shuttle.fareCategories?.length > 0 ? Math.min(...shuttle.fareCategories.map(c => c.fare)) : shuttle.fare;
@@ -447,9 +447,9 @@ export default function SliitTransitHub() {
               <div
                 key={shuttle._id || shuttle.routeId}
                 onClick={() => handleSelectShuttle(shuttle.routeId || shuttle._id)}
-                className={`shrink-0 w-56 sm:w-auto snap-start p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2.5 sm:space-y-3 relative group ${
+                className={`shrink-0 w-64 sm:w-auto snap-start p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2.5 sm:space-y-3 relative group ${
                   isSelected
-                    ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-500 ring-2 ring-blue-500/30 shadow-md sm:scale-[1.01]'
+                    ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-500 ring-2 ring-blue-500/30 shadow-md'
                     : 'bg-slate-50/70 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-blue-400 hover:bg-white dark:hover:bg-slate-900'
                 }`}
               >
@@ -481,7 +481,7 @@ export default function SliitTransitHub() {
                     )}
                   </div>
 
-                  <h3 className="font-black text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                  <h3 className="font-black text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
                     {shuttle.routeName}
                   </h3>
 

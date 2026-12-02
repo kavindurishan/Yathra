@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Compass, Mail, Phone, MapPin, Send, MessageSquare, Award, Clock, ExternalLink } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageSquare, Award, Clock, ExternalLink } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
 
 export function AboutUs() {
@@ -47,7 +47,6 @@ export function ContactUs() {
 
   const OFFICE_ADDRESS = '166/5, Stanely Thilakaratna Mawatha, Nugegoda';
   const GOOGLE_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=166%2F5%2C+Stanley+Tilakaratne+Mawatha%2C+Nugegoda%2C+Sri+Lanka';
-  const GOOGLE_MAPS_EMBED_URL = 'https://maps.google.com/maps?q=166%2F5%2C+Stanley+Tilakaratne+Mawatha%2C+Nugegoda%2C+Sri+Lanka&t=&z=16&ie=UTF8&iwloc=&output=embed';
   const CONTACT_EMAIL = 'krmgroup.sl@gmail.com';
   const CONTACT_PHONE_DISPLAY = '+94 77 827 7802';
   const CONTACT_PHONE_TEL = 'tel:+94778277802';
@@ -239,40 +238,6 @@ export function ContactUs() {
             </div>
           </form>
         </div>
-      </div>
-
-      {/* Office Location Interactive Google Map Card */}
-      <div className="rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-        <div className="p-4 sm:px-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-start space-x-3">
-            <div className="w-9 h-9 rounded-lg bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-              <MapPin className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="font-bold text-sm text-slate-900 dark:text-white">Our Location</h3>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{OFFICE_ADDRESS}</p>
-            </div>
-          </div>
-
-          <a
-            href={GOOGLE_MAPS_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-primary-600 text-white font-bold text-xs transition-colors shadow-sm shrink-0"
-          >
-            <Compass className="w-3.5 h-3.5" />
-            <span>Open in Google Maps</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
-        </div>
-
-        <iframe
-          title="KRM Group / Yathra Office Location - Nugegoda"
-          src={GOOGLE_MAPS_EMBED_URL}
-          className="w-full h-64 sm:h-80 border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
       </div>
     </div>
   );

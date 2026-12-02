@@ -71,6 +71,7 @@ export default function SliitTransitHub() {
   const [isLiveStreaming, setIsLiveStreaming] = useState(true);
   const [isBusPhotoModalOpen, setIsBusPhotoModalOpen] = useState(false);
   const [showAllHalts, setShowAllHalts] = useState(false);
+  const [mobileSectionTab, setMobileSectionTab] = useState('map');
 
   // Active Shuttle (declared before useEffects and handlers)
   const activeShuttle = shuttles.find(s => (s.routeId === selectedShuttleId || s._id === selectedShuttleId)) || shuttles[0] || DEFAULT_SLIIT_SHUTTLES[0];
@@ -370,39 +371,39 @@ export default function SliitTransitHub() {
       {/* ============================================================== */}
       {/* HERO SECTION: SLIIT Official Brand Aesthetics & Shuttle Radar   */}
       {/* ============================================================== */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 border border-blue-900/40 p-7 sm:p-10 shadow-2xl text-white text-center">
+      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 border border-blue-900/40 p-4 sm:p-10 shadow-2xl text-white text-center">
         
         {/* Glow Orb Overlays */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center space-y-4">
+        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center space-y-2.5 sm:space-y-4">
           
           {/* Top Pill Badges */}
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-black uppercase tracking-wider shadow-inner">
+            <span className="inline-flex items-center space-x-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-300 text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-inner">
               <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping" />
               <span>SLIIT Malabe Campus Transit Hub</span>
             </span>
 
-            <span className="inline-flex items-center space-x-1.5 text-xs font-bold text-amber-300 bg-amber-950/60 border border-amber-800/40 px-3 py-1 rounded-full shadow-inner">
+            <span className="hidden sm:inline-flex items-center space-x-1.5 text-xs font-bold text-amber-300 bg-amber-950/60 border border-amber-800/40 px-3 py-1 rounded-full shadow-inner">
               <span>🎓</span>
               <span>Exclusive Student Fleet</span>
             </span>
 
-            <span className="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-800/40 px-3 py-1 rounded-full shadow-inner">
+            <span className="hidden sm:inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-800/40 px-3 py-1 rounded-full shadow-inner">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>Live GPS Telemetry Active</span>
             </span>
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-5xl font-black tracking-tight leading-tight">
             SLIIT Shuttle <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300">Live GPS Radar</span>
           </h1>
 
           {/* Description */}
-          <p className="text-xs sm:text-sm text-blue-200/90 font-medium leading-relaxed max-w-2xl mx-auto">
+          <p className="hidden sm:block text-xs sm:text-sm text-blue-200/90 font-medium leading-relaxed max-w-2xl mx-auto">
             Official SLIIT Malabe university bus route paths, real-time live GPS telemetry, stage fares, driver contact details, and complete halt guides.
           </p>
 
@@ -413,30 +414,30 @@ export default function SliitTransitHub() {
       {/* ============================================================== */}
       {/* DEDICATED SHUTTLE CORRIDOR SELECTOR & MULTI-BROWSER LAUNCHER   */}
       {/* ============================================================== */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4">
         
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-3">
+        <div className="flex flex-row items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-2.5 sm:pb-3">
           <div className="flex items-center space-x-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-black">
-              <Bus className="w-5 h-5" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-black">
+              <Bus className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-sm sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
                 <span>Select Shuttle Corridor</span>
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">
                 Select a shuttle route below to track real-time live GPS location, fares, and scheduled stops.
               </p>
             </div>
           </div>
 
-          <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-3 py-1 rounded-xl self-start sm:self-auto">
-            {shuttles.length} Active Corridors
+          <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2.5 py-1 rounded-xl shrink-0">
+            {shuttles.length} Corridors
           </span>
         </div>
 
-        {/* Corridor Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {/* Corridor Cards Grid (Horizontal swipe on mobile, grid on sm+) */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-3.5">
           {shuttles.map((shuttle) => {
             const isSelected = (shuttle.routeId === selectedShuttleId || shuttle._id === selectedShuttleId);
             const minFare = shuttle.fareCategories?.length > 0 ? Math.min(...shuttle.fareCategories.map(c => c.fare)) : shuttle.fare;
@@ -446,7 +447,7 @@ export default function SliitTransitHub() {
               <div
                 key={shuttle._id || shuttle.routeId}
                 onClick={() => handleSelectShuttle(shuttle.routeId || shuttle._id)}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 relative group ${
+                className={`shrink-0 w-56 sm:w-auto snap-start p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2.5 sm:space-y-3 relative group ${
                   isSelected
                     ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-500 ring-2 ring-blue-500/30 shadow-md scale-[1.01]'
                     : 'bg-slate-50/70 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-blue-400 hover:bg-white dark:hover:bg-slate-900'
@@ -667,10 +668,51 @@ export default function SliitTransitHub() {
                 </div>
               </div>
             )}
+
+          {/* Mobile Section Switcher Tabs (Hidden on Desktop md+) */}
+          <div className="md:hidden grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm sticky top-20 z-30">
+            <button
+              type="button"
+              onClick={() => setMobileSectionTab('map')}
+              className={`py-2 px-2 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
+                mobileSectionTab === 'map'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Navigation className="w-3.5 h-3.5" />
+              <span>Live Map</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileSectionTab('fares')}
+              className={`py-2 px-2 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
+                mobileSectionTab === 'fares'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              <CreditCard className="w-3.5 h-3.5" />
+              <span>Fares</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileSectionTab('bus')}
+              className={`py-2 px-2 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
+                mobileSectionTab === 'bus'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Bus className="w-3.5 h-3.5" />
+              <span>Bus &amp; Call</span>
+            </button>
+          </div>
           
                     {/* ============================================================== */}
           {/* EXECUTIVE LANDSCAPE DECK (DESIGN B): Fares, Coach, Schedule    */}
           {/* ============================================================== */}
+          <div className={mobileSectionTab === 'bus' ? 'block' : 'hidden md:block'}>
           {(() => {
             const fares = activeShuttle.fareCategories || [];
             const fareGridClass = fares.length === 1 ? 'grid-cols-1' : fares.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3';
@@ -864,12 +906,14 @@ export default function SliitTransitHub() {
               </div>
             );
           })()}
+          </div>
 
 {/* Operational notice moved to high-visibility top red banner */}
 
           {/* ============================================================== */}
           {/* LIVE GPS RADAR MAP CANVAS OR MAINTENANCE LOCKOUT DISPLAY       */}
           {/* ============================================================== */}
+          <div className={mobileSectionTab === 'map' ? 'block' : 'hidden md:block'}>
           {!mapEnabled && !isAdmin && !isMaintenanceOrInactive ? (
             /* Outside operating window: Pattern 4 – Blue Neon Scan Lines */
             <div className="relative rounded-3xl overflow-hidden border-2 shadow-2xl h-[440px] sm:h-[500px] w-full flex flex-col items-center justify-center p-6 text-center"
@@ -1229,11 +1273,12 @@ export default function SliitTransitHub() {
 
             </div>
           )}
+          </div>
 
           {/* ============================================================== */}
           {/* STUDENT STAGE-BASED FARE CATEGORIES & BOARDING CALCULATOR      */}
           {/* ============================================================== */}
-          <div id="fare-stages" className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
+          <div id="fare-stages" className={`${mobileSectionTab === 'fares' ? 'block' : 'hidden md:block'} bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6`}>
             
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80 pb-4">
@@ -1416,7 +1461,7 @@ export default function SliitTransitHub() {
           {/* ============================================================== */}
           {/* INTERACTIVE WAYPOINT HALTS STEPPER (COLLAPSIBLE ACCORDION)     */}
           {/* ============================================================== */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm transition-all">
+          <div className={`${mobileSectionTab === 'map' ? 'block' : 'hidden md:block'} bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm transition-all`}>
             
             <button
               type="button"

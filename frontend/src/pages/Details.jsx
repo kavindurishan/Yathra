@@ -4,6 +4,7 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { getTrilingualCity } from '../services/cityTranslations';
 import SeatMap from '../components/SeatMap';
+import { formatSriLankaPhone, ensurePhonePrefix } from '../utils/phoneFormat';
 import { 
   Wifi, BatteryCharging, Tv, Clock, MapPin, 
   ArrowRight, ArrowLeft, ShieldAlert, Award, Tag, Sparkles, AlertTriangle, Info, CheckCircle2,
@@ -609,10 +610,12 @@ export default function Details() {
                           </label>
                           <input
                             type="tel"
+                            maxLength={15}
                             required
-                            placeholder="e.g. 077 123 4567"
+                            placeholder="+94 77 123 4567"
                             value={passengers[seat]?.phone || ''}
-                            onChange={(e) => handlePassengerChange(seat, 'phone', e.target.value)}
+                            onFocus={() => handlePassengerChange(seat, 'phone', ensurePhonePrefix(passengers[seat]?.phone))}
+                            onChange={(e) => handlePassengerChange(seat, 'phone', formatSriLankaPhone(e.target.value))}
                             className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-primary-500 dark:text-white"
                           />
                         </div>

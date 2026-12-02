@@ -39,7 +39,7 @@ export default function PublicBookingNoticeModal({ onBypassAdmin }) {
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md md:max-w-2xl max-h-[90vh] overflow-y-auto bg-slate-900/95 text-white border-2 border-cyan-500/60 rounded-2xl sm:rounded-3xl shadow-2xl shadow-cyan-500/20 z-10 transition-all transform scale-100 backdrop-blur-xl cursor-default my-auto"
+        className="relative w-full max-w-md md:max-w-2xl overflow-hidden bg-slate-900/95 text-white border-2 border-cyan-500/60 rounded-2xl sm:rounded-3xl shadow-2xl shadow-cyan-500/20 z-10 transition-all transform scale-100 backdrop-blur-xl cursor-default my-auto"
       >
         {/* Animated Top Glowing Laser Accent Line (Cyan to Indigo) */}
         <div className="h-1.5 sm:h-2 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-500 shadow-[0_0_15px_rgba(6,182,212,0.7)] animate-pulse" />

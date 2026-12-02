@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import { getTrilingualCity } from '../services/cityTranslations';
+import { formatSriLankaPhone, ensurePhonePrefix } from '../utils/phoneFormat';
 import { 
   Plus, Trash2, Edit3, ShieldAlert, Sparkles, 
   User, Check, X, ShieldCheck, MapPin, Bus, Tag, Clock, Calendar, Star, Info, ArrowRight
@@ -185,7 +186,16 @@ export function ManageUsers() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Phone</label>
-                <input type="text" required value={phone} onChange={e => setPhone(e.target.value)} className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 rounded-xl font-semibold dark:text-white" />
+                <input
+                  type="tel"
+                  maxLength={15}
+                  required
+                  placeholder="+94 77 123 4567"
+                  value={phone}
+                  onFocus={() => setPhone(prev => ensurePhonePrefix(prev))}
+                  onChange={e => setPhone(formatSriLankaPhone(e.target.value))}
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 rounded-xl font-semibold dark:text-white"
+                />
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Password</label>

@@ -6,6 +6,7 @@ import {
   GraduationCap, Bus, CheckCircle2, ShieldCheck, Sparkles, ArrowRight 
 } from 'lucide-react';
 import YathraBrandLogo from '../components/YathraBrandLogo';
+import { formatSriLankaPhone, ensurePhonePrefix } from '../utils/phoneFormat';
 
 export function Login() {
   const { login } = useAuth();
@@ -461,10 +462,12 @@ export function Register() {
             <div className="relative">
               <Phone className="absolute left-3 top-3.5 w-4 h-4 text-slate-400" />
               <input
-                type="text"
+                type="tel"
+                maxLength={15}
                 required
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onFocus={() => setPhone(prev => ensurePhonePrefix(prev))}
+                onChange={(e) => setPhone(formatSriLankaPhone(e.target.value))}
                 placeholder="+94 77 123 4567"
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all dark:text-white"
               />

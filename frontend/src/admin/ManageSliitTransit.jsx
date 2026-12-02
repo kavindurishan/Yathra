@@ -10,6 +10,7 @@ import SliitCustomRouteMap from '../components/SliitCustomRouteMap';
 import RouteDrawingStudio from '../components/RouteDrawingStudio';
 import { SRI_LANKAN_WAYPOINT_PRESETS } from '../data/sriLankaJunctions';
 import { DEFAULT_SLIIT_SHUTTLES } from '../data/sliitTransitData';
+import { formatSriLankaPhone, ensurePhonePrefix } from '../utils/phoneFormat';
 
 export default function ManageSliitTransit() {
   const [shuttles, setShuttles] = useState(DEFAULT_SLIIT_SHUTTLES);
@@ -1494,22 +1495,26 @@ export default function ManageSliitTransit() {
                   <div className="space-y-1">
                     <label className="font-extrabold text-slate-700 dark:text-slate-300">Driver Phone</label>
                     <input
-                      type="text"
+                      type="tel"
+                      maxLength={15}
                       value={formData.driverPhone}
-                      onChange={(e) => setFormData({ ...formData, driverPhone: e.target.value })}
+                      onFocus={() => setFormData(prev => ({ ...prev, driverPhone: ensurePhonePrefix(prev.driverPhone) }))}
+                      onChange={(e) => setFormData({ ...formData, driverPhone: formatSriLankaPhone(e.target.value) })}
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
                       placeholder="+94 76 688 8078"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">WhatsApp (94xxxxxxxxx)</label>
+                    <label className="font-extrabold text-slate-700 dark:text-slate-300">WhatsApp (+94 XX XXX XXXX)</label>
                     <input
-                      type="text"
+                      type="tel"
+                      maxLength={15}
                       value={formData.driverWhatsapp}
-                      onChange={(e) => setFormData({ ...formData, driverWhatsapp: e.target.value })}
+                      onFocus={() => setFormData(prev => ({ ...prev, driverWhatsapp: ensurePhonePrefix(prev.driverWhatsapp) }))}
+                      onChange={(e) => setFormData({ ...formData, driverWhatsapp: formatSriLankaPhone(e.target.value) })}
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
-                      placeholder="94766888078"
+                      placeholder="+94 76 688 8078"
                     />
                   </div>
 
@@ -1527,9 +1532,11 @@ export default function ManageSliitTransit() {
                   <div className="space-y-1 sm:col-span-2">
                     <label className="font-extrabold text-slate-700 dark:text-slate-300">Conductor Phone</label>
                     <input
-                      type="text"
+                      type="tel"
+                      maxLength={15}
                       value={formData.conductorPhone}
-                      onChange={(e) => setFormData({ ...formData, conductorPhone: e.target.value })}
+                      onFocus={() => setFormData(prev => ({ ...prev, conductorPhone: ensurePhonePrefix(prev.conductorPhone) }))}
+                      onChange={(e) => setFormData({ ...formData, conductorPhone: formatSriLankaPhone(e.target.value) })}
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
                       placeholder="+94 71 456 7890"
                     />

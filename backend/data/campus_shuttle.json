@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.8743,
-      "lng": 79.89159,
-      "speed": 43,
+      "lat": 6.89106,
+      "lng": 79.96435,
+      "speed": 34,
       "source": "simulation",
-      "currentHalt": "Nugegoda Junction",
-      "nextHalt": "Jubilee Post",
-      "nextHaltEta": "10 mins",
+      "currentHalt": "Arangala Junction",
+      "nextHalt": "Malabe Junction",
+      "nextHaltEta": "7 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 18,
-      "lastUpdated": "2026-12-02T04:37:17.953Z"
+      "simulationIndex": 26,
+      "lastUpdated": "2026-12-02T04:37:58.817Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T04:37:17.960Z",
+    "updatedAt": "2026-12-02T04:37:58.821Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

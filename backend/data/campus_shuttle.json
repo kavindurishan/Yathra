@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.81494,
-      "lng": 79.87834,
-      "speed": 30,
+      "lat": 6.8703,
+      "lng": 79.8885,
+      "speed": 43,
       "source": "simulation",
-      "currentHalt": "Belekka Junction",
-      "nextHalt": "Ratmalana Maliban Junction",
-      "nextHaltEta": "4 mins",
+      "currentHalt": "Nugegoda Flyover",
+      "nextHalt": "Nugegoda Junction",
+      "nextHaltEta": "11 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 10,
-      "lastUpdated": "2026-12-02T05:40:44.799Z"
+      "simulationIndex": 17,
+      "lastUpdated": "2026-12-02T05:48:59.021Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T05:40:44.802Z",
+    "updatedAt": "2026-12-02T05:48:59.039Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

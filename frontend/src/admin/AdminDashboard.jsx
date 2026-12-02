@@ -426,7 +426,7 @@ export default function AdminDashboard() {
                 <Radio className="w-4 h-4 animate-pulse" />
               </span>
               <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-                Live Announcement Marquee Ticker (සජීවී නිවේදන තීරුව)
+                Live Announcement Marquee Ticker
               </h3>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -466,7 +466,7 @@ export default function AdminDashboard() {
         <div className="pt-4 space-y-4">
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-              Announcement Message Content (ප්‍රදර්ශනය වන පණිවිඩය)
+              Announcement Message Content
             </label>
             <div className="flex flex-col sm:flex-row gap-2">
               <input
@@ -500,7 +500,7 @@ export default function AdminDashboard() {
           {/* Real-time Ticker Preview inside Admin Panel */}
           <div className="space-y-1.5">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-              Live Preview on Website (සජීවී පෙරදසුන):
+              Live Preview on Website:
             </span>
             <div className="relative w-full overflow-hidden bg-slate-950 border border-cyan-500/30 rounded-xl py-2 px-3 shadow-inner">
               <div className="flex items-center space-x-3 text-xs text-white truncate">

@@ -1398,11 +1398,6 @@ export default function SliitTransitHub() {
                           <h4 className="font-black text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                             {cat.categoryName}
                           </h4>
-                          {cat.categoryNameSi && (
-                            <p className="text-[11px] text-slate-500 font-medium">
-                              {cat.categoryNameSi}
-                            </p>
-                          )}
                           <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
                             Daily Fare: Rs. {cat.fare}
                           </p>
@@ -1542,11 +1537,6 @@ export default function SliitTransitHub() {
                           <p className="font-extrabold text-xs text-slate-900 dark:text-white leading-tight group-hover:text-blue-500">
                             {stop.name}
                           </p>
-                          {stop.nameSi && (
-                            <p className="text-[10px] text-slate-400 font-semibold truncate mt-0.5">
-                              {stop.nameSi}
-                            </p>
-                          )}
                         </div>
 
                         <div className="pt-2 mt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[10px]">

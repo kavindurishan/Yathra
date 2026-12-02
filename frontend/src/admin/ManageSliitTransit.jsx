@@ -790,13 +790,6 @@ export default function ManageSliitTransit() {
                   </div>
                 </div>
 
-                {/* Subtitle / Sinhala */}
-                {shuttle.routeNameSi && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    {shuttle.routeNameSi}
-                  </p>
-                )}
-
                 {/* Shuttle Bus Image Thumbnail (Square Frame) */}
                 <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/60">
                   <div className="w-20 h-20 aspect-square rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 shrink-0">
@@ -907,11 +900,6 @@ export default function ManageSliitTransit() {
                               <span className="font-black text-xs text-slate-900 dark:text-white truncate">
                                 {cat.categoryName}
                               </span>
-                              {cat.categoryNameSi && (
-                                <span className="text-[10px] text-slate-400 truncate hidden sm:inline">
-                                  ({cat.categoryNameSi})
-                                </span>
-                              )}
                             </div>
                             {cat.intermediateStops && cat.intermediateStops.length > 0 ? (
                               <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -1588,11 +1576,6 @@ export default function ManageSliitTransit() {
                                 <h4 className="font-black text-xs text-slate-900 dark:text-white leading-tight">
                                   {cat.categoryName}
                                 </h4>
-                                {cat.categoryNameSi && (
-                                  <p className="text-[10px] text-slate-500 font-medium">
-                                    {cat.categoryNameSi}
-                                  </p>
-                                )}
                               </div>
 
                               <div className="flex items-center space-x-1 shrink-0">
@@ -1659,7 +1642,7 @@ export default function ManageSliitTransit() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2 font-black text-xs text-amber-700 dark:text-amber-300">
                       <ListPlus className="w-4 h-4" />
-                      <span>{isEditingCategory ? 'Edit Fare Category / Stage' : 'Add New Fare Category (අලුත් ගාස්තු කාණ්ඩයක් ඇතුළත් කරන්න)'}</span>
+                      <span>{isEditingCategory ? 'Edit Fare Category / Stage' : 'Add New Fare Category'}</span>
                     </div>
                     {isEditingCategory && (
                       <button
@@ -1688,20 +1671,20 @@ export default function ManageSliitTransit() {
 
                     <div className="space-y-1">
                       <label className="font-extrabold text-slate-700 dark:text-slate-300">
-                        Category Name (සිංහල)
+                        Category Subtitle (Optional)
                       </label>
                       <input
                         type="text"
                         value={categoryForm.categoryNameSi}
                         onChange={(e) => setCategoryForm({ ...categoryForm, categoryNameSi: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
-                        placeholder="e.g. පානදුර සිට SLIIT දක්වා"
+                        placeholder="e.g. Zone A Express"
                       />
                     </div>
 
                     <div className="space-y-1">
                       <label className="font-extrabold text-slate-700 dark:text-slate-300">
-                        Boarding From (ආරම්භක නැවතුම)
+                        Boarding From
                       </label>
                       <input
                         type="text"
@@ -1714,7 +1697,7 @@ export default function ManageSliitTransit() {
 
                     <div className="space-y-1">
                       <label className="font-extrabold text-slate-700 dark:text-slate-300">
-                        Single Ride Fare (ගාස්තුව - Rs.)
+                        Single Ride Fare (Rs.)
                       </label>
                       <input
                         type="number"
@@ -1748,10 +1731,10 @@ export default function ManageSliitTransit() {
                       <div>
                         <span className="font-black text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5 text-blue-500" />
-                          <span>Intermediate Stops (මෙම මිලට අදාළ අතරමැදි නැවතුම්)</span>
+                          <span>Intermediate Stops</span>
                         </span>
                         <p className="text-[10px] text-slate-500">
-                          මෙම ගාස්තුව යටතේ සිසුන්ට නැගීමට හැකි අතරමැදි නැවතුම් පහතින් එකතු කරන්න හෝ තෝරන්න.
+                          Add or select the intermediate stops where students can board under this fare stage.
                         </p>
                       </div>
                     </div>
@@ -1760,7 +1743,7 @@ export default function ManageSliitTransit() {
                     {formData.stops && formData.stops.length > 0 && (
                       <div className="space-y-1.5">
                         <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
-                          Quick-Pick From Current Route Halts (ක්ලික් කර අමුණන්න):
+                          Quick-Pick From Current Route Halts:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {formData.stops.map((st, i) => {
@@ -1788,7 +1771,7 @@ export default function ManageSliitTransit() {
                     {/* Manual Stop Text Adder */}
                     <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
                       <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
-                        Or Type Any Intermediate Stop Name (නැවතුමේ නම ලියා එකතු කරන්න):
+                        Or Type Any Intermediate Stop Name:
                       </span>
                       <div className="flex items-center space-x-2">
                         <input
@@ -1809,7 +1792,7 @@ export default function ManageSliitTransit() {
                           onClick={handleAddIntermediateStop}
                           className="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-extrabold text-xs transition-all cursor-pointer"
                         >
-                          + Add Stop (එකතු කරන්න)
+                          + Add Stop
                         </button>
                       </div>
                     </div>
@@ -1857,7 +1840,7 @@ export default function ManageSliitTransit() {
                       className="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs shadow-md shadow-amber-600/20 flex items-center space-x-1.5 transition-all cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
-                      <span>{isEditingCategory ? 'Update Category (යාවත්කාලීන කරන්න)' : 'Save Category (කාණ්ඩය සුරකින්න)'}</span>
+                      <span>{isEditingCategory ? 'Update Category' : 'Save Category'}</span>
                     </button>
                   </div>
                 </div>
@@ -1865,13 +1848,13 @@ export default function ManageSliitTransit() {
                 {/* Corridor Baseline Fares & Timetable Grid */}
                 <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
                   <span className="text-xs font-black text-slate-800 dark:text-slate-200 block">
-                    Corridor Baseline Defaults & Schedule Times (මූලික ගාස්තු සහ ධාවන වේලාවන්)
+                    Corridor Baseline Defaults &amp; Schedule Times
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {/* Single Ride Fare */}
                     <div className="space-y-1">
-                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Default Base Fare (ගාස්තුව - Rs.)</label>
+                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Default Base Fare (Rs.)</label>
                       <input
                         type="number"
                         required
@@ -1899,7 +1882,7 @@ export default function ManageSliitTransit() {
 
                     {/* Morning Departure Time */}
                     <div className="space-y-1">
-                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Morning Departure Time (ආරම්භක වේලාව)</label>
+                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Morning Departure Time</label>
                       <input
                         type="text"
                         value={formData.departureTimeMorning || ''}
@@ -1923,7 +1906,7 @@ export default function ManageSliitTransit() {
 
                     {/* Morning SLIIT Arrival ETA */}
                     <div className="space-y-1">
-                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Morning SLIIT Arrival ETA (ළඟාවීම)</label>
+                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Morning SLIIT Arrival ETA</label>
                       <input
                         type="text"
                         value={formData.arrivalTimeMorning || ''}
@@ -1947,7 +1930,7 @@ export default function ManageSliitTransit() {
 
                     {/* Evening SLIIT Departure */}
                     <div className="space-y-1">
-                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Evening SLIIT Departure (සවස පිටත්වීම)</label>
+                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Evening SLIIT Departure</label>
                       <input
                         type="text"
                         value={formData.departureTimeEvening || ''}
@@ -1971,7 +1954,7 @@ export default function ManageSliitTransit() {
 
                     {/* Evening Return Arrival ETA */}
                     <div className="space-y-1">
-                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Evening Arrival ETA (සවස ළඟාවීම)</label>
+                      <label className="font-extrabold text-slate-700 dark:text-slate-300">Evening Arrival ETA</label>
                       <input
                         type="text"
                         value={formData.arrivalTimeEvening || ''}
@@ -2001,10 +1984,10 @@ export default function ManageSliitTransit() {
                 <div className="space-y-0.5">
                   <div className="font-black text-xs text-blue-900 dark:text-blue-300 flex items-center gap-1.5">
                     <span>🛣️</span>
-                    <span>Route Waypoints & Road Path (නැවතුම් සහ ගමන් මාර්ගය)</span>
+                    <span>Route Waypoints &amp; Road Path</span>
                   </div>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400">
-                    මෙම මාර්ගයේ දැනට නැවතුම් <b>{selectedShuttle?.stops?.length || formData.stops?.length || 0}</b> ක් ඇත. සිතියම මත නැවතුම් වෙනස් කිරීමට හෝ අලුතින් ඇඳීමට <b>'Draw on Map'</b> භාවිතා කරන්න.
+                    This route currently has <b>{selectedShuttle?.stops?.length || formData.stops?.length || 0}</b> stops. Use <b>'Draw on Map'</b> to edit stops or draw a new path.
                   </p>
                 </div>
                 <button
@@ -2033,7 +2016,7 @@ export default function ManageSliitTransit() {
                   className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black shadow-lg shadow-blue-500/25 flex items-center space-x-1.5 transition-all cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
-                  <span>Save Shuttle Details (තොරතුරු සුරකින්න)</span>
+                  <span>Save Shuttle Details</span>
                 </button>
               </div>
 

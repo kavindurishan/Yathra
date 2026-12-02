@@ -145,13 +145,13 @@ export default function RouteDrawingStudio({
     const newIdx = waypoints.length;
 
     let defaultName = `Point #${newIdx + 1}`;
-    let defaultNameSi = `ලක්ෂ්‍යය #${newIdx + 1}`;
+    let defaultNameSi = '';
     if (nearest) {
       defaultName = nearest.name;
       defaultNameSi = nearest.nameSi || nearest.name;
     } else if (newIdx === 0) {
       defaultName = shuttle?.origin || 'Start Point';
-      defaultNameSi = 'ආරම්භක නැවතුම';
+      defaultNameSi = '';
     }
 
     // Calculate distance from previous point
@@ -403,7 +403,7 @@ export default function RouteDrawingStudio({
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 font-medium">
-                සිතියම මත කෙලින්ම Click කරමින් බස් රථය යන නියම පාර (Exact Road Path) අඳින්න.
+                Click directly on the map to draw the exact road path for this shuttle route.
               </p>
             </div>
           </div>
@@ -456,9 +456,9 @@ export default function RouteDrawingStudio({
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-extrabold">
                 {waypoints.length === 0 ? (
-                  <span>👇 ආරම්භක නැවතුම (Start Point) තැබීමට සිතියම මත Click කරන්න</span>
+                  <span>👇 Click on the map to place the Start Point</span>
                 ) : (
-                  <span>👇 ඊළඟ නැවතුම / පාරේ ස්ථානය තැබීමට සිතියම මත Click කරන්න (Points: <strong className="text-cyan-300">{waypoints.length}</strong>)</span>
+                  <span>👇 Click on the map to place the next stop / road point (Points: <strong className="text-cyan-300">{waypoints.length}</strong>)</span>
                 )}
               </span>
             </div>
@@ -508,7 +508,7 @@ export default function RouteDrawingStudio({
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-slate-400 uppercase font-bold block">Sinhala Name (සිංහල)</label>
+                  <label className="text-[10px] text-slate-400 uppercase font-bold block">Secondary Name (Optional)</label>
                   <input
                     type="text"
                     value={waypoints[activeEditingIndex].nameSi || ''}
@@ -559,7 +559,7 @@ export default function RouteDrawingStudio({
                 onChange={(e) => setSnapToRoads(e.target.checked)}
                 className="w-4 h-4 rounded text-blue-600 accent-blue-600 cursor-pointer"
               />
-              <span>🛣️ Snap to Real Roads (පාර දිගේ Smooth වීම)</span>
+              <span>🛣️ Snap to Real Roads</span>
             </label>
 
             {/* Undo Button */}
@@ -575,7 +575,7 @@ export default function RouteDrawingStudio({
               title="Undo last placed point"
             >
               <Undo2 className="w-3.5 h-3.5" />
-              <span>Undo Last Point (අවසන් ලක්ෂ්‍යය මකන්න)</span>
+              <span>Undo Last Point</span>
             </button>
 
             {/* Clear All Button */}
@@ -590,7 +590,7 @@ export default function RouteDrawingStudio({
               }`}
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span>Clear All (මුල සිට අඳින්න)</span>
+              <span>Clear All</span>
             </button>
           </div>
 
@@ -601,7 +601,7 @@ export default function RouteDrawingStudio({
               onClick={onClose}
               className="px-4 py-2 rounded-xl border border-slate-700 text-slate-300 font-bold text-xs hover:bg-slate-800 transition-all cursor-pointer"
             >
-              Cancel (අවලංගු කරන්න)
+              Cancel
             </button>
 
             <button

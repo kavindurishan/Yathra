@@ -347,7 +347,6 @@ export default function SliitCustomRouteMap({
             <div style="font-size: 14px; font-weight: 900; color: #0f172a; margin-top: 2px;">
               ${stop.name}
             </div>
-            ${stop.nameSi ? `<div style="font-size: 11px; color: #64748b; font-weight: 600;">${stop.nameSi}</div>` : ''}
             <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #334155;">
               <span>⏱️ Scheduled Time: <b>${stop.timeOffset || '--'}</b></span><br/>
               <span>📏 Distance from Start: <b>${stop.km || 0} km</b></span><br/>
@@ -429,22 +428,22 @@ export default function SliitCustomRouteMap({
           
           <div style="margin-top: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; font-size: 11px;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="color: #64748b;">දැන් තියෙන තැන:</span>
+              <span style="color: #64748b;">Current Location:</span>
               <b style="color: #0284c7;">${loc.currentHalt || shuttle.origin}</b>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="color: #64748b;">ඊළඟ නැවතුම:</span>
+              <span style="color: #64748b;">Next Stop:</span>
               <b style="color: #059669;">${loc.nextHalt || 'SLIIT Campus'} (${loc.nextHaltEta || '--'})</b>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="color: #64748b;">වේගය:</span>
+              <span style="color: #64748b;">Speed:</span>
               <b style="color: #d97706;">⚡ ${loc.speed ?? (loc.source === 'hardware' ? 0 : 38)} km/h</b>
             </div>
           </div>
 
           <div style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; padding-top: 6px; border-top: 1px solid #e2e8f0;">
-            <span>රියදුරු: <b>${shuttle.driverName || 'Campus Driver'}</b></span>
-            <a href="tel:${shuttle.driverPhone}" style="color: #0284c7; font-weight: bold; text-decoration: none;">📞 අමතන්න</a>
+            <span>Driver: <b>${shuttle.driverName || 'Campus Driver'}</b></span>
+            <a href="tel:${shuttle.driverPhone}" style="color: #0284c7; font-weight: bold; text-decoration: none;">📞 Call</a>
           </div>
         </div>
       `;
@@ -535,11 +534,11 @@ export default function SliitCustomRouteMap({
           type="button"
           onClick={fitWholeRoute}
           className="px-2.5 py-2 sm:px-3 sm:py-1.5 rounded-full sm:rounded-xl bg-slate-900/95 hover:bg-slate-800 text-slate-200 hover:text-white font-bold text-[11px] shadow-xl flex items-center space-x-1.5 transition-all border border-slate-700/80 cursor-pointer backdrop-blur-md"
-          title="මුළු බස් මාර්ගයම එකවර බලාගන්න (Fit Whole Route)"
+          title="Fit Whole Route"
         >
           <span>🗺️</span>
           <span className="sm:hidden text-[11px]">Route</span>
-          <span className="hidden sm:inline">Fit Route (මුළු මාර්ගය)</span>
+          <span className="hidden sm:inline">Fit Route</span>
         </button>
 
         {/* Focus Live Bus Button */}
@@ -547,12 +546,12 @@ export default function SliitCustomRouteMap({
           type="button"
           onClick={flyToBus}
           className="px-3 py-2 sm:px-3.5 sm:py-2 rounded-full sm:rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-2xl flex items-center space-x-1.5 transition-all transform hover:scale-105 border-2 border-white cursor-pointer"
-          title="Map එක කෙලින්ම බස් රථය දැන් තිබෙන තැනට Focus කරන්න"
+          title="Focus map on live bus location"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping" />
           <span>🎯</span>
           <span className="sm:hidden">Focus Bus</span>
-          <span className="hidden sm:inline">Focus Bus (දැන් බස් එක මෙතන)</span>
+          <span className="hidden sm:inline">Focus Bus</span>
         </button>
       </div>
     </div>

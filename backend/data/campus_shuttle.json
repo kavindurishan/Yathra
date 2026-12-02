@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.91407,
-      "lng": 79.97207,
-      "speed": 0,
+      "lat": 6.77486,
+      "lng": 79.88245,
+      "speed": 49,
       "source": "simulation",
-      "currentHalt": "SLIIT Malabe ",
-      "nextHalt": "Panadura Bus Stand",
-      "nextHaltEta": "Arrived",
+      "currentHalt": "Moratuwa ",
+      "nextHalt": "Moratuwa Mendis Lane ",
+      "nextHaltEta": "5 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 28,
-      "lastUpdated": "2026-12-01T17:13:24.457Z"
+      "simulationIndex": 4,
+      "lastUpdated": "2026-12-02T03:35:55.960Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-01T17:13:24.488Z",
+    "updatedAt": "2026-12-02T03:35:55.965Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

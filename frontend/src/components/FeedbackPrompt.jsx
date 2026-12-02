@@ -47,7 +47,7 @@ export default function FeedbackPrompt() {
 
     const timer = setTimeout(() => {
       setShowToast(true);
-    }, 18000);
+    }, 3000);
 
     return () => clearTimeout(timer);
   }, [isHiddenRoute]);
@@ -98,6 +98,19 @@ export default function FeedbackPrompt() {
 
   return (
     <>
+      {/* Compact Yellow Floating Trigger (visible when toast is closed) */}
+      {!showToast && !showModal && (
+        <button
+          type="button"
+          onClick={handleOpenModal}
+          className="fixed bottom-20 md:bottom-6 right-4 z-40 px-3.5 py-2 rounded-full bg-gradient-to-r from-yellow-400 via-amber-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/30 hover:scale-105 transition-all flex items-center gap-1.5 cursor-pointer border border-yellow-200/70"
+          title="Share your feedback"
+        >
+          <MessageSquarePlus className="w-3.5 h-3.5" />
+          <span>Feedback</span>
+        </button>
+      )}
+
       {/* Pattern 3: Yellow/Amber Post-Action Toast Prompt */}
       {showToast && !showModal && (
         <div className="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-80 z-40 animate-fade-in">

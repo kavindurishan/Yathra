@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.75848,
-      "lng": 79.88624,
-      "speed": 49,
+      "lat": 6.74224,
+      "lng": 79.89237,
+      "speed": 32,
       "source": "simulation",
-      "currentHalt": "Koralawella",
-      "nextHalt": "Moratuwa ",
-      "nextHaltEta": "10 mins",
+      "currentHalt": "Egodauyana",
+      "nextHalt": "Koralawella",
+      "nextHaltEta": "6 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 3,
-      "lastUpdated": "2026-12-02T05:58:07.976Z"
+      "simulationIndex": 2,
+      "lastUpdated": "2026-12-02T06:06:47.879Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T05:58:07.983Z",
+    "updatedAt": "2026-12-02T06:06:47.884Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

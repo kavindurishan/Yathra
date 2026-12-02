@@ -1220,17 +1220,6 @@ export default function ManageSliitTransit() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">Route Tagline / Subtitle</label>
-                    <input
-                      type="text"
-                      value={formData.routeNameSi}
-                      onChange={(e) => setFormData({ ...formData, routeNameSi: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
-                      placeholder="e.g. Express Student Coach"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
                     <label className="font-extrabold text-slate-700 dark:text-slate-300">Route Code</label>
                     <input
                       type="text"
@@ -1285,30 +1274,6 @@ export default function ManageSliitTransit() {
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold"
                       placeholder="WP NB-5208"
                     />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">Bus Label / Model Name</label>
-                    <input
-                      type="text"
-                      value={formData.busName}
-                      onChange={(e) => setFormData({ ...formData, busName: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
-                      placeholder="SLIIT Panadura Luxury Coach"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">Bus Category / Type</label>
-                    <select
-                      value={formData.busType}
-                      onChange={(e) => setFormData({ ...formData, busType: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold cursor-pointer"
-                    >
-                      <option value="AC Luxury Coach">AC Luxury Coach</option>
-                      <option value="Semi Luxury">Semi Luxury Coach</option>
-                      <option value="Express Non-AC">Express Non-AC Coach</option>
-                    </select>
                   </div>
 
                   <div className="space-y-1">
@@ -1503,30 +1468,6 @@ export default function ManageSliitTransit() {
                       onChange={(e) => setFormData({ ...formData, driverWhatsapp: formatSriLankaPhone(e.target.value) })}
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
                       placeholder="+94 76 688 8078"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">Conductor Name</label>
-                    <input
-                      type="text"
-                      value={formData.conductorName}
-                      onChange={(e) => setFormData({ ...formData, conductorName: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
-                      placeholder="Sunil Shantha"
-                    />
-                  </div>
-
-                  <div className="space-y-1 sm:col-span-2">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">Conductor Phone</label>
-                    <input
-                      type="tel"
-                      maxLength={15}
-                      value={formData.conductorPhone}
-                      onFocus={() => setFormData(prev => ({ ...prev, conductorPhone: ensurePhonePrefix(prev.conductorPhone) }))}
-                      onChange={(e) => setFormData({ ...formData, conductorPhone: formatSriLankaPhone(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
-                      placeholder="+94 71 456 7890"
                     />
                   </div>
                 </div>

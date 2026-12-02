@@ -99,18 +99,40 @@ export default function Navbar() {
               <YathraBrandLogo className="h-9 sm:h-10 md:h-11 w-auto filter drop-shadow-sm group-hover:scale-[1.03] transition-transform duration-200" />
             </Link>
 
-            {/* Premium Mode Switcher: Public Intercity vs Campus Transit */}
+            {/* Premium Mode Switcher: Campus Transit (Primary) vs Public Intercity */}
             <div className="hidden sm:inline-flex items-center p-1 bg-slate-100 dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs ml-4 lg:ml-6">
               <button
                 type="button"
                 onClick={() => {
-                  if (location.pathname !== '/') {
+                  if (location.pathname !== '/' && location.pathname !== '/sliit-transit') {
                     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
                     navigate('/');
                   }
                 }}
+                className={`relative px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-1.5 transition-all cursor-pointer ${
+                  location.pathname === '/' || location.pathname === '/sliit-transit'
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 font-black'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400'
+                }`}
+              >
+                <span>🎓</span>
+                <span>SLIIT Shuttle</span>
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-0.5" />
+                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-black px-1.5 py-0.5 rounded-md">
+                  LIVE
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (location.pathname !== '/public') {
+                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                    navigate('/public');
+                  }
+                }}
                 className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-1.5 transition-all cursor-pointer ${
-                  location.pathname !== '/sliit-transit'
+                  location.pathname === '/public' || location.pathname.startsWith('/schedules')
                     ? 'bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm font-black'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
@@ -123,35 +145,13 @@ export default function Navbar() {
                   </span>
                 )}
               </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (location.pathname !== '/sliit-transit') {
-                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-                    navigate('/sliit-transit');
-                  }
-                }}
-                className={`relative px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-1.5 transition-all cursor-pointer ${
-                  location.pathname === '/sliit-transit'
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 font-black'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400'
-                }`}
-              >
-                <span>🎓</span>
-                <span>SLIIT Shuttle</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-0.5" />
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-black px-1.5 py-0.5 rounded-md">
-                  LIVE
-                </span>
-              </button>
             </div>
 
             {/* Desktop Navigation Links */}
             <div className="hidden md:flex ml-4 lg:ml-6 space-x-1">
               <Link 
-                to="/" 
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === '/' ? 'text-primary-600 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/20' : 'text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400'}`}
+                to="/public" 
+                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === '/public' || location.pathname.startsWith('/schedules') ? 'text-primary-600 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/20' : 'text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400'}`}
               >
                 Find Buses
               </Link>

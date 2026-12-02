@@ -100,7 +100,8 @@ export default function App() {
           <ErrorBoundary>
             <Routes>
               {/* Public customer routes */}
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<SliitTransitHub />} />
+              <Route path="/public" element={<Home />} />
               <Route path="/schedules" element={<BusList />} />
               <Route path="/sliit-transit" element={<SliitTransitHub />} />
               <Route path="/about" element={<AboutUs />} />

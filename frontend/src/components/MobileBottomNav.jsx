@@ -282,19 +282,19 @@ export default function MobileBottomNav() {
   // =========================================================================
   const customerTabs = [
     {
-      key: 'public',
-      label: 'Public',
-      path: '/',
-      icon: Bus,
-      isActive: location.pathname === '/' || location.pathname.startsWith('/schedules')
-    },
-    {
       key: 'campus',
       label: 'SLIIT',
-      path: '/sliit-transit',
+      path: '/',
       icon: GraduationCap,
-      isActive: location.pathname === '/sliit-transit',
+      isActive: location.pathname === '/' || location.pathname === '/sliit-transit',
       isCampus: true
+    },
+    {
+      key: 'public',
+      label: 'Public',
+      path: '/public',
+      icon: Bus,
+      isActive: location.pathname === '/public' || location.pathname.startsWith('/schedules')
     },
     ...(user && isAdmin
       ? [

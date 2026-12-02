@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.74224,
-      "lng": 79.89237,
-      "speed": 32,
+      "lat": 6.83299,
+      "lng": 79.86729,
+      "speed": 36,
       "source": "simulation",
-      "currentHalt": "Egodauyana",
-      "nextHalt": "Koralawella",
-      "nextHaltEta": "6 mins",
+      "currentHalt": "Mount Lavinia",
+      "nextHalt": "Dehiwala Junction",
+      "nextHaltEta": "10 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 2,
-      "lastUpdated": "2026-12-02T06:06:47.879Z"
+      "simulationIndex": 12,
+      "lastUpdated": "2026-12-02T09:34:25.618Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T06:06:47.884Z",
+    "updatedAt": "2026-12-02T09:34:25.626Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

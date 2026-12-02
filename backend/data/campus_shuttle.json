@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.78351,
-      "lng": 79.88424,
-      "speed": 35,
+      "lat": 6.8743,
+      "lng": 79.89159,
+      "speed": 43,
       "source": "simulation",
-      "currentHalt": "Moratuwa Mendis Lane ",
-      "nextHalt": "Katubedda Junction",
+      "currentHalt": "Nugegoda Junction",
+      "nextHalt": "Jubilee Post",
       "nextHaltEta": "10 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 5,
-      "lastUpdated": "2026-12-02T03:43:17.101Z"
+      "simulationIndex": 18,
+      "lastUpdated": "2026-12-02T04:37:17.953Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T03:43:17.110Z",
+    "updatedAt": "2026-12-02T04:37:17.960Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

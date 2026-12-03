@@ -121,6 +121,20 @@
   animation-delay: var(--yathra-sync-delay, 0s);
 }
 
+@keyframes yathra-color-wave {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-yathra-wave {
+  animation: yathra-color-wave 2.4s linear infinite;
+  animation-delay: var(--yathra-sync-delay, 0s);
+}
+
 .animate-yathra-radar {
   animation: yathra-radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
   animation-delay: var(--yathra-sync-delay, 0s);

@@ -81,7 +81,7 @@ export function Login() {
         
         {/* Brand Header */}
         <div className="flex flex-col items-center">
-          <YathraBrandLogo className="h-14 sm:h-18 w-auto mb-2" />
+          <YathraBrandLogo className="h-16 sm:h-20 w-auto mb-2" />
           <h2 className="mt-1 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
             {authMode === 'sliit' ? 'SLIIT Transit Portal' : 'Welcome back'}
           </h2>
@@ -315,7 +315,7 @@ export function Register() {
         
         {/* Brand Header */}
         <div className="flex flex-col items-center">
-          <YathraBrandLogo className="h-14 sm:h-18 w-auto mb-2" />
+          <YathraBrandLogo className="h-16 sm:h-20 w-auto mb-2" />
           <h2 className="mt-1 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
             {registerMode === 'sliit' ? 'SLIIT Student Registration' : 'Create an account'}
           </h2>

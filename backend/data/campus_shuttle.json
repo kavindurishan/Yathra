@@ -294,21 +294,21 @@
       }
     ],
     "currentLocation": {
-      "lat": 6.86659,
-      "lng": 79.87613,
-      "speed": 33,
+      "lat": 6.88467,
+      "lng": 79.90779,
+      "speed": 32,
       "source": "simulation",
-      "currentHalt": "Kalubowila Hospital",
-      "nextHalt": "Kohuwala Junction",
-      "nextHaltEta": "10 mins",
+      "currentHalt": "Beddagana ",
+      "nextHalt": "Madiwela",
+      "nextHaltEta": "7 mins",
       "isLive": true,
       "simulationActive": true,
-      "simulationIndex": 15,
-      "lastUpdated": "2026-12-02T16:29:13.908Z"
+      "simulationIndex": 21,
+      "lastUpdated": "2026-12-02T16:32:15.335Z"
     },
     "delayNotice": "",
     "status": "Active",
-    "updatedAt": "2026-12-02T16:29:13.935Z",
+    "updatedAt": "2026-12-02T16:32:15.378Z",
     "fareCategories": [
       {
         "id": "fc-pana-1",

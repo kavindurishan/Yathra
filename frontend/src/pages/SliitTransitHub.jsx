@@ -4,7 +4,7 @@ import {
   Bus, MapPin, Compass, Navigation, Phone, 
   Clock, Shield, AlertTriangle, CheckCircle2, RefreshCw, 
   Layers, ExternalLink, Sparkles, ChevronRight, ChevronDown, Play, Eye, EyeOff,
-  CreditCard, ArrowLeft, Radio, GraduationCap, LogIn, ShieldCheck,
+  CreditCard, Radio, GraduationCap, LogIn, ShieldCheck,
   Tag, Bookmark, Check, Wrench, BellRing, AlertOctagon, ShieldAlert, X
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/SocialIcons';
@@ -342,32 +342,6 @@ export default function SliitTransitHub() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 select-none">
-      
-      {/* Top Back Navigation Bar */}
-      <div className="flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => {
-            if (window.history.length > 1) {
-              navigate(-1);
-            } else {
-              navigate('/');
-            }
-          }}
-          className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 hover:text-blue-600 transition-all shadow-xs cursor-pointer group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-          <span>Go Back</span>
-        </button>
-
-        <div className="flex items-center space-x-2 text-xs">
-          <span className="hidden sm:inline text-slate-500 dark:text-slate-400 font-medium">SLIIT Campus Fleet Telemetry</span>
-          <span className="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 font-black font-mono">
-            LIVE v2.5 • Custom Road Engine
-          </span>
-        </div>
-      </div>
-
       {/* ============================================================== */}
       {/* HERO SECTION: SLIIT Official Brand Aesthetics & Shuttle Radar   */}
       {/* ============================================================== */}

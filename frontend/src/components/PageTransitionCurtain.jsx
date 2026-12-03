@@ -64,7 +64,7 @@ export default function PageTransitionCurtain({ disabled = false }) {
         }`}
       >
         <YathraBrandLogo
-          className="h-12 sm:h-16 md:h-20 w-auto filter drop-shadow-[0_0_28px_rgba(6,182,212,0.45)]"
+          className="h-16 sm:h-20 md:h-24 w-auto filter drop-shadow-[0_0_28px_rgba(6,182,212,0.45)]"
           isSplash={false}
           forceTheme="dark"
         />

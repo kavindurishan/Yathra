@@ -128,7 +128,7 @@ export default function AdminPinGate() {
         
         {/* Brand Icon */}
         <div className="mb-4 flex flex-col items-center">
-          <YathraBrandLogo className="h-14 sm:h-16 w-auto drop-shadow-lg" forceTheme="dark" />
+          <YathraBrandLogo className="h-16 sm:h-20 w-auto drop-shadow-lg" forceTheme="dark" />
           <div className="mt-3 inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-700/60 text-indigo-300 text-[11px] font-black uppercase tracking-wider">
             <Lock className="w-3 h-3 text-indigo-400" />
             <span>Master Console Lock</span>

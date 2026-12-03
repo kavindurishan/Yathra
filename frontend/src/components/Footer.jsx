@@ -170,7 +170,7 @@ export default function Footer() {
             <div>
               <Link to="/" className="inline-flex items-center group overflow-visible">
                 <YathraBrandLogo 
-                  className="h-12 sm:h-14 md:h-16 w-auto filter drop-shadow-sm group-hover:scale-[1.03] transition-transform duration-200" 
+                  className="h-16 sm:h-18 md:h-20 w-auto filter drop-shadow-sm group-hover:scale-[1.03] transition-transform duration-200" 
                   forceTheme="dark" 
                   animated={true} 
                 />

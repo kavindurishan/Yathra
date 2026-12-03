@@ -136,7 +136,7 @@ export default function Ticket() {
         <div className="bg-gradient-to-r from-primary-600 via-primary-700 to-accent-cyan px-6 py-5 text-white flex justify-between items-center">
           <div className="flex items-center space-x-3">
             <div className="bg-white/95 px-3 py-1.5 rounded-xl shadow-sm">
-              <YathraBrandLogo className="h-8 sm:h-9 w-auto" animated={false} />
+              <YathraBrandLogo className="h-10 sm:h-12 w-auto" animated={false} forceTheme="light" />
             </div>
             <div>
               <span className="font-black text-lg tracking-tight block leading-tight">Yathra Boarding Pass</span>

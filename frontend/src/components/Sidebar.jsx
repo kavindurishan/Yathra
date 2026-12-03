@@ -38,7 +38,7 @@ export default function Sidebar({ onClose, className = '' }) {
       {/* Header and Branding */}
       <div className="flex items-center justify-between px-5 h-20 bg-slate-950 border-b border-slate-800">
         <Link to="/" className="flex items-center space-x-2">
-          <YathraBrandLogo className="h-10 sm:h-11 w-auto" forceTheme="dark" />
+          <YathraBrandLogo className="h-12 sm:h-14 w-auto" forceTheme="dark" />
           <span className="text-[10px] font-black uppercase tracking-wider text-primary-400 bg-primary-950 px-1.5 py-0.5 rounded border border-primary-900">
             Admin
           </span>

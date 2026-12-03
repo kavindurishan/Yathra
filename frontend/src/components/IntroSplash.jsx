@@ -48,7 +48,7 @@ export default function IntroSplash({ onComplete }) {
         }`}
       >
         <YathraBrandLogo
-          className="h-14 sm:h-20 md:h-24 w-auto filter drop-shadow-[0_0_32px_rgba(6,182,212,0.45)]"
+          className="h-20 sm:h-24 md:h-28 w-auto filter drop-shadow-[0_0_32px_rgba(6,182,212,0.45)]"
           isSplash={false}
           forceTheme="dark"
         />

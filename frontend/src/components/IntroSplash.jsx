@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import YathraBrandLogo from './YathraBrandLogo';
+import yImage from '../assets/Y_image.png';
 
 /**
  * Clean frosted-glass Intro Overlay matching the user's reference video:
@@ -41,20 +41,35 @@ export default function IntroSplash({ onComplete }) {
         }`}
       />
 
-      {/* Centered Logo + Laser Sweep Bar */}
+      {/* Centered Y Emblem */}
       <div
         className={`relative z-10 flex flex-col items-center justify-center text-center px-4 transition-all duration-500 ease-out ${
           isExiting ? 'scale-105 blur-sm opacity-0' : 'scale-100 blur-none opacity-100'
         }`}
       >
-        <YathraBrandLogo
-          className="h-20 sm:h-24 md:h-28 w-auto filter drop-shadow-[0_0_32px_rgba(6,182,212,0.45)]"
-          isSplash={false}
-          forceTheme="dark"
-        />
-
-        <div className="w-52 sm:w-64 md:w-72 h-[2px] bg-slate-800/80 mt-4 relative overflow-hidden rounded-full">
-          <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-laser-sweep" />
+        <div className="relative inline-flex items-center justify-center animate-yathra-glide">
+          <img
+            src={yImage}
+            alt="Yathra"
+            draggable={false}
+            className="h-40 sm:h-48 md:h-56 lg:h-64 w-auto object-contain select-none filter drop-shadow-[0_0_36px_rgba(6,182,212,0.5)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            style={{
+              maskImage: `url(${yImage})`,
+              WebkitMaskImage: `url(${yImage})`,
+              maskSize: 'contain',
+              WebkitMaskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              WebkitMaskRepeat: 'no-repeat',
+              maskPosition: 'center',
+              WebkitMaskPosition: 'center',
+            }}
+          >
+            <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent animate-yathra-wave" />
+          </div>
         </div>
       </div>
     </div>

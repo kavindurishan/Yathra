@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import YathraBrandLogo from './YathraBrandLogo';
+import yImage from '../assets/Y_image.png';
 
 /**
  * Translucent frosted-glass page transition matching the user's reference video:
@@ -57,20 +57,35 @@ export default function PageTransitionCurtain({ disabled = false }) {
         }`}
       />
 
-      {/* Centered Logo + Laser Sweep Bar */}
+      {/* Centered Y Emblem */}
       <div
         className={`relative z-10 flex flex-col items-center justify-center transition-all duration-500 ease-out ${
           isExiting ? 'scale-105 blur-sm opacity-0' : 'scale-100 blur-none opacity-100'
         }`}
       >
-        <YathraBrandLogo
-          className="h-16 sm:h-20 md:h-24 w-auto filter drop-shadow-[0_0_28px_rgba(6,182,212,0.45)]"
-          isSplash={false}
-          forceTheme="dark"
-        />
-
-        <div className="w-48 sm:w-64 h-[2px] bg-slate-800/80 mt-3.5 relative overflow-hidden rounded-full">
-          <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-laser-sweep" />
+        <div className="relative inline-flex items-center justify-center animate-yathra-glide">
+          <img
+            src={yImage}
+            alt="Yathra"
+            draggable={false}
+            className="h-36 sm:h-44 md:h-52 lg:h-56 w-auto object-contain select-none filter drop-shadow-[0_0_30px_rgba(6,182,212,0.5)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            style={{
+              maskImage: `url(${yImage})`,
+              WebkitMaskImage: `url(${yImage})`,
+              maskSize: 'contain',
+              WebkitMaskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              WebkitMaskRepeat: 'no-repeat',
+              maskPosition: 'center',
+              WebkitMaskPosition: 'center',
+            }}
+          >
+            <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent animate-yathra-wave" />
+          </div>
         </div>
       </div>
     </div>

@@ -126,6 +126,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => {
+                  if (!isBookingAllowed) {
+                    openNoticeModal();
+                    return;
+                  }
                   if (location.pathname !== '/public') {
                     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
                     navigate('/public');
@@ -347,24 +351,12 @@ export default function Navbar() {
               <div className="hidden sm:flex items-center space-x-1.5">
                 <Link 
                   to="/login"
-                  onClick={(e) => {
-                    if (!isBookingAllowed) {
-                      e.preventDefault();
-                      openNoticeModal();
-                    }
-                  }}
                   className="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors cursor-pointer"
                 >
                   Log In
                 </Link>
                 <Link 
                   to="/register"
-                  onClick={(e) => {
-                    if (!isBookingAllowed) {
-                      e.preventDefault();
-                      openNoticeModal();
-                    }
-                  }}
                   className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 shadow-md shadow-primary-500/10 hover:shadow-primary-500/20 transition-all cursor-pointer"
                 >
                   Register

@@ -11,7 +11,6 @@ import ErrorBoundary from './components/ErrorBoundary';
 import PublicBookingNoticeModal from './components/PublicBookingNoticeModal';
 import LaunchAnnouncementBanner from './components/LaunchAnnouncementBanner';
 import IntroSplash from './components/IntroSplash';
-import PageTransitionCurtain from './components/PageTransitionCurtain';
 import FeedbackPrompt from './components/FeedbackPrompt';
 
 // Pages
@@ -56,22 +55,6 @@ function AdminRoute({ children }) {
   return isAdmin ? children : <AdminPinGate />;
 }
 
-// Guard for Public Booking Routes: allows Admins, blocks normal users when in Maintenance/Early Access
-function PublicBookingRouteGuard({ children }) {
-  const { isBookingAllowed, openNoticeModal } = useLaunchSettings();
-
-  useEffect(() => {
-    if (!isBookingAllowed) {
-      openNoticeModal();
-    }
-  }, [isBookingAllowed]);
-
-  if (!isBookingAllowed) {
-    return <Navigate to="/schedules" replace />;
-  }
-  return children;
-}
-
 export default function App() {
   const location = useLocation();
   const { isAdmin } = useAuth();
@@ -83,7 +66,6 @@ export default function App() {
   return (
     <ErrorBoundary>
       {showIntro && <IntroSplash onComplete={() => setShowIntro(false)} />}
-      <PageTransitionCurtain disabled={showIntro} />
 
       <div className={`${isAdminPath && hasAdminAccess ? 'h-screen overflow-hidden' : 'min-h-screen'} bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors flex flex-col font-sans`}>
         {/* Auto-scroll to top on route and search query changes */}
@@ -112,16 +94,12 @@ export default function App() {
               {/* Auth-protected customer routes */}
               <Route path="/schedules/:id" element={
                 <PrivateRoute>
-                  <PublicBookingRouteGuard>
-                    <Details />
-                  </PublicBookingRouteGuard>
+                  <Details />
                 </PrivateRoute>
               } />
               <Route path="/payment/:bookingId" element={
                 <PrivateRoute>
-                  <PublicBookingRouteGuard>
-                    <Payment />
-                  </PublicBookingRouteGuard>
+                  <Payment />
                 </PrivateRoute>
               } />
               <Route path="/ticket/:bookingId" element={

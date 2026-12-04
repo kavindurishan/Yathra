@@ -1,5 +1,5 @@
 {
-  "publicBookingActive": true,
+  "publicBookingActive": false,
   "launchBannerEnabled": true,
   "bannerMessage": "SLIIT Campus Transit Hub is now LIVE! Public booking will launching soon...",
   "modalTitle": "Public Booking Launching Soon...",

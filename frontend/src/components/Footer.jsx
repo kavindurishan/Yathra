@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import YathraBrandLogo from './YathraBrandLogo';
+import krmGroupLogo from '../assets/krm_group_logo.png';
 import WeAcceptPaymentStrip from './PaymentLogos';
 import { FacebookIcon, WhatsAppIcon, LinkedInIcon, InstagramIcon, YouTubeIcon } from './SocialIcons';
 import { api } from '../services/api';
@@ -496,11 +497,14 @@ export default function Footer() {
               {/* Header Row */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-cyan-500 to-indigo-600 p-[1.5px] shadow-md shadow-blue-500/20 shrink-0">
-                    <div className="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
-                      <span className="font-mono font-black text-sm tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                        KRM
-                      </span>
+                  <div className="h-14 w-24 rounded-2xl bg-gradient-to-br from-blue-600 via-cyan-500 to-indigo-600 p-[1.5px] shadow-md shadow-blue-500/20 shrink-0">
+                    <div className="w-full h-full rounded-[14px] bg-white flex items-center justify-center overflow-hidden px-1.5">
+                      <img
+                        src={krmGroupLogo}
+                        alt="KRM Group Logo"
+                        className="w-full h-full object-contain scale-125 select-none"
+                        draggable={false}
+                      />
                     </div>
                   </div>
 

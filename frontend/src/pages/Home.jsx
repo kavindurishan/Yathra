@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
-import { useLaunchSettings } from '../context/LaunchSettingsContext';
 import { getTrilingualCity } from '../services/cityTranslations';
 import { 
   Search, Calendar, MapPin, Shield, Compass, Clock, Award, Users, Bus, 
@@ -13,7 +12,6 @@ import SriLankaRouteMapExplorer from '../components/SriLankaRouteMapExplorer';
 export default function Home() {
   const navigate = useNavigate();
   const bookingSectionRef = useRef(null);
-  const { isBookingAllowed, openNoticeModal, settings } = useLaunchSettings();
   
   const [fromList, setFromList] = useState([]);
   const [toList, setToList] = useState([]);
@@ -59,10 +57,6 @@ export default function Home() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    if (!isBookingAllowed) {
-      openNoticeModal();
-      return;
-    }
     if (!fromInput || !toInput || !departureDate) return;
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     navigate(`/schedules?from=${encodeURIComponent(fromInput)}&to=${encodeURIComponent(toInput)}&date=${departureDate}`);
@@ -121,13 +115,7 @@ export default function Home() {
           {/* Direct CTA Buttons: 'Book Seats Online' & 'Campus Shuttle Hub' */}
           <div className="flex flex-row flex-wrap justify-center items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
             <button
-              onClick={() => {
-                if (!isBookingAllowed) {
-                  openNoticeModal();
-                } else {
-                  scrollToBooking();
-                }
-              }}
+              onClick={scrollToBooking}
               className="px-4 py-2.5 sm:px-8 sm:py-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-xs sm:text-base shadow-xl shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:scale-[1.02] transition-all transform flex flex-col items-center justify-center leading-tight cursor-pointer"
             >
               <span className="flex items-center gap-1.5 sm:gap-2">
@@ -136,7 +124,7 @@ export default function Home() {
                 <span className="text-sm sm:text-lg">→</span>
               </span>
               <span className="hidden sm:block text-[11px] text-cyan-100 font-normal opacity-90 mt-0.5">
-                {isBookingAllowed ? 'Expressway Coach Booking' : 'Early Access Notice • Staging'}
+                Expressway Coach Booking
               </span>
             </button>
 
@@ -202,15 +190,6 @@ export default function Home() {
           
           {/* Booking Section Topic Header (Centered in the middle) */}
           <div className="text-center mb-4 sm:mb-8 pb-3 sm:pb-4 border-b border-slate-800/80 max-w-xl mx-auto space-y-1.5">
-            {!isBookingAllowed && (
-              <div 
-                onClick={openNoticeModal}
-                className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] sm:text-xs font-bold cursor-pointer hover:bg-amber-500/25 transition-all mb-1.5 sm:mb-2"
-              >
-                <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Expressway booking in staging • Tap for details</span>
-              </div>
-            )}
             <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight flex items-center justify-center gap-2">
               <span>Select Your Journey</span>
               <span className="text-[11px] sm:text-xs font-bold text-cyan-400 bg-cyan-950/70 px-2.5 py-0.5 rounded-full border border-cyan-800/50">
@@ -309,13 +288,7 @@ export default function Home() {
             {/* Submit Action Button */}
             <div className="md:col-span-12 pt-2">
               <button
-                type={isBookingAllowed ? 'submit' : 'button'}
-                onClick={(e) => {
-                  if (!isBookingAllowed) {
-                    e.preventDefault();
-                    openNoticeModal();
-                  }
-                }}
+                type="submit"
                 className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex flex-col items-center justify-center leading-tight cursor-pointer"
               >
                 <span className="flex items-center gap-2 text-base">

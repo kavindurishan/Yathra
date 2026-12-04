@@ -294,7 +294,8 @@ export default function MobileBottomNav() {
       label: 'Public',
       path: '/public',
       icon: Bus,
-      isActive: location.pathname === '/public' || location.pathname.startsWith('/schedules')
+      isActive: location.pathname === '/public' || location.pathname.startsWith('/schedules'),
+      requireBookingGuard: true
     },
     ...(user && isAdmin
       ? [
@@ -390,8 +391,7 @@ export default function MobileBottomNav() {
             label: 'Log In',
             path: '/login',
             icon: LogIn,
-            isActive: location.pathname === '/login' || location.pathname === '/register',
-            requireBookingGuard: true
+            isActive: location.pathname === '/login' || location.pathname === '/register'
           }
         ])
   ];
